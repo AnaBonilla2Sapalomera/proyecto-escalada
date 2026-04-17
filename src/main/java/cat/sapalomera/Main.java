@@ -1,8 +1,6 @@
 package cat.sapalomera;
 
 import org.jdbi.v3.core.Jdbi;
-import org.jline.reader.LineReaderBuilder;
-import org.jline.terminal.TerminalBuilder;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -22,21 +20,7 @@ public class Main {
             }
         });
 
-        try (var terminal = TerminalBuilder.builder().system(true).build()) {
-            var reader = LineReaderBuilder.builder().terminal(terminal).build();
-
-            while (true) {
-                var line = reader.readLine("prompt> ");
-
-                if (line.equals("exit")) {
-                    break;
-                }
-
-                terminal.writer().println("You entered: " + line);
-                terminal.flush();
-            }
-
-            terminal.writer().println("Goodbye!");
-        }
+        var view = new MainView();
+        view.showMainMenu();
     }
 }
