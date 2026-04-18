@@ -1,26 +1,24 @@
 package cat.sapalomera;
 
+import cat.sapalomera.controller.MenuController;
 import org.jdbi.v3.core.Jdbi;
+import org.jdbi.v3.core.locator.ClasspathSqlLocator;
+import org.jline.terminal.TerminalBuilder;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 
 public class Main {
     public static void main(String[] args) throws IOException {
         var jdbi = Jdbi.create("jdbc:h2:./data/escalada");
 
         jdbi.useHandle(handle -> {
-            try (var databaseInitSqlStream = Main.class.getResourceAsStream("/init-db.sql")) {
-                if (databaseInitSqlStream == null) {
-                    throw new RuntimeException("Unable to load init SQL file");
-                }
-                var databaseInitSql = new String(databaseInitSqlStream.readAllBytes(), StandardCharsets.UTF_8);
-
-                handle.createQuery(databaseInitSql);
-            }
+            var initSql = ClasspathSqlLocator.create().getResource("init-db.sql");
+            handle.execute(initSql);
         });
 
-        var view = new MainView();
-        view.showMainMenu();
+        var terminal = TerminalBuilder.builder().system(true).build();
+
+        var controller = new MenuController(jdbi, terminal);
+        controller.showMainMenu();
     }
 }
