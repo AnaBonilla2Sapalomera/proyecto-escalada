@@ -1,9 +1,0 @@
-<component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="Run app" type="Application" factoryName="Application">
-    <option name="MAIN_CLASS_NAME" value="cat.sapalomera.Main" />
-    <module name="escalada" />
-    <method v="2">
-      <option name="Make" enabled="true" />
-    </method>
-  </configuration>
-</component>
