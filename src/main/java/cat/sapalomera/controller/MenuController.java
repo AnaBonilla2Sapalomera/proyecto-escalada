@@ -25,6 +25,19 @@ public class MenuController {
                     new MenuSchoolsController(jdbi, terminal).showSubMenu();
                     break;
                 }
+                case "manage_sectors": {
+                    new MenuSectorsController(jdbi, terminal).showSubMenu();
+                    break;
+                }
+                case "manage_routes": {
+                    new MenuRoutesController(jdbi, terminal).showSubMenu();
+                    break;
+                }
+                case "manage_climbers": {
+                    new MenuClimbersController(jdbi, terminal).showSubMenu();
+                    break;
+                }
+
                 case "exit": {
                     exit = true;
                     break;
