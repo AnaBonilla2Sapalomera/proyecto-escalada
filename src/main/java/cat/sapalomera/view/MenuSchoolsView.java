@@ -61,6 +61,7 @@ public class MenuSchoolsView {
         try {
             var result = prompter.prompt(new ArrayList<>(), builder.build());
             return new School(
+                    0,
                     result.get("name").getResult(),
                     result.get("location").getResult(),
                     result.get("access_instructions").getResult(),

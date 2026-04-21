@@ -2,6 +2,7 @@ package cat.sapalomera.models;
 
 
 public class Sector {
+    private final long id;
     private final String name;
     private final double latitude;
     private final double longitude;
@@ -10,8 +11,9 @@ public class Sector {
     private final String terrainType;
     private final long schoolId;
 
-    public Sector(String name, double latitude, double longitude, String accessInstructions,
+    public Sector(long id, String name, double latitude, double longitude, String accessInstructions,
                   int popularity, String terrainType, long schoolId) {
+        this.id = id;
         this.name = name;
         this.latitude = latitude;
         this.longitude = longitude;
@@ -21,10 +23,15 @@ public class Sector {
         this.schoolId = schoolId;
     }
 
+    public long getId() {
+        return id;
+    }
+
     @Override
     public String toString() {
         return "Sector{" +
-                "name='" + name + '\'' +
+                "id=" + id +
+                ", name='" + name + '\'' +
                 ", latitude=" + latitude +
                 ", longitude=" + longitude +
                 ", accessInstructions='" + accessInstructions + '\'' +
