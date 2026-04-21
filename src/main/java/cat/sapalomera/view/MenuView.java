@@ -3,7 +3,7 @@ package cat.sapalomera.view;
 import org.jline.prompt.PrompterFactory;
 import org.jline.terminal.Terminal;
 
-import java.util.ArrayList;
+import java.util.Collections;
 
 public class MenuView {
     private final Terminal terminal;
@@ -26,7 +26,7 @@ public class MenuView {
                 .addPrompt();
 
         try {
-            var result = prompter.prompt(new ArrayList<>(), builder.build());
+            var result = prompter.prompt(Collections.emptyList(), builder.build());
             return result.get("option").getDisplayResult();
         } catch (Exception e) {
             throw new RuntimeException(e);
