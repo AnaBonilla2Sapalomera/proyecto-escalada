@@ -19,6 +19,22 @@ public class School {
         return id;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public String getAccessInstructions() {
+        return accessInstructions;
+    }
+
+    public int getPopularity() {
+        return popularity;
+    }
+
     @Override
     public String toString() {
         return "School{" +

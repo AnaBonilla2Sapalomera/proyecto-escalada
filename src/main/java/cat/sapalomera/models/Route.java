@@ -28,6 +28,34 @@ public class Route {
         return id;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public String getRouteType() {
+        return routeType;
+    }
+
+    public String getDifficulty() {
+        return difficulty;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public LocalDate getReopeningDate() {
+        return reopeningDate;
+    }
+
+    public long getSectorId() {
+        return sectorId;
+    }
+
+    public long getCreatorId() {
+        return creatorId;
+    }
+
     @Override
     public String toString() {
         return "Route{" +

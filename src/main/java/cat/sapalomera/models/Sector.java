@@ -27,6 +27,34 @@ public class Sector {
         return id;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public double getLatitude() {
+        return latitude;
+    }
+
+    public double getLongitude() {
+        return longitude;
+    }
+
+    public String getAccessInstructions() {
+        return accessInstructions;
+    }
+
+    public int getPopularity() {
+        return popularity;
+    }
+
+    public String getTerrainType() {
+        return terrainType;
+    }
+
+    public long getSchoolId() {
+        return schoolId;
+    }
+
     @Override
     public String toString() {
         return "Sector{" +

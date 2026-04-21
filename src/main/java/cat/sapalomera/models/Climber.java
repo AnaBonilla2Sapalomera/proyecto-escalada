@@ -21,6 +21,22 @@ public class Climber {
         return id;
     }
 
+    public String getFullName() {
+        return fullName;
+    }
+
+    public String getNickname() {
+        return nickname;
+    }
+
+    public LocalDate getBirthDate() {
+        return birthDate;
+    }
+
+    public String getPreferredStyle() {
+        return preferredStyle;
+    }
+
     @Override
     public String toString() {
         return "Climber{" +
