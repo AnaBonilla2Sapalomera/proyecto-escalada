@@ -1,14 +1,12 @@
 package cat.sapalomera.models;
 
 public class School {
-    private long id;
-    private String name;
-    private String location;
-    private String accessInstructions;
-    private int popularity;
+    private final String name;
+    private final String location;
+    private final String accessInstructions;
+    private final int popularity;
 
-    public School(long id, String name, String location, String accessInstructions, int popularity) {
-        this.id = id;
+    public School(String name, String location, String accessInstructions, int popularity) {
         this.name = name;
         this.location = location;
         this.accessInstructions = accessInstructions;
@@ -18,8 +16,7 @@ public class School {
     @Override
     public String toString() {
         return "School{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
+                "name='" + name + '\'' +
                 ", location='" + location + '\'' +
                 ", accessInstructions='" + accessInstructions + '\'' +
                 ", popularity=" + popularity +
