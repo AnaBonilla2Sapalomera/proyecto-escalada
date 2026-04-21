@@ -16,17 +16,23 @@ public class MenuController {
     }
 
     public void showMainMenu() {
-        var option = view.showMainMenu();
+        var exit = false;
+        while (!exit) {
+            var option = view.showMainMenu();
 
-        switch (option) {
-            case "manage_schools":
-                new MenuSchoolsController(jdbi, terminal).showSubMenu();
-                break;
-            case "exit":
-                System.exit(0);
-                break;
-            default:
-                throw new UnsupportedOperationException("No implementado: " + option);
+            switch (option) {
+                case "manage_schools": {
+                    new MenuSchoolsController(jdbi, terminal).showSubMenu();
+                    break;
+                }
+                case "exit": {
+                    exit = true;
+                    break;
+                }
+                default: {
+                    throw new UnsupportedOperationException("No implementado: " + option);
+                }
+            }
         }
     }
 }

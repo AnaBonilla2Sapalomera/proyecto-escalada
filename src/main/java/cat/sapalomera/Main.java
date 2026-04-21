@@ -16,9 +16,9 @@ public class Main {
             handle.execute(initSql);
         });
 
-        var terminal = TerminalBuilder.builder().system(true).build();
-
-        var controller = new MenuController(jdbi, terminal);
-        controller.showMainMenu();
+        try (var terminal = TerminalBuilder.builder().system(true).build()) {
+            var controller = new MenuController(jdbi, terminal);
+            controller.showMainMenu();
+        }
     }
 }
