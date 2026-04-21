@@ -1,16 +1,17 @@
 package cat.sapalomera.controller;
 
+import cat.sapalomera.AppContext;
 import cat.sapalomera.view.MenuView;
 import org.jdbi.v3.core.Jdbi;
 import org.jline.terminal.Terminal;
 
 public class MenuController {
-    private final Jdbi jdbi;
+    private final AppContext context;
     private final Terminal terminal;
     private final MenuView view;
 
-    public MenuController(Jdbi jdbi, Terminal terminal) {
-        this.jdbi = jdbi;
+    public MenuController(AppContext context, Terminal terminal) {
+        this.context = context;
         this.terminal = terminal;
         this.view = new MenuView(terminal);
     }
@@ -22,19 +23,19 @@ public class MenuController {
 
             switch (option) {
                 case "manage_schools": {
-                    new MenuSchoolsController(jdbi, terminal).showSubMenu();
+                    new MenuSchoolsController(context, terminal).showSubMenu();
                     break;
                 }
                 case "manage_sectors": {
-                    new MenuSectorsController(jdbi, terminal).showSubMenu();
+                    new MenuSectorsController(context, terminal).showSubMenu();
                     break;
                 }
                 case "manage_routes": {
-                    new MenuRoutesController(jdbi, terminal).showSubMenu();
+                    new MenuRoutesController(context, terminal).showSubMenu();
                     break;
                 }
                 case "manage_climbers": {
-                    new MenuClimbersController(jdbi, terminal).showSubMenu();
+                    new MenuClimbersController(context, terminal).showSubMenu();
                     break;
                 }
 

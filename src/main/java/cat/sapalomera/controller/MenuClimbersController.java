@@ -1,13 +1,13 @@
 package cat.sapalomera.controller;
 
+import cat.sapalomera.AppContext;
 import cat.sapalomera.view.MenuClimbersView;
-import org.jdbi.v3.core.Jdbi;
 import org.jline.terminal.Terminal;
 
 public class MenuClimbersController {
     private final MenuClimbersView view;
 
-    public MenuClimbersController(Jdbi jdbi, Terminal terminal) {
+    public MenuClimbersController(AppContext context, Terminal terminal) {
         this.view = new MenuClimbersView(terminal);
     }
 

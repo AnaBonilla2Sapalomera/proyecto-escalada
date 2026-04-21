@@ -1,13 +1,13 @@
 package cat.sapalomera.controller;
 
+import cat.sapalomera.AppContext;
 import cat.sapalomera.view.MenuRoutesView;
-import org.jdbi.v3.core.Jdbi;
 import org.jline.terminal.Terminal;
 
 public class MenuRoutesController {
     private final MenuRoutesView view;
 
-    public MenuRoutesController(Jdbi jdbi, Terminal terminal) {
+    public MenuRoutesController(AppContext context, Terminal terminal) {
         this.view = new MenuRoutesView(terminal);
     }
 

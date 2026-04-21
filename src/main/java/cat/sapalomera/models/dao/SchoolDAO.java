@@ -1,11 +1,18 @@
 package cat.sapalomera.models.dao;
 
 import cat.sapalomera.models.School;
+import org.jdbi.v3.core.Jdbi;
 
 import java.util.List;
 import java.util.Optional;
 
 public class SchoolDAO implements DAO<School, Long>{
+    private final Jdbi jdbi;
+
+    public SchoolDAO(Jdbi jdbi) {
+        this.jdbi = jdbi;
+    }
+
     @Override
     public void save(School obj) {
 

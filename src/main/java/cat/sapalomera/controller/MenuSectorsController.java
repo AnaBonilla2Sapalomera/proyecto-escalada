@@ -1,13 +1,13 @@
 package cat.sapalomera.controller;
 
+import cat.sapalomera.AppContext;
 import cat.sapalomera.view.MenuSectorsView;
-import org.jdbi.v3.core.Jdbi;
 import org.jline.terminal.Terminal;
 
 public class MenuSectorsController {
     private final MenuSectorsView view;
 
-    public MenuSectorsController(Jdbi jdbi, Terminal terminal) {
+    public MenuSectorsController(AppContext context, Terminal terminal) {
         this.view = new MenuSectorsView(terminal);
     }
 

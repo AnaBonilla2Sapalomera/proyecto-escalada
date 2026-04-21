@@ -17,7 +17,8 @@ public class Main {
         });
 
         try (var terminal = TerminalBuilder.builder().system(true).build()) {
-            var controller = new MenuController(jdbi, terminal);
+            var context = new AppContext(jdbi);
+            var controller = new MenuController(context, terminal);
             controller.showMainMenu();
         }
     }
