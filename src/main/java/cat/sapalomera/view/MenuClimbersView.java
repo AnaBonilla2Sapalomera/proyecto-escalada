@@ -6,7 +6,6 @@ import org.jline.terminal.Terminal;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
 import java.util.Collections;
 
 public class MenuClimbersView {
@@ -66,7 +65,7 @@ public class MenuClimbersView {
                 .addPrompt();
 
         try {
-            var result = prompter.prompt(new ArrayList<>(), builder.build());
+            var result = prompter.prompt(Collections.emptyList(), builder.build());
             return new Climber(
                     0,
                     result.get("fullName").getResult(),

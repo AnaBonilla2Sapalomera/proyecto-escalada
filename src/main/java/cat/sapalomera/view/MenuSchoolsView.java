@@ -4,7 +4,6 @@ import cat.sapalomera.models.School;
 import org.jline.prompt.PrompterFactory;
 import org.jline.terminal.Terminal;
 
-import java.util.ArrayList;
 import java.util.Collections;
 
 public class MenuSchoolsView {
@@ -59,7 +58,7 @@ public class MenuSchoolsView {
                 .addPrompt();
 
         try {
-            var result = prompter.prompt(new ArrayList<>(), builder.build());
+            var result = prompter.prompt(Collections.emptyList(), builder.build());
             return new School(
                     0,
                     result.get("name").getResult(),
