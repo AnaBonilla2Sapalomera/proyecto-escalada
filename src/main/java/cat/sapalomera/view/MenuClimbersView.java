@@ -1,8 +1,12 @@
 package cat.sapalomera.view;
 
+import cat.sapalomera.models.Climber;
 import org.jline.prompt.PrompterFactory;
 import org.jline.terminal.Terminal;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.Collections;
 
 public class MenuClimbersView {
@@ -31,5 +35,48 @@ public class MenuClimbersView {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public Climber showCreateClimberForm() {
+        var prompter = PrompterFactory.create(terminal);
+        var builder = prompter.newBuilder();
+
+        builder.createInputPrompt()
+                .name("fullName").message("Introduce el nombre del escalador: ")
+                .addPrompt();
+
+        builder.createInputPrompt()
+                .name("nickname").message("Introduce el nombre de usuario del escalador: ")
+                .addPrompt();
+
+        builder.createInputPrompt()
+                .name("birthDate").message("Introduce la fecha de nacimiento del escalador: ")
+                .validator(input -> {
+                    try {
+                        LocalDate.parse(input);
+                        return true;
+                    } catch (DateTimeParseException e) {
+                        return false;
+                    }
+                })
+                .addPrompt();
+
+        builder.createInputPrompt()
+                .name("preferredStyle").message("Introduce el estilo favorito del escalador: ")
+                .addPrompt();
+
+        try {
+            var result = prompter.prompt(new ArrayList<>(), builder.build());
+            return new Climber(
+                    0,
+                    result.get("fullName").getResult(),
+                    result.get("nickname").getResult(),
+                    LocalDate.parse(result.get("birthDate").getResult()),
+                    result.get("preferredStyle").getResult()
+            );
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+
     }
 }
