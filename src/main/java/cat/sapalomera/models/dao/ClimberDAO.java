@@ -16,33 +16,33 @@ public class ClimberDAO implements DAO<Climber, Long> {
     @Override
     public void save(Climber climber) {
         jdbi.useHandle(handle -> handle.createUpdate("""
-                    INSERT INTO climbers (FULL_NAME, NICKNAME, BIRTH_DATE, PREFERRED_STYLE)
-                    VALUES (:fullName, :nickname, :birthDate, :preferredStyle)
+                    insert into CLIMBERS (FULL_NAME, NICKNAME, BIRTH_DATE, PREFERRED_STYLE)
+                    values (:fullName, :nickname, :birthDate, :preferredStyle)
                 """).bindBean(climber).execute());
     }
 
     @Override
     public void update(Climber climber) {
         jdbi.useHandle(handle -> handle.createUpdate("""
-                    UPDATE climbers
-                    SET FULL_NAME = :fullName, NICKNAME = :nickname,
+                    update CLIMBERS
+                    set FULL_NAME = :fullName, NICKNAME = :nickname,
                         BIRTH_DATE = :birthDate, PREFERRED_STYLE = :preferredStyle
-                    WHERE id = :id
+                    where ID = :id
                 """).bindBean(climber).execute());
     }
 
     @Override
     public void delete(Climber climber) {
-        jdbi.useHandle(handle -> handle.createUpdate("DELETE FROM climbers WHERE id = :id").bind("id", climber.getId()).execute());
+        jdbi.useHandle(handle -> handle.createUpdate("delete from CLIMBERS where ID = :id").bind("id", climber.getId()).execute());
     }
 
     @Override
     public Optional<Climber> findById(Long id) {
-        return jdbi.withHandle(handle -> handle.createQuery("SELECT * FROM climbers WHERE id = :id").bind("id", id).mapToBean(Climber.class).findOne());
+        return jdbi.withHandle(handle -> handle.createQuery("select * from CLIMBERS where ID = :id").bind("id", id).mapToBean(Climber.class).findOne());
     }
 
     @Override
     public List<Climber> findAll() {
-        return jdbi.withHandle(handle -> handle.createQuery("SELECT * FROM climbers").mapToBean(Climber.class).list());
+        return jdbi.withHandle(handle -> handle.createQuery("select * from climbers").mapToBean(Climber.class).list());
     }
 }
