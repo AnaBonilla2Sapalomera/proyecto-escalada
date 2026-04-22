@@ -14,17 +14,17 @@ public class SectorDAO implements DAO<Sector, Long>{
     }
 
     @Override
-    public void save(Sector obj) {
+    public void save(Sector sector) {
 
     }
 
     @Override
-    public void update(Sector obj) {
+    public void update(Sector sector) {
 
     }
 
     @Override
-    public void delete(Sector obj) {
+    public void delete(Sector sector) {
 
     }
 

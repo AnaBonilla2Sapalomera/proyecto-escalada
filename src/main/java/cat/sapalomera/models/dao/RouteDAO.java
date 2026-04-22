@@ -14,17 +14,17 @@ public class RouteDAO implements DAO<Route, Long> {
     }
 
     @Override
-    public void save(Route obj) {
+    public void save(Route route) {
 
     }
 
     @Override
-    public void update(Route obj) {
+    public void update(Route route) {
 
     }
 
     @Override
-    public void delete(Route obj) {
+    public void delete(Route route) {
 
     }
 

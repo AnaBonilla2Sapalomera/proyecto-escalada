@@ -14,26 +14,26 @@ public class ClimberDAO implements DAO<Climber, Long> {
     }
 
     @Override
-    public void save(Climber obj) {
+    public void save(Climber climber) {
         jdbi.useHandle(handle -> handle.createUpdate("""
                     INSERT INTO climbers (FULL_NAME, NICKNAME, BIRTH_DATE, PREFERRED_STYLE)
                     VALUES (:fullName, :nickname, :birthDate, :preferredStyle)
-                """).bindBean(obj).execute());
+                """).bindBean(climber).execute());
     }
 
     @Override
-    public void update(Climber obj) {
+    public void update(Climber climber) {
         jdbi.useHandle(handle -> handle.createUpdate("""
                     UPDATE climbers
                     SET FULL_NAME = :fullName, NICKNAME = :nickname,
                         BIRTH_DATE = :birthDate, PREFERRED_STYLE = :preferredStyle
                     WHERE id = :id
-                """).bindBean(obj).execute());
+                """).bindBean(climber).execute());
     }
 
     @Override
-    public void delete(Climber obj) {
-        jdbi.useHandle(handle -> handle.createUpdate("DELETE FROM climbers WHERE id = :id").bind("id", obj.getId()).execute());
+    public void delete(Climber climber) {
+        jdbi.useHandle(handle -> handle.createUpdate("DELETE FROM climbers WHERE id = :id").bind("id", climber.getId()).execute());
     }
 
     @Override

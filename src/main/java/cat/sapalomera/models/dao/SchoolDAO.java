@@ -14,17 +14,17 @@ public class SchoolDAO implements DAO<School, Long>{
     }
 
     @Override
-    public void save(School obj) {
+    public void save(School school) {
 
     }
 
     @Override
-    public void update(School obj) {
+    public void update(School school) {
 
     }
 
     @Override
-    public void delete(School obj) {
+    public void delete(School school) {
 
     }
 
@@ -32,7 +32,6 @@ public class SchoolDAO implements DAO<School, Long>{
     public Optional<School> findById(Long id) {
         return Optional.empty();
     }
-
 
     @Override
     public List<School> findAll() {
