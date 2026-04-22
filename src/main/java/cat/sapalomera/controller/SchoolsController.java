@@ -5,9 +5,11 @@ import cat.sapalomera.view.SchoolsView;
 import org.jline.terminal.Terminal;
 
 public class SchoolsController {
+    private final AppContext context;
     private final SchoolsView view;
 
     public SchoolsController(AppContext context, Terminal terminal) {
+        this.context = context;
         this.view = new SchoolsView(terminal);
     }
 
@@ -19,9 +21,9 @@ public class SchoolsController {
             switch (option) {
                 case "create" -> {
                     var school = view.showCreateSchoolForm();
-                    System.out.println(school);
+                    context.schoolDao.save(school);
                 }
-                case "modify", "delete", "list" -> System.out.println("No implementado aaaun!");
+                case "modify", "delete", "search", "list" -> System.out.println("No implementado aaaun!");
                 // TODO: podriamos gestionar la busqueda con el submenu o con otra funcion xd
                 case "back" -> exit = true;
             }

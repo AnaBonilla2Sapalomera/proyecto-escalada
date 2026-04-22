@@ -17,7 +17,7 @@ public class RoutesController {
             var option = view.showSubMenu();
 
             switch (option) {
-                case "create", "modify", "delete", "list" -> System.out.println("No implementado aaaun!");
+                case "create", "modify", "delete", "search", "list" -> System.out.println("No implementado aaaun!");
                 // TODO: podriamos gestionar la busqueda con el submenu o con otra funcion xd
                 case "back" -> exit = true;
             }
