@@ -51,10 +51,10 @@ public class MenuSchoolsView {
                 .addPrompt();
 
         builder.createListPrompt()
-                .name("popularity").message("Introduce el tipo de escuela: ")
-                .add("3", "Alto")
-                .add("2", "Medio")
-                .add("1", "Bajo")
+                .name("popularity").message("Introduce la popularidad de la escuela: ")
+                .add("3", "Alta")
+                .add("2", "Media")
+                .add("1", "Baja")
                 .addPrompt();
 
         try {
