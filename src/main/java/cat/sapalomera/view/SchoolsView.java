@@ -6,10 +6,10 @@ import org.jline.terminal.Terminal;
 
 import java.util.Collections;
 
-public class MenuSchoolsView {
+public class SchoolsView {
     private final Terminal terminal;
 
-    public MenuSchoolsView(Terminal terminal) {
+    public SchoolsView(Terminal terminal) {
         this.terminal = terminal;
     }
 

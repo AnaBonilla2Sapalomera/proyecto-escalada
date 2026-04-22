@@ -1,14 +1,14 @@
 package cat.sapalomera.controller;
 
 import cat.sapalomera.AppContext;
-import cat.sapalomera.view.MenuSectorsView;
+import cat.sapalomera.view.SectorsView;
 import org.jline.terminal.Terminal;
 
-public class MenuSectorsController {
-    private final MenuSectorsView view;
+public class SectorsController {
+    private final SectorsView view;
 
-    public MenuSectorsController(AppContext context, Terminal terminal) {
-        this.view = new MenuSectorsView(terminal);
+    public SectorsController(AppContext context, Terminal terminal) {
+        this.view = new SectorsView(terminal);
     }
 
     public void showSubMenu() {

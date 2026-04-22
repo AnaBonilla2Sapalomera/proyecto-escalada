@@ -5,10 +5,10 @@ import org.jline.terminal.Terminal;
 
 import java.util.Collections;
 
-public class MenuRoutesView {
+public class RoutesView {
     private final Terminal terminal;
 
-    public MenuRoutesView(Terminal terminal) {
+    public RoutesView(Terminal terminal) {
         this.terminal = terminal;
     }
 

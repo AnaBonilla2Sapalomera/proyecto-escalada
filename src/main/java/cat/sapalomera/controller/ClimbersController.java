@@ -1,16 +1,16 @@
 package cat.sapalomera.controller;
 
 import cat.sapalomera.AppContext;
-import cat.sapalomera.view.MenuClimbersView;
+import cat.sapalomera.view.ClimbersView;
 import org.jline.terminal.Terminal;
 
-public class MenuClimbersController {
+public class ClimbersController {
     private final AppContext context;
-    private final MenuClimbersView view;
+    private final ClimbersView view;
 
-    public MenuClimbersController(AppContext context, Terminal terminal) {
+    public ClimbersController(AppContext context, Terminal terminal) {
         this.context = context;
-        this.view = new MenuClimbersView(terminal);
+        this.view = new ClimbersView(terminal);
     }
 
     public void showSubMenu() {

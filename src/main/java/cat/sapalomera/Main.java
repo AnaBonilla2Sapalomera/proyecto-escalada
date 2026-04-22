@@ -1,6 +1,6 @@
 package cat.sapalomera;
 
-import cat.sapalomera.controller.MenuController;
+import cat.sapalomera.controller.MainController;
 import org.jdbi.v3.core.Jdbi;
 import org.jdbi.v3.core.locator.ClasspathSqlLocator;
 import org.jline.terminal.TerminalBuilder;
@@ -18,7 +18,7 @@ public class Main {
 
         try (var terminal = TerminalBuilder.builder().system(true).build()) {
             var context = new AppContext(jdbi);
-            var controller = new MenuController(context, terminal);
+            var controller = new MainController(context, terminal);
             controller.showMainMenu();
         }
     }

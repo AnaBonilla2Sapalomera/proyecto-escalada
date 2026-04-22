@@ -1,14 +1,14 @@
 package cat.sapalomera.controller;
 
 import cat.sapalomera.AppContext;
-import cat.sapalomera.view.MenuRoutesView;
+import cat.sapalomera.view.RoutesView;
 import org.jline.terminal.Terminal;
 
-public class MenuRoutesController {
-    private final MenuRoutesView view;
+public class RoutesController {
+    private final RoutesView view;
 
-    public MenuRoutesController(AppContext context, Terminal terminal) {
-        this.view = new MenuRoutesView(terminal);
+    public RoutesController(AppContext context, Terminal terminal) {
+        this.view = new RoutesView(terminal);
     }
 
     public void showSubMenu() {

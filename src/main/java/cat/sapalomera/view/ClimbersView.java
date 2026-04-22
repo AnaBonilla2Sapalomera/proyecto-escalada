@@ -8,10 +8,10 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Collections;
 
-public class MenuClimbersView {
+public class ClimbersView {
     private final Terminal terminal;
 
-    public MenuClimbersView(Terminal terminal) {
+    public ClimbersView(Terminal terminal) {
         this.terminal = terminal;
     }
 
