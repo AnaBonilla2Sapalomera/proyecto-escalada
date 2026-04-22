@@ -3,11 +3,14 @@ package cat.sapalomera.models;
 import java.time.LocalDate;
 
 public class Climber {
-    private final long id;
-    private final String fullName;
-    private final String nickname;
-    private final LocalDate birthDate;
-    private final String preferredStyle;
+    private long id;
+    private String fullName;
+    private String nickname;
+    private LocalDate birthDate;
+    private String preferredStyle;
+
+    public Climber() {
+    }
 
     public Climber(long id, String fullName, String nickname, LocalDate birthDate, String preferredStyle) {
         this.id = id;
@@ -21,20 +24,39 @@ public class Climber {
         return id;
     }
 
+    public void setId(long id) {
+        this.id = id;
+    }
+
     public String getFullName() {
         return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
     }
 
     public String getNickname() {
         return nickname;
     }
 
+    public void setNickname(String nickname) {
+    this.nickname = nickname;}
+
     public LocalDate getBirthDate() {
         return birthDate;
     }
 
+    public void setBirthDate(LocalDate birthDate) {
+        this.birthDate = birthDate;
+    }
+
     public String getPreferredStyle() {
         return preferredStyle;
+    }
+
+    public void setPreferredStyle(String preferredStyle) {
+        this.preferredStyle = preferredStyle;
     }
 
     @Override
