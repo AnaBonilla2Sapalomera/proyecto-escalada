@@ -1,11 +1,14 @@
 package cat.sapalomera.models;
 
 public class School {
-    private final long id;
-    private final String name;
-    private final String location;
-    private final String accessInstructions;
-    private final int popularity;
+    private long id;
+    private String name;
+    private String location;
+    private String accessInstructions;
+    private int popularity;
+
+    public School() {
+    }
 
     public School(long id, String name, String location, String accessInstructions, int popularity) {
         this.id = id;
@@ -19,20 +22,40 @@ public class School {
         return id;
     }
 
+    public void setId(long id) {
+        this.id = id;
+    }
+
     public String getName() {
         return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getLocation() {
         return location;
     }
 
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
     public String getAccessInstructions() {
         return accessInstructions;
     }
 
+    public void setAccessInstructions(String accessInstructions) {
+        this.accessInstructions = accessInstructions;
+    }
+
     public int getPopularity() {
         return popularity;
+    }
+
+    public void setPopularity(int popularity) {
+        this.popularity = popularity;
     }
 
     @Override

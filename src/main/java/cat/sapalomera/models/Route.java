@@ -3,14 +3,17 @@ package cat.sapalomera.models;
 import java.time.LocalDate;
 
 public class Route {
-    private final long id;
-    private final String name;
-    private final String routeType;
-    private final String difficulty;
-    private final String status;
-    private final LocalDate reopeningDate;
-    private final long sectorId;
-    private final long creatorId;
+    private long id;
+    private String name;
+    private String routeType;
+    private String difficulty;
+    private String status;
+    private LocalDate reopeningDate;
+    private long sectorId;
+    private long creatorId;
+
+    public Route() {
+    }
 
     public Route(long id, String name, String routeType, String difficulty, String status,
                  LocalDate reopeningDate, long sectorId, long creatorId) {
@@ -28,32 +31,65 @@ public class Route {
         return id;
     }
 
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
     public String getName() {
         return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getRouteType() {
         return routeType;
     }
 
+    public void setRouteType(String routeType) {
+        this.routeType = routeType;
+    }
+
     public String getDifficulty() {
         return difficulty;
+    }
+
+    public void setDifficulty(String difficulty) {
+        this.difficulty = difficulty;
     }
 
     public String getStatus() {
         return status;
     }
 
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
     public LocalDate getReopeningDate() {
         return reopeningDate;
+    }
+
+    public void setReopeningDate(LocalDate reopeningDate) {
+        this.reopeningDate = reopeningDate;
     }
 
     public long getSectorId() {
         return sectorId;
     }
 
+    public void setSectorId(long sectorId) {
+        this.sectorId = sectorId;
+    }
+
     public long getCreatorId() {
         return creatorId;
+    }
+
+    public void setCreatorId(long creatorId) {
+        this.creatorId = creatorId;
     }
 
     @Override

@@ -1,15 +1,17 @@
 package cat.sapalomera.models;
 
-
 public class Sector {
-    private final long id;
-    private final String name;
-    private final double latitude;
-    private final double longitude;
-    private final String accessInstructions;
-    private final int popularity;
-    private final String terrainType;
-    private final long schoolId;
+    private long id;
+    private String name;
+    private double latitude;
+    private double longitude;
+    private String accessInstructions;
+    private int popularity;
+    private String terrainType;
+    private long schoolId;
+
+    public Sector() {
+    }
 
     public Sector(long id, String name, double latitude, double longitude, String accessInstructions,
                   int popularity, String terrainType, long schoolId) {
@@ -27,32 +29,64 @@ public class Sector {
         return id;
     }
 
+    public void setId(long id) {
+        this.id = id;
+    }
+
     public String getName() {
         return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public double getLatitude() {
         return latitude;
     }
 
+    public void setLatitude(double latitude) {
+        this.latitude = latitude;
+    }
+
     public double getLongitude() {
         return longitude;
+    }
+
+    public void setLongitude(double longitude) {
+        this.longitude = longitude;
     }
 
     public String getAccessInstructions() {
         return accessInstructions;
     }
 
+    public void setAccessInstructions(String accessInstructions) {
+        this.accessInstructions = accessInstructions;
+    }
+
     public int getPopularity() {
         return popularity;
+    }
+
+    public void setPopularity(int popularity) {
+        this.popularity = popularity;
     }
 
     public String getTerrainType() {
         return terrainType;
     }
 
+    public void setTerrainType(String terrainType) {
+        this.terrainType = terrainType;
+    }
+
     public long getSchoolId() {
         return schoolId;
+    }
+
+    public void setSchoolId(long schoolId) {
+        this.schoolId = schoolId;
     }
 
     @Override
