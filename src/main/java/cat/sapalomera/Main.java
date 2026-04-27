@@ -16,13 +16,7 @@ public class Main {
         boolean success = jdbi.withHandle(handle -> {
             try {
                 var initSql = ClasspathSqlLocator.create().getResource("init-db.sql");
-                handle.execute(initSql);
-                handle.createQuery("SELECT 1 FROM CLIMBERS LIMIT 1").mapTo(Integer.class).findFirst();
-                handle.createQuery("SELECT 1 FROM ROUTES LIMIT 1").mapTo(Integer.class).findFirst();
-                handle.createQuery("SELECT 1 FROM SECTORS LIMIT 1").mapTo(Integer.class).findFirst();
-                handle.createQuery("SELECT 1 FROM SCHOOLS LIMIT 1").mapTo(Integer.class).findFirst();
-                handle.createQuery("SELECT 1 FROM ROUTE_SECTIONS LIMIT 1").mapTo(Integer.class).findFirst();
-                handle.createQuery("SELECT 1 FROM SECTOR_RESTRICTIONS LIMIT 1").mapTo(Integer.class).findFirst();
+                handle.createScript(initSql).execute(); // Usa createScript en lugar de execute
                 return true;
             } catch (Exception e) {
                 System.err.println("Fallo al inicializar tablas: " + e.getMessage());

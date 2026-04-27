@@ -11,15 +11,12 @@ public class H2DataSource {
 
     static {
         config.setJdbcUrl( "jdbc:h2:./data/escalada" );
+        config.setDriverClassName("org.h2.Driver");
         config.addDataSourceProperty( "cachePrepStmts" , "true" );
         config.addDataSourceProperty( "prepStmtCacheSize" , "250" );
         config.addDataSourceProperty( "prepStmtCacheSqlLimit" , "2048" );
         ds = new HikariDataSource( config );
     };
-
-    private H2DataSource() {
-
-    }
 
     public static Jdbi getConnection() {
         return Jdbi.create(ds);
