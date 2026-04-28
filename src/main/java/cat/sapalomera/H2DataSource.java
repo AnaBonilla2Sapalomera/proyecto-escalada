@@ -3,6 +3,7 @@ package cat.sapalomera;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import org.jdbi.v3.core.Jdbi;
+import org.jdbi.v3.core.locator.ClasspathSqlLocator;
 
 public class H2DataSource {
     private static final HikariDataSource dataSource;
@@ -19,8 +20,15 @@ public class H2DataSource {
         config.addDataSourceProperty("prepStmtCacheSqlLimit", "2048");
 
         dataSource = new HikariDataSource(config);
-
         jdbi = Jdbi.create(dataSource);
+
+        // Inicializar esquema
+        initializeDb();
+    }
+
+    private static void initializeDb() {
+        var initSql = ClasspathSqlLocator.create().getResource("init-db.sql");
+        jdbi.useHandle(handle -> handle.execute(initSql));
     }
 
     public static Jdbi getJdbi() {
