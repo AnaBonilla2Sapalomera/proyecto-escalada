@@ -7,7 +7,7 @@ import java.io.IOException;
 
 public class Main {
     public static void main(String[] args) throws IOException {
-        var jdbi = H2DataSource.createConnection();
+        var jdbi = H2DataSource.getJdbi();
 
         try (var terminal = TerminalBuilder.builder().system(true).build()) {
             var context = new AppContext(jdbi);
@@ -15,6 +15,6 @@ public class Main {
             controller.showMainMenu();
         }
 
-        H2DataSource.closeConnection();
+        H2DataSource.close();
     }
 }
