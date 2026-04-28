@@ -6,10 +6,12 @@ import org.jline.terminal.Terminal;
 
 public class SchoolsController {
     private final AppContext context;
+    private final Terminal terminal;
     private final SchoolsView view;
 
     public SchoolsController(AppContext context, Terminal terminal) {
         this.context = context;
+        this.terminal = terminal;
         this.view = new SchoolsView(terminal);
     }
 
@@ -23,8 +25,12 @@ public class SchoolsController {
                     var school = view.showCreateSchoolForm();
                     context.schoolDao.save(school);
                 }
+                case "manage_sectors" -> {
+                    var schools = context.schoolDao.findAll();
+                    var selected = view.selectSchool(schools);
+                    selected.ifPresent(school -> new SectorsController(context, terminal, school).showSubMenu());
+                }
                 case "modify", "delete", "search", "list" -> System.out.println("No implementado aaaun!");
-                // TODO: podriamos gestionar la busqueda con el submenu o con otra funcion xd
                 case "back" -> exit = true;
             }
         }

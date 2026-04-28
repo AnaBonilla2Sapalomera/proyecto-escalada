@@ -19,8 +19,6 @@ public class MainView {
         builder.createListPrompt()
                 .name("option").message("Selecciona una opción:")
                 .newItem("manage_schools").text("Gestión de escuelas").add()
-                .newItem("manage_sectors").text("Gestión de sectores").add()
-                .newItem("manage_routes").text("Gestión de vías").add()
                 .newItem("manage_climbers").text("Gestión de escaladores").add()
                 .newItem("exit").text("Salir").add()
                 .addPrompt();

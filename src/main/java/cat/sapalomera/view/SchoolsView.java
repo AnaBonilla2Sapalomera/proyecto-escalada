@@ -5,6 +5,7 @@ import org.jline.prompt.PrompterFactory;
 import org.jline.terminal.Terminal;
 
 import java.util.Collections;
+import java.util.Optional;
 
 public class SchoolsView {
     private final Terminal terminal;
@@ -20,6 +21,7 @@ public class SchoolsView {
         builder.createListPrompt()
                 .name("option").message("Selecciona una opción:")
                 .newItem("create").text("Crear").add()
+                .newItem("manage_sectors").text("Gestionar Sectores").add()
                 .newItem("modify").text("Modificar").add()
                 .newItem("delete").text("Eliminar").add()
                 .newItem("search").text("Buscar").add()
@@ -70,6 +72,26 @@ public class SchoolsView {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+    }
 
+    public Optional<School> selectSchool(java.util.List<School> schools) {
+        var prompter = PrompterFactory.create(terminal);
+        var builder = prompter.newBuilder();
+
+        var listPrompt = builder.createListPrompt()
+                .name("school").message("Selecciona una escuela:");
+
+        for (var school : schools) {
+            listPrompt.newItem(String.valueOf(school.getId())).text(school.getName()).add();
+        }
+        listPrompt.addPrompt();
+
+        try {
+            var result = prompter.prompt(Collections.emptyList(), builder.build());
+            var id = Long.parseLong(result.get("school").getDisplayResult());
+            return schools.stream().filter(s -> s.getId() == id).findFirst();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 }

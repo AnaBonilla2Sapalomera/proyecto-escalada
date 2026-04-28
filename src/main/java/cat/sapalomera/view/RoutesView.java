@@ -12,12 +12,12 @@ public class RoutesView {
         this.terminal = terminal;
     }
 
-    public String showSubMenu() {
+    public String showSubMenu(String sectorName) {
         var prompter = PrompterFactory.create(terminal);
         var builder = prompter.newBuilder();
 
         builder.createListPrompt()
-                .name("option").message("Selecciona una opción:")
+                .name("option").message("Vías de " + sectorName + ". Selecciona una opción:")
                 .newItem("create").text("Crear").add()
                 .newItem("modify").text("Modificar").add()
                 .newItem("delete").text("Eliminar").add()
