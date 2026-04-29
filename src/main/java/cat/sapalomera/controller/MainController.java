@@ -25,14 +25,6 @@ public class MainController {
                     new SchoolsController(context, terminal).showSubMenu();
                     break;
                 }
-                case "manage_sectors": {
-                    new SectorsController(context, terminal).showSubMenu();
-                    break;
-                }
-                case "manage_routes": {
-                    new RoutesController(context, terminal).showSubMenu();
-                    break;
-                }
                 case "manage_climbers": {
                     new ClimbersController(context, terminal).showSubMenu();
                     break;
