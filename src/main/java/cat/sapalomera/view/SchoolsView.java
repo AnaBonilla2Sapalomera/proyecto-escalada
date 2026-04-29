@@ -5,6 +5,7 @@ import org.jline.prompt.PrompterFactory;
 import org.jline.terminal.Terminal;
 
 import java.util.Collections;
+import java.util.List;
 import java.util.Optional;
 
 public class SchoolsView {
@@ -93,5 +94,12 @@ public class SchoolsView {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public void listSchools(List<School> schools) {
+        for (var school : schools) {
+            terminal.writer().println(school);
+        }
+        terminal.flush();
     }
 }

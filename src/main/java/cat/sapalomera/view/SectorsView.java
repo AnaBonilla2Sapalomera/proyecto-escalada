@@ -58,4 +58,11 @@ public class SectorsView {
             throw new RuntimeException(e);
         }
     }
+
+    public void listSectors(List<Sector> sectors) {
+        for (var sector : sectors) {
+            terminal.writer().println(sector);
+        }
+        terminal.flush();
+    }
 }
