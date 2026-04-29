@@ -24,7 +24,6 @@ public class ClimbersController {
                     context.climberDao.save(climber);
                 }
                 case "modify", "delete", "search", "list" -> System.out.println("No implementado aaaun!");
-                // TODO: podriamos gestionar la busqueda con el submenu o con otra funcion xd
                 case "back" -> exit = true;
             }
         }

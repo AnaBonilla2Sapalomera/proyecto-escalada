@@ -2,10 +2,9 @@ package cat.sapalomera.view;
 
 import cat.sapalomera.models.Climber;
 import org.jline.prompt.PrompterFactory;
+import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.Collections;
 
 public class ClimbersView {
@@ -38,45 +37,13 @@ public class ClimbersView {
     }
 
     public Climber showCreateClimberForm() {
-        var prompter = PrompterFactory.create(terminal);
-        var builder = prompter.newBuilder();
+        var reader = LineReaderBuilder.builder().terminal(terminal).build();
 
-        builder.createInputPrompt()
-                .name("fullName").message("Introduce el nombre del escalador: ")
-                .addPrompt();
+        var fullName = FormUtils.askString(reader, "Nombre completo: ");
+        var nickname = FormUtils.askString(reader, "Nombre de usuario: ");
+        var birthDate = FormUtils.askDate(reader, "Fecha de nacimiento: ");
+        var preferredStyle = FormUtils.askString(reader, "Estilo favorito: ");
 
-        builder.createInputPrompt()
-                .name("nickname").message("Introduce el nombre de usuario del escalador: ")
-                .addPrompt();
-
-        builder.createInputPrompt()
-                .name("birthDate").message("Introduce la fecha de nacimiento del escalador: ")
-                .validator(input -> {
-                    try {
-                        LocalDate.parse(input);
-                        return true;
-                    } catch (DateTimeParseException e) {
-                        return false;
-                    }
-                })
-                .addPrompt();
-
-        builder.createInputPrompt()
-                .name("preferredStyle").message("Introduce el estilo favorito del escalador: ")
-                .addPrompt();
-
-        try {
-            var result = prompter.prompt(Collections.emptyList(), builder.build());
-            return new Climber(
-                    0,
-                    result.get("fullName").getResult(),
-                    result.get("nickname").getResult(),
-                    LocalDate.parse(result.get("birthDate").getResult()),
-                    result.get("preferredStyle").getResult()
-            );
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-
+        return new Climber(0, fullName, nickname, birthDate, preferredStyle);
     }
 }
