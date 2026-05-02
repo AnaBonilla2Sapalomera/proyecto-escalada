@@ -5,6 +5,7 @@ import org.jline.prompt.PrompterFactory;
 import org.jline.terminal.Terminal;
 
 import java.util.Collections;
+import java.util.List;
 import java.util.Optional;
 
 public class SchoolsView {
@@ -74,7 +75,13 @@ public class SchoolsView {
         }
     }
 
-    public Optional<School> selectSchool(java.util.List<School> schools) {
+
+    public Optional<School> selectSchool(List<School> schools) {
+        if (schools.isEmpty()) {
+            System.out.println("Ninguna escuela para seleccionar.");
+            return Optional.empty();
+        }
+
         var prompter = PrompterFactory.create(terminal);
         var builder = prompter.newBuilder();
 

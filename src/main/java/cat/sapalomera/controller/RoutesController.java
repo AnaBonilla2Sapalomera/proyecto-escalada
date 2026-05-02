@@ -24,7 +24,11 @@ public class RoutesController {
             var option = view.showSubMenu(sector.getName());
 
             switch (option) {
-                case "create", "modify", "delete", "search", "list" -> System.out.println("No implementado aaaun!");
+                case "create" -> {
+                    var route = view.showCreateRouteForm(sector.getId());
+                    context.routeDao.save(route);
+                }
+                case "modify", "delete", "search", "list" -> System.out.println("No implementado aaaun!");
                 case "back" -> exit = true;
             }
         }

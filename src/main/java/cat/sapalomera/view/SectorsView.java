@@ -2,10 +2,12 @@ package cat.sapalomera.view;
 
 import cat.sapalomera.models.Sector;
 import org.jline.prompt.PrompterFactory;
+import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 public class SectorsView {
@@ -15,6 +17,12 @@ public class SectorsView {
         this.terminal = terminal;
     }
 
+    /**
+     * function to show the submenu of sectors
+     *
+     * @param schoolName the name of the school
+     * @return returns the option selected by the user
+     */
     public String showSubMenu(String schoolName) {
         var prompter = PrompterFactory.create(terminal);
         var builder = prompter.newBuilder();
@@ -38,7 +46,18 @@ public class SectorsView {
         }
     }
 
+    /**
+     * function to select a sector from a list of sectors
+     *
+     * @param sectors the list of sectors to select from
+     * @return returns the selected sector
+     */
     public Optional<Sector> selectSector(List<Sector> sectors) {
+        if (sectors.isEmpty()) {
+            System.out.println("Ningún sector para seleccionar.");
+            return Optional.empty();
+        }
+
         var prompter = PrompterFactory.create(terminal);
         var builder = prompter.newBuilder();
 
@@ -48,6 +67,7 @@ public class SectorsView {
         for (var sector : sectors) {
             listPrompt.newItem(String.valueOf(sector.getId())).text(sector.getName()).add();
         }
+
         listPrompt.addPrompt();
 
         try {
@@ -57,5 +77,33 @@ public class SectorsView {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+    }
+
+    /**
+     * function to show the form to create a new sector
+     *
+     * @param schoolId the id of the school where the sector will be created
+     * @return returns a new sector object with the data from the form
+     */
+    public Sector showCreateSectorForm(long schoolId) {
+        var reader = LineReaderBuilder.builder().terminal(terminal).build();
+
+        var name = FormUtils.askString(reader, "Nombre del sector: ");
+
+        var latitude = FormUtils.askDouble(reader, "Latitud del sector: ");
+        var longitude = FormUtils.askDouble(reader, "Longitud del sector: ");
+
+        var accessInstructions = FormUtils.askString(reader, "Instrucciones de acceso: ");
+
+        var popularity = FormUtils.askInteger(reader, "Popularidad: ");
+        if (popularity < 1 || popularity > 3) {
+            // todo: implementar un mejor input para este XD
+            throw new RuntimeException("Not implemented yet");
+        }
+
+        var terrainTypes = Map.of("rock", "Roca", "ice", "Hielo");
+        var terrainType = FormUtils.askOptions(terminal, "Tipo de terreno: ", terrainTypes);
+
+        return new Sector(0, name, latitude, longitude, accessInstructions, popularity, terrainType, schoolId);
     }
 }
