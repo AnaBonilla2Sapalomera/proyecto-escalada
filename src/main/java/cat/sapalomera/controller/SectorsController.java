@@ -24,7 +24,11 @@ public class SectorsController {
             var option = view.showSubMenu(school.getName());
 
             switch (option) {
-                case "create" -> System.out.println("No implementado aaaun!");
+                case "create" -> {
+                    var sector = view.showCreateSectorForm(school.getId());
+                    context.sectorDao.save(sector);
+                }
+
                 case "manage_routes" -> {
                     var sectors = context.sectorDao.findAll().stream()
                             .filter(s -> s.getSchoolId() == school.getId())

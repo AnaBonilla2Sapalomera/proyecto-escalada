@@ -74,6 +74,7 @@ public class SchoolsView {
         }
     }
 
+
     public Optional<School> selectSchool(java.util.List<School> schools) {
         var prompter = PrompterFactory.create(terminal);
         var builder = prompter.newBuilder();

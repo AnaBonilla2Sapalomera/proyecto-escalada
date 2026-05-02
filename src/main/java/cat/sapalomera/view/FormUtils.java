@@ -1,11 +1,15 @@
 package cat.sapalomera.view;
 
+import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReader;
+import org.jline.terminal.Terminal;
 import org.jline.utils.AttributedStringBuilder;
 import org.jline.utils.AttributedStyle;
 
 import java.time.DateTimeException;
 import java.time.LocalDate;
+import java.util.Collections;
+import java.util.Map;
 
 public class FormUtils {
     private static final String QUESTION_MARK = new AttributedStringBuilder()
@@ -39,4 +43,58 @@ public class FormUtils {
             }
         }
     }
+
+    public static int askInteger(LineReader reader, String message) {
+        while (true) {
+            try {
+                var result = askString(reader, message);
+                return Integer.parseInt(result);
+
+            } catch (NumberFormatException e) {
+                reader.printAbove(
+                        CROSS_MARK + " Introduce un numero!."
+                );
+            }
+        }
+    }
+
+    public static double askDouble(LineReader reader, String message) {
+        while (true) {
+            try {
+                var result = askString(reader, message).replace(",", ".");
+                return Double.parseDouble(result);
+
+            } catch (NumberFormatException e) {
+                reader.printAbove(
+                        CROSS_MARK + " Introduce un double!."
+                );
+            }
+        }
+    }
+
+
+    public static String askOptions(Terminal terminal, String name, String message, Map<String, String> options) {
+        var prompter = PrompterFactory.create(terminal);
+        var builder = prompter.newBuilder();
+
+        var listPromptBuilder = builder.createListPrompt()
+                .name(name)
+                .message(message);
+
+        for (var option : options.entrySet()) {
+            listPromptBuilder.add(option.getKey(), option.getValue());
+        }
+
+        listPromptBuilder.addPrompt();
+
+        try {
+            var result = prompter.prompt(Collections.emptyList(), builder.build());
+
+            return result.get(name).getDisplayResult();
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 }
