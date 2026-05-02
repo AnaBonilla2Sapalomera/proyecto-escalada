@@ -51,7 +51,7 @@ public class FormUtils {
                 return Integer.parseInt(result);
             } catch (NumberFormatException e) {
                 reader.printAbove(
-                        CROSS_MARK + " Introduce un numero!."
+                        CROSS_MARK + " Número inválido. Inténtalo de nuevo."
                 );
             }
         }
@@ -64,7 +64,7 @@ public class FormUtils {
                 return Double.parseDouble(result);
             } catch (NumberFormatException e) {
                 reader.printAbove(
-                        CROSS_MARK + " Introduce un double!."
+                        CROSS_MARK + " Número inválido. Inténtalo de nuevo."
                 );
             }
         }
