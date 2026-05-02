@@ -41,16 +41,16 @@ public class RoutesView {
     public Route showCreateRouteForm(long sectorId) {
         var reader = LineReaderBuilder.builder().terminal(terminal).build();
 
-        var name = FormUtils.askString(reader, "Nombre de la ruta: ");
+        var name = FormUtils.askString(reader, "Nombre de la vía: ");
 
         var routeTypes = Map.of("sport", "Deportiva", "trad", "Tradicional", "ice", "Hielo");
-        var routeType = FormUtils.askOptions(terminal, "Tipo de ruta: ", routeTypes);
+        var routeType = FormUtils.askOptions(terminal, "Tipo de vía: ", routeTypes);
 
         var difficultyTypes = Map.of("3", "Alta", "2", "Media", "1", "Baja");
-        var difficulty = FormUtils.askOptions(terminal, "Dificultad de la ruta: ", difficultyTypes);
+        var difficulty = FormUtils.askOptions(terminal, "Dificultad: ", difficultyTypes);
 
         var statusTypes = Map.of("suitable", "Apta", "construction", "Construccion", "closed", "Cerrada");
-        var status = FormUtils.askOptions(terminal, "Estado de la ruta: ", statusTypes);
+        var status = FormUtils.askOptions(terminal, "Estado: ", statusTypes);
 
         // todo: cambiar a optional
         LocalDate reopeningDate = null;
@@ -59,7 +59,7 @@ public class RoutesView {
         }
 
         // todo: no habría que pedir el id directamente
-        var creatorid = FormUtils.askInteger(reader, "Creador de la ruta: ");
+        var creatorid = FormUtils.askInteger(reader, "Creador: ");
 
         return new Route(0, name, routeType, difficulty, status, reopeningDate, sectorId, creatorid);
     }
