@@ -31,8 +31,6 @@ public class FormUtils {
         return reader.readLine(QUESTION_MARK + ' ' + msgPrompt);
     }
 
-
-
     public static LocalDate askDate(LineReader reader, String message) {
         while (true) {
             try {
@@ -51,7 +49,6 @@ public class FormUtils {
             try {
                 var result = askString(reader, message);
                 return Integer.parseInt(result);
-
             } catch (NumberFormatException e) {
                 reader.printAbove(
                         CROSS_MARK + " Introduce un numero!."
@@ -65,7 +62,6 @@ public class FormUtils {
             try {
                 var result = askString(reader, message).replace(",", ".");
                 return Double.parseDouble(result);
-
             } catch (NumberFormatException e) {
                 reader.printAbove(
                         CROSS_MARK + " Introduce un double!."
@@ -73,7 +69,6 @@ public class FormUtils {
             }
         }
     }
-
 
     public static String askOptions(Terminal terminal, String name, String message, Map<String, String> options) {
         var prompter = PrompterFactory.create(terminal);
@@ -91,9 +86,7 @@ public class FormUtils {
 
         try {
             var result = prompter.prompt(Collections.emptyList(), builder.build());
-
             return result.get(name).getDisplayResult();
-
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

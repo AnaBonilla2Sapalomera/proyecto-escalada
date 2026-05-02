@@ -2,7 +2,6 @@ package cat.sapalomera.controller;
 
 import cat.sapalomera.AppContext;
 import cat.sapalomera.models.School;
-import cat.sapalomera.view.FormUtils;
 import cat.sapalomera.view.SectorsView;
 import org.jline.terminal.Terminal;
 
@@ -29,7 +28,6 @@ public class SectorsController {
                     var sector = view.showCreateSectorForm(school.getId());
                     context.sectorDao.save(sector);
                 }
-
                 case "manage_routes" -> {
                     var sectors = context.sectorDao.findAll().stream()
                             .filter(s -> s.getSchoolId() == school.getId())

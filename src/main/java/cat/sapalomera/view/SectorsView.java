@@ -19,6 +19,7 @@ public class SectorsView {
 
     /**
      * function to show the submenu of sectors
+     *
      * @param schoolName the name of the school
      * @return returns the option selected by the user
      */
@@ -27,7 +28,7 @@ public class SectorsView {
         var builder = prompter.newBuilder();
 
         builder.createListPrompt()
-                .name("option").message("Sectores de " + schoolName + ".\n Selecciona una opción:")
+                .name("option").message("Sectores de " + schoolName + ". Selecciona una opción:")
                 .newItem("create").text("Crear").add()
                 .newItem("manage_routes").text("Gestionar Vías").add()
                 .newItem("modify").text("Modificar").add()
@@ -47,6 +48,7 @@ public class SectorsView {
 
     /**
      * function to select a sector from a list of sectors
+     *
      * @param sectors the list of sectors to select from
      * @return returns the selected sector
      */
@@ -80,12 +82,12 @@ public class SectorsView {
 
     /**
      * function to show the form to create a new sector
+     *
      * @param schoolId the id of the school where the sector will be created
-     * @return  returns a new sector object with the data from the form
+     * @return returns a new sector object with the data from the form
      */
     public Sector showCreateSectorForm(long schoolId) {
         var reader = LineReaderBuilder.builder().terminal(terminal).build();
-
 
         var name = FormUtils.askString(reader, "Nombre del sector: ");
 
