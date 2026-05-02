@@ -52,12 +52,13 @@ public class RoutesView {
         var statusTypes = Map.of("suitable", "Apta", "construction", "Construccion", "closed", "Cerrada");
         var status = FormUtils.askOptions(terminal, "status", "Estado de la ruta: ", statusTypes);
 
+        // todo: cambiar a optional
         LocalDate reopeningDate = null;
-        if (status.equals("closed")) {
-            reopeningDate = FormUtils.askDate(reader, "Fecha de abertura: ");
+        if (!status.equals("suitable")) {
+            reopeningDate = FormUtils.askDate(reader, "Fecha de reabertura: ");
         }
 
-        // Se podria cambiar (long)
+        // todo: no habría que pedir el id directamente
         var creatorid = FormUtils.askInteger(reader, "Creador de la ruta: ");
 
         return new Route(0, name, routeType, difficulty, status, reopeningDate, sectorId, creatorid);
