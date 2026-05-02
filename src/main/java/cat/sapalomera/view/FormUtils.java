@@ -5,6 +5,7 @@ import org.jline.reader.LineReader;
 import org.jline.terminal.Terminal;
 import org.jline.utils.AttributedStringBuilder;
 import org.jline.utils.AttributedStyle;
+import org.jline.utils.InfoCmp;
 
 import java.time.DateTimeException;
 import java.time.LocalDate;
@@ -70,12 +71,14 @@ public class FormUtils {
         }
     }
 
-    public static String askOptions(Terminal terminal, String name, String message, Map<String, String> options) {
+    public static String askOptions(Terminal terminal, String message, Map<String, String> options) {
         var prompter = PrompterFactory.create(terminal);
         var builder = prompter.newBuilder();
 
+        final var keyName = "default";
+
         var listPromptBuilder = builder.createListPrompt()
-                .name(name)
+                .name(keyName)
                 .message(message);
 
         for (var option : options.entrySet()) {
@@ -86,7 +89,11 @@ public class FormUtils {
 
         try {
             var result = prompter.prompt(Collections.emptyList(), builder.build());
-            return result.get(name).getDisplayResult();
+
+            // mover cursor arriba
+            terminal.puts(InfoCmp.Capability.cursor_up);
+
+            return result.get(keyName).getDisplayResult();
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

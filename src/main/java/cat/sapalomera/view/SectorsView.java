@@ -95,10 +95,14 @@ public class SectorsView {
 
         var accessInstructions = FormUtils.askString(reader, "Instrucciones de acceso: ");
 
-        var popularity = FormUtils.askInteger(reader, "Cantidad de popularidad: ");
+        var popularity = FormUtils.askInteger(reader, "Popularidad: ");
+        if (popularity < 1 || popularity > 3) {
+            // todo: implementar un mejor input para este XD
+            throw new RuntimeException("Not implemented yet");
+        }
 
         var terrainTypes = Map.of("rock", "Roca", "ice", "Hielo");
-        var terrainType = FormUtils.askOptions(terminal, "difficulty", "Tipo de terreno: ", terrainTypes);
+        var terrainType = FormUtils.askOptions(terminal, "Tipo de terreno: ", terrainTypes);
 
         return new Sector(0, name, latitude, longitude, accessInstructions, popularity, terrainType, schoolId);
     }

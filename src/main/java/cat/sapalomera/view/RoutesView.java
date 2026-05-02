@@ -44,13 +44,13 @@ public class RoutesView {
         var name = FormUtils.askString(reader, "Nombre de la ruta: ");
 
         var routeTypes = Map.of("sport", "Deportiva", "trad", "Tradicional", "ice", "Hielo");
-        var routeType = FormUtils.askOptions(terminal, "difficulty", "Tipo de ruta: ", routeTypes);
+        var routeType = FormUtils.askOptions(terminal, "Tipo de ruta: ", routeTypes);
 
         var difficultyTypes = Map.of("3", "Alta", "2", "Media", "1", "Baja");
-        var difficulty = FormUtils.askOptions(terminal, "difficulty", "Dificultad de la ruta: ", difficultyTypes);
+        var difficulty = FormUtils.askOptions(terminal, "Dificultad de la ruta: ", difficultyTypes);
 
         var statusTypes = Map.of("suitable", "Apta", "construction", "Construccion", "closed", "Cerrada");
-        var status = FormUtils.askOptions(terminal, "status", "Estado de la ruta: ", statusTypes);
+        var status = FormUtils.askOptions(terminal, "Estado de la ruta: ", statusTypes);
 
         // todo: cambiar a optional
         LocalDate reopeningDate = null;
