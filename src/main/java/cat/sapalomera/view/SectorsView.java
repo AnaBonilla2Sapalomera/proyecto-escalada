@@ -1,6 +1,5 @@
 package cat.sapalomera.view;
 
-import cat.sapalomera.models.Route;
 import cat.sapalomera.models.Sector;
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReaderBuilder;
@@ -28,7 +27,7 @@ public class SectorsView {
         var builder = prompter.newBuilder();
 
         builder.createListPrompt()
-                .name("option").message("Sectores de " + schoolName + ". Selecciona una opción:")
+                .name("option").message("Sectores de " + schoolName + ".\n Selecciona una opción:")
                 .newItem("create").text("Crear").add()
                 .newItem("manage_routes").text("Gestionar Vías").add()
                 .newItem("modify").text("Modificar").add()
@@ -54,6 +53,12 @@ public class SectorsView {
     public Optional<Sector> selectSector(List<Sector> sectors) {
         var prompter = PrompterFactory.create(terminal);
         var builder = prompter.newBuilder();
+
+        if (sectors.isEmpty()) {
+            System.out.println("Error: Nada para seleccionar.");
+
+            return Optional.empty();
+        }
 
         var listPrompt = builder.createListPrompt()
                 .name("sector").message("Selecciona un sector:");
@@ -91,8 +96,8 @@ public class SectorsView {
 
         var popularity = FormUtils.askInteger(reader, "Cantidad de popularidad: ");
 
-        var terrainType = FormUtils.askOptions(terminal, "difficulty", "Tipo de terreno: ",
-                Map.of("rock", "Roca", "ice", "Hielo"));
+        var terrainTypes = Map.of("rock", "Roca", "ice", "Hielo");
+        var terrainType = FormUtils.askOptions(terminal, "difficulty", "Tipo de terreno: ", terrainTypes);
 
         return new Sector(0, name, latitude, longitude, accessInstructions, popularity, terrainType, schoolId);
     }

@@ -1,11 +1,11 @@
 package cat.sapalomera.view;
 
 import cat.sapalomera.models.Route;
-import cat.sapalomera.models.School;
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
 
+import java.time.LocalDate;
 import java.util.Collections;
 import java.util.Map;
 
@@ -21,7 +21,7 @@ public class RoutesView {
         var builder = prompter.newBuilder();
 
         builder.createListPrompt()
-                .name("option").message("Vías de " + sectorName + ". Selecciona una opción:")
+                .name("option").message("Vías de " + sectorName + ". \nSelecciona una opción:")
                 .newItem("create").text("Crear").add()
                 .newItem("modify").text("Modificar").add()
                 .newItem("delete").text("Eliminar").add()
@@ -38,31 +38,36 @@ public class RoutesView {
         }
     }
 
-    public Route showCreateRouteForm() {
+    public Route showCreateRouteForm(long sectorId) {
         var reader = LineReaderBuilder.builder().terminal(terminal).build();
 
 
-        var name = FormUtils.askString(reader, "Nombre completo: ");
+        var name = FormUtils.askString(reader, "Nombre de la ruta: ");
 
-        var routeType = FormUtils.askOptions(terminal, "difficulty", "Tipus de ruta: ",
-                Map.of("sport", "Deportiva", "trad", "Tradicional", "ice", "Hielo"));
+        var routeTypes = Map.of("sport", "Deportiva", "trad", "Tradicional", "ice", "Hielo");
+        var routeType = FormUtils.askOptions(terminal, "difficulty", "Tipo de ruta: ",routeTypes);
 
 
-        var difficulty = FormUtils.askOptions(terminal, "difficulty", "Dificultad de la ruta: ",
-                Map.of("3", "Alta", "2", "Media", "1", "Baja"));
+        var difficultyTypes = Map.of("3", "Alta", "2", "Media", "1", "Baja");
+        var difficulty = FormUtils.askOptions(terminal, "difficulty", "Dificultad de la ruta: ", difficultyTypes);
 
-        var status = FormUtils.askOptions(terminal, "status", "Estado de la ruta: ",
-                Map.of("suitable", "Apta", "construction", "Construccion", "closed", "Cerrada"));
 
-        var reopeningDate = FormUtils.askDate(reader, "Fecha de abertura: ");
+        var statusTypes = Map.of("suitable", "Apta", "construction", "Construccion", "closed", "Cerrada");
+        var status = FormUtils.askOptions(terminal, "status", "Estado de la ruta: ", statusTypes);
 
-        // Se podria cambiar
-        var sectorid = Long.parseLong(FormUtils.askString(reader, "Sector de la ruta: "));
-        var creatorid = Long.parseLong(FormUtils.askString(reader, "Creador de la ruta: "));
+
+        LocalDate reopeningDate = null;
+
+        if (status.equals("closed")) {
+            reopeningDate = FormUtils.askDate(reader, "Fecha de abertura: ");
+        }
+
+        // Se podria cambiar (long)
+        var creatorid = FormUtils.askInteger(reader, "Creador de la ruta: ");
         //
 
 
-        return new Route(0, name, routeType, difficulty, status, reopeningDate, sectorid, creatorid);
+        return new Route(0, name, routeType, difficulty, status, reopeningDate, sectorId, creatorid);
     }
 
 }

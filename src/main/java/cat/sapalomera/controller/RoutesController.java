@@ -11,6 +11,7 @@ public class RoutesController {
     private final RoutesView view;
     private final Sector sector;
 
+
     public RoutesController(AppContext context, Terminal terminal, Sector sector) {
         this.context = context;
         this.terminal = terminal;
@@ -24,7 +25,11 @@ public class RoutesController {
             var option = view.showSubMenu(sector.getName());
 
             switch (option) {
-                case "create" -> view.showCreateRouteForm();
+                case "create" -> {
+                    context.routeDao.save(
+                            view.showCreateRouteForm(sector.getId())
+                    );
+                }
                 case "modify", "delete", "search", "list" -> System.out.println("No implementado aaaun!");
                 case "back" -> exit = true;
             }
