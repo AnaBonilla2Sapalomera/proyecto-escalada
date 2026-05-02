@@ -53,14 +53,13 @@ public class SectorsView {
      * @return returns the selected sector
      */
     public Optional<Sector> selectSector(List<Sector> sectors) {
-        var prompter = PrompterFactory.create(terminal);
-        var builder = prompter.newBuilder();
-
         if (sectors.isEmpty()) {
-            System.out.println("Error: Nada para seleccionar.");
-
+            System.out.println("Ningún sector para seleccionar.");
             return Optional.empty();
         }
+
+        var prompter = PrompterFactory.create(terminal);
+        var builder = prompter.newBuilder();
 
         var listPrompt = builder.createListPrompt()
                 .name("sector").message("Selecciona un sector:");
