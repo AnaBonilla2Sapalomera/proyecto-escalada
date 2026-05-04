@@ -1,13 +1,13 @@
 package cat.sapalomera.view;
 
+import cat.sapalomera.models.Climber;
 import cat.sapalomera.models.Route;
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
 
 import java.time.LocalDate;
-import java.util.Collections;
-import java.util.Map;
+import java.util.*;
 
 public class RoutesView {
     private final Terminal terminal;
@@ -17,11 +17,16 @@ public class RoutesView {
     }
 
     public String showSubMenu(String sectorName) {
+
+        if (sectorName.trim().isBlank()) {
+            return "back";
+        }
+
         var prompter = PrompterFactory.create(terminal);
         var builder = prompter.newBuilder();
 
         builder.createListPrompt()
-                .name("option").message("Vías de " + sectorName + ". Selecciona una opción:")
+                .name("option").message("Vías de " + sectorName + ". \nSelecciona una opción:")
                 .newItem("create").text("Crear").add()
                 .newItem("modify").text("Modificar").add()
                 .newItem("delete").text("Eliminar").add()
@@ -38,7 +43,7 @@ public class RoutesView {
         }
     }
 
-    public Route showCreateRouteForm(long sectorId) {
+    public Optional<Route> showCreateRouteForm(long sectorId, List<Climber> climbers) {
         var reader = LineReaderBuilder.builder().terminal(terminal).build();
 
         var name = FormUtils.askString(reader, "Nombre de la vía: ");
@@ -52,15 +57,25 @@ public class RoutesView {
         var statusTypes = Map.of("suitable", "Apta", "construction", "Construccion", "closed", "Cerrada");
         var status = FormUtils.askOptions(terminal, "Estado: ", statusTypes);
 
-        // todo: cambiar a optional
-        LocalDate reopeningDate = null;
-        if (!status.equals("suitable")) {
-            reopeningDate = FormUtils.askDate(reader, "Fecha de reabertura: ");
+        var reopeningDate = Optional.of(status)
+                .filter(s -> !s.equals("suitable"))
+                .map(s -> FormUtils.askDate(reader, "Fecha de reabertura: "));
+
+        var creator = FormUtils.askString(reader, "Nombre de usuario del creador: ");
+
+        var creatorid = climbers.stream()
+                .filter(c -> Objects.equals(c.getNickname(), creator))
+                .findFirst()
+                .map(Climber::getId)
+                .orElse(0L);
+
+        if (creatorid == 0L) {
+            return Optional.empty();
         }
 
-        // todo: no habría que pedir el id directamente
-        var creatorid = FormUtils.askInteger(reader, "Creador: ");
 
-        return new Route(0, name, routeType, difficulty, status, reopeningDate, sectorId, creatorid);
+        return Optional.of(
+                new Route(0, name, routeType, difficulty, status, reopeningDate, sectorId, creatorid)
+        );
     }
 }

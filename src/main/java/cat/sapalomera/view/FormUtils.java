@@ -2,6 +2,7 @@ package cat.sapalomera.view;
 
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReader;
+import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
 import org.jline.utils.AttributedStringBuilder;
 import org.jline.utils.AttributedStyle;
@@ -10,6 +11,7 @@ import org.jline.utils.InfoCmp;
 import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.Map;
 
 public class FormUtils {
@@ -30,6 +32,24 @@ public class FormUtils {
                 .toAnsi();
 
         return reader.readLine(QUESTION_MARK + ' ' + msgPrompt);
+    }
+
+    public static void showError(String message) {
+        var msgPrompt = new AttributedStringBuilder()
+                .style(AttributedStyle.DEFAULT.foreground(AttributedStyle.RED).bold())
+                .append(message)
+                .toAnsi();
+
+        System.out.println(msgPrompt);;
+    }
+
+    public static void showMessage(String message) {
+        var msgPrompt = new AttributedStringBuilder()
+                .style(AttributedStyle.DEFAULT.foreground(AttributedStyle.BLUE).bold())
+                .append(message)
+                .toAnsi();
+
+        System.out.println(msgPrompt);;
     }
 
     public static LocalDate askDate(LineReader reader, String message) {
@@ -81,9 +101,10 @@ public class FormUtils {
                 .name(keyName)
                 .message(message);
 
-        for (var option : options.entrySet()) {
-            listPromptBuilder.add(option.getKey(), option.getValue());
-        }
+        options.entrySet().stream()
+                .sorted(Map.Entry.comparingByKey(Comparator.reverseOrder()))
+                .forEachOrdered(e ->
+                        listPromptBuilder.newItem(e.getKey()).text(e.getValue()).add());
 
         listPromptBuilder.addPrompt();
 

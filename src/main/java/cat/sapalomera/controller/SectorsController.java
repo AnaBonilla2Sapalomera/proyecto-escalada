@@ -2,6 +2,7 @@ package cat.sapalomera.controller;
 
 import cat.sapalomera.AppContext;
 import cat.sapalomera.models.School;
+import cat.sapalomera.view.FormUtils;
 import cat.sapalomera.view.SectorsView;
 import org.jline.terminal.Terminal;
 
@@ -29,11 +30,13 @@ public class SectorsController {
                     context.sectorDao.save(sector);
                 }
                 case "manage_routes" -> {
-                    var sectors = context.sectorDao.findAll().stream()
-                            .filter(s -> s.getSchoolId() == school.getId())
-                            .toList();
-                    var selected = view.selectSector(sectors);
-                    selected.ifPresent(sector -> new RoutesController(context, terminal, sector).showSubMenu());
+                    var sectors = context.sectorDao.findAllById(school.getId());
+                    var sector = view.selectSector(sectors);
+                    sector.ifPresentOrElse(
+                            s -> new RoutesController(context, terminal, s).showSubMenu(),
+                            () -> FormUtils.showMessage("No se han encontrado sectores.")
+                    );
+
                 }
                 case "modify", "delete", "search", "list" -> System.out.println("No implementado aaaun!");
                 case "back" -> exit = true;
