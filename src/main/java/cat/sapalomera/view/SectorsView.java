@@ -5,10 +5,7 @@ import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 public class SectorsView {
     private final Terminal terminal;
@@ -99,7 +96,7 @@ public class SectorsView {
                 "1", "Baja");
         var popularity = Integer.parseInt(FormUtils.askOptions(terminal, "Popularidad: ", rankPopularity));
 
-        var terrainTypes = Map.of("rock", "Roca", "ice", "Hielo");
+        var terrainTypes = Map.of("rock", "Roca (Clásica/Esportiva)", "ice", "Hielo (Gel)");
         var terrainType = FormUtils.askOptions(terminal, "Tipo de terreno: ", terrainTypes);
 
         return new Sector(0, name, latitude, longitude, accessInstructions, popularity, terrainType, schoolId);
