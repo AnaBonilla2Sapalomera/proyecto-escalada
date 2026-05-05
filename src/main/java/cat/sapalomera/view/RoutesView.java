@@ -2,7 +2,7 @@ package cat.sapalomera.view;
 
 import cat.sapalomera.models.Climber;
 import cat.sapalomera.models.Route;
-import cat.sapalomera.models.RouteSection;
+import cat.sapalomera.models.RoutePitch;
 import cat.sapalomera.models.Sector;
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReaderBuilder;
@@ -67,13 +67,13 @@ public class RoutesView {
         ));
         var creatorId = Long.parseUnsignedLong(FormUtils.askOptions(terminal, "Creador: ", creatorMap));
 
-        var numberOfSections = routeType.equals("sport")
+        var numberOfPitches = routeType.equals("sport")
                 ? 1
                 : FormUtils.askUnsignedInt(reader, "Número de vías: ");
 
-        var routeSections = showRouteSectionForm(numberOfSections, routeType);
+        var routePitches = showRoutePitchesForm(numberOfPitches, routeType);
 
-        return new Route(0, name, routeType, difficulty, status, reopeningDate, sector.getId(), creatorId, routeSections);
+        return new Route(0, name, routeType, difficulty, status, reopeningDate, sector.getId(), creatorId, routePitches);
     }
 
     private List<String> getAnchorsForRoute(String routeType) {
@@ -86,7 +86,7 @@ public class RoutesView {
         };
     }
 
-    private List<RouteSection> showRouteSectionForm(int quantity, String routeType) {
+    private List<RoutePitch> showRoutePitchesForm(int quantity, String routeType) {
         var reader = LineReaderBuilder.builder().terminal(terminal).build();
 
         var anchors = getAnchorsForRoute(routeType);
@@ -102,17 +102,17 @@ public class RoutesView {
                 "S", "Sur"
         );
 
-        var list = new ArrayList<RouteSection>(quantity);
+        var list = new ArrayList<RoutePitch>(quantity);
 
         for (var i = 0; i < quantity; i++) {
-            FormUtils.showMessage(terminal, "Creación de la sección " + (i + 1) + ":");
+            FormUtils.showMessage(terminal, "Creación del largo " + (i + 1) + ":");
 
-            var length = FormUtils.askDouble(reader, "Largo de la sección (Km): ");
+            var length = FormUtils.askDouble(reader, "Longitud del largo (Km): ");
             var orientation = FormUtils.askOptions(terminal, "Selecciona la orientación: ", orientations);
             var anchor = FormUtils.askListOptions(terminal, "Selecciona el anclaje: ", anchors);
             var rockType = FormUtils.askListOptions(terminal, "Selecciona tipo de roca: ", rockTypes);
 
-            list.add(new RouteSection(
+            list.add(new RoutePitch(
                     0,
                     i + 1,
                     length,
