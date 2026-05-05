@@ -36,11 +36,8 @@ public class SectorsController {
                 }
                 case "manage_routes" -> {
                     var sectors = context.sectorDao.findAllBySchool(school);
-                    var sector = view.selectSector(sectors);
-                    sector.ifPresentOrElse(
-                            s -> new RoutesController(context, terminal, s).showSubMenu(),
-                            () -> FormUtils.showMessage("No se han encontrado sectores.")
-                    );
+                    view.selectSector(sectors)
+                            .ifPresent(sector -> new RoutesController(context, terminal, sector).showSubMenu());
                 }
                 case "modify", "delete", "search" -> System.out.println("No implementado aaaun!");
                 case "list" -> {

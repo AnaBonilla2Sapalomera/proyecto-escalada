@@ -17,11 +17,6 @@ public class RoutesView {
     }
 
     public String showSubMenu(String sectorName) {
-
-        if (sectorName.trim().isBlank()) {
-            return "back";
-        }
-
         var prompter = PrompterFactory.create(terminal);
         var builder = prompter.newBuilder();
 
