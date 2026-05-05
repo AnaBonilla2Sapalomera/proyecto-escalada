@@ -1,11 +1,13 @@
 package cat.sapalomera.view;
 
 import cat.sapalomera.models.Climber;
+
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
 
 import java.util.Collections;
+import java.util.List;
 
 public class ClimbersView {
     private final Terminal terminal;
@@ -45,5 +47,32 @@ public class ClimbersView {
         var preferredStyle = FormUtils.askString(reader, "Estilo favorito: ");
 
         return new Climber(0, fullName, nickname, birthDate, preferredStyle);
+    }
+
+    public void listClimbers(List<Climber> climbers) {
+        if (climbers.isEmpty()) {
+            terminal.writer().println("No hay escaladores registradas.");
+            terminal.flush();
+            return;
+        }
+
+        var table = new TableUtil(terminal);
+
+        var headers = new String[]{
+                "ID",
+                "Nombre",
+                "Nombre de usuario",
+                "Fecha de nacimiento",
+                "Estilo favorito",
+        };
+
+        table.printTable(
+                headers,
+                climbers,
+                Climber::getId,
+                Climber::getFullName,
+                Climber::getBirthDate,
+                Climber::getPreferredStyle
+        );
     }
 }
