@@ -64,6 +64,8 @@ public class RoutesView {
                 .filter(s -> !s.equals("suitable"))
                 .map(s -> FormUtils.askDate(reader, "Fecha de reabertura: "));
 
+        // todo: hay que implementar que depende del tipo de via nos presente el formulario de secciones de via
+
         var creator = FormUtils.askString(reader, "Nombre de usuario del creador: ");
 
         return climbers.stream()
