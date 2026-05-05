@@ -4,6 +4,7 @@ import cat.sapalomera.AppContext;
 import cat.sapalomera.models.School;
 import cat.sapalomera.view.FormUtils;
 import cat.sapalomera.view.SectorsView;
+import org.jline.reader.UserInterruptException;
 import org.jline.terminal.Terminal;
 
 public class SectorsController {
@@ -26,8 +27,12 @@ public class SectorsController {
 
             switch (option) {
                 case "create" -> {
-                    var sector = view.showCreateSectorForm(school.getId());
-                    context.sectorDao.save(sector);
+                    try {
+                        var sector = view.showCreateSectorForm(school.getId());
+                        context.sectorDao.save(sector);
+                    } catch (UserInterruptException e) {
+                        FormUtils.showMessage("Formulario cancelado.");
+                    }
                 }
                 case "manage_routes" -> {
                     var sectors = context.sectorDao.findAllBySchool(school);

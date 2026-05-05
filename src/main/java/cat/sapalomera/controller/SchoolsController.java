@@ -3,6 +3,7 @@ package cat.sapalomera.controller;
 import cat.sapalomera.AppContext;
 import cat.sapalomera.view.FormUtils;
 import cat.sapalomera.view.SchoolsView;
+import org.jline.reader.UserInterruptException;
 import org.jline.terminal.Terminal;
 
 public class SchoolsController {
@@ -23,8 +24,12 @@ public class SchoolsController {
 
             switch (option) {
                 case "create" -> {
-                    var school = view.showCreateSchoolForm();
-                    context.schoolDao.save(school);
+                    try {
+                        var school = view.showCreateSchoolForm();
+                        context.schoolDao.save(school);
+                    } catch (UserInterruptException e) {
+                        FormUtils.showMessage("Formulario cancelado.");
+                    }
                 }
                 case "manage_sectors" -> {
                     var schools = context.schoolDao.findAll();
