@@ -27,11 +27,11 @@ public class RoutesController {
             switch (option) {
                 case "create" -> {
                     var climbers = context.climberDao.findAll();
-                    view.showCreateRouteForm(sector.getId(), climbers)
-                            .ifPresentOrElse(
-                                    context.routeDao::save,
-                                    () -> FormUtils.showError("Error al crear la ruta.")
-                            );
+                    var route = view.showCreateRouteForm(sector.getId(), climbers);
+                    route.ifPresentOrElse(
+                            context.routeDao::save,
+                            () -> FormUtils.showMessage("Vía no creada.")
+                    );
                 }
                 case "modify", "delete", "search" -> System.out.println("No implementado aaaun!");
                 case "list" -> {
