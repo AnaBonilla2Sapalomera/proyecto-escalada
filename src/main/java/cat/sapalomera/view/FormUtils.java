@@ -1,5 +1,6 @@
 package cat.sapalomera.view;
 
+import cat.sapalomera.utils.RegexInputValidator;
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReader;
 import org.jline.terminal.Terminal;
@@ -42,16 +43,6 @@ public class FormUtils {
         }
     }
 
-    public static void showMessage(Terminal terminal, String message) {
-        var msgPrompt = new AttributedStringBuilder()
-                .style(AttributedStyle.DEFAULT.foreground(AttributedStyle.BLUE).bold())
-                .append(message)
-                .toAnsi();
-
-        terminal.writer().println(msgPrompt);
-        terminal.flush();
-    }
-
     public static LocalDate askDate(LineReader reader, String message) {
         while (true) {
             try {
@@ -65,11 +56,18 @@ public class FormUtils {
         }
     }
 
-    public static int askUnsignedInt(LineReader reader, String message) {
+    public static int askUnsignedInt(LineReader reader, String message, int minInclusive) {
         while (true) {
             try {
-                var result = askString(reader, message);
-                return Integer.parseUnsignedInt(result);
+                var result = Integer.parseUnsignedInt(askString(reader, message));
+                if (result >= minInclusive) {
+                    return result;
+                }
+
+
+                reader.printAbove(
+                        CROSS_MARK + " El valor debe ser mayor o igual a " + minInclusive + "."
+                );
             } catch (NumberFormatException e) {
                 reader.printAbove(
                         CROSS_MARK + " Número inválido. Inténtalo de nuevo."
@@ -88,6 +86,19 @@ public class FormUtils {
                         CROSS_MARK + " Número inválido. Inténtalo de nuevo."
                 );
             }
+        }
+    }
+
+    public static String askWithValidator(LineReader reader, RegexInputValidator validator, String message) {
+        while (true) {
+            var result = askString(reader, message);
+            if (validator.isValid(result)) {
+                return result;
+            }
+
+            reader.printAbove(
+                    CROSS_MARK + " " + validator.getNotValidMessage()
+            );
         }
     }
 
@@ -129,4 +140,13 @@ public class FormUtils {
         }
     }
 
+    public static void showMessage(Terminal terminal, String message) {
+        var msgPrompt = new AttributedStringBuilder()
+                .style(AttributedStyle.DEFAULT.foreground(AttributedStyle.BLUE).bold())
+                .append(message)
+                .toAnsi();
+
+        terminal.writer().println(msgPrompt);
+        terminal.flush();
+    }
 }
