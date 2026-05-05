@@ -60,7 +60,7 @@ public class ClimbersView {
 
         var headers = new String[]{
                 "ID",
-                "Nombre",
+                "Nombre completo",
                 "Nombre de usuario",
                 "Fecha de nacimiento",
                 "Estilo favorito",
@@ -71,6 +71,7 @@ public class ClimbersView {
                 climbers,
                 Climber::getId,
                 Climber::getFullName,
+                Climber::getNickname,
                 Climber::getBirthDate,
                 Climber::getPreferredStyle
         );
