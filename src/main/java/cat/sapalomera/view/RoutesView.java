@@ -102,7 +102,7 @@ public class RoutesView {
                 "S", "Sur"
         );
 
-        var list = new ArrayList<RouteSection>();
+        var list = new ArrayList<RouteSection>(quantity);
 
         for (var i = 0; i < quantity; i++) {
             FormUtils.showMessage(terminal, "Creación de la sección " + (i + 1) + ":");
