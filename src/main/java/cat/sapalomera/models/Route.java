@@ -13,13 +13,13 @@ public class Route {
     private Optional<LocalDate> reopeningDate;
     private long sectorId;
     private long creatorId;
-    private List<RouteSection> routeSections;
+    private List<RoutePitch> routePitches;
 
     public Route() {
     }
 
     public Route(long id, String name, String routeType, String difficulty, String status,
-                 Optional<LocalDate> reopeningDate, long sectorId, long creatorId, List<RouteSection> routeSections) {
+                 Optional<LocalDate> reopeningDate, long sectorId, long creatorId, List<RoutePitch> routePitches) {
         this.id = id;
         this.name = name;
         this.routeType = routeType;
@@ -28,7 +28,7 @@ public class Route {
         this.reopeningDate = reopeningDate;
         this.sectorId = sectorId;
         this.creatorId = creatorId;
-        this.routeSections = routeSections;
+        this.routePitches = routePitches;
     }
 
     public long getId() {
@@ -96,12 +96,12 @@ public class Route {
         this.creatorId = creatorId;
     }
 
-    public List<RouteSection> getRouteSections() {
-        return routeSections;
+    public List<RoutePitch> getRoutePitches() {
+        return routePitches;
     }
 
-    public void setRouteSections(List<RouteSection> routeSections) {
-        this.routeSections = routeSections;
+    public void setRoutePitches(List<RoutePitch> routePitches) {
+        this.routePitches = routePitches;
     }
 
     @Override

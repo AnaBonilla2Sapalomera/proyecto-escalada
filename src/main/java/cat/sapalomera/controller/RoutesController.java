@@ -30,7 +30,7 @@ public class RoutesController {
                     try {
                         var climbers = context.climberDao.findAll();
                         var route = view.showCreateRouteForm(sector, climbers);
-                        // todo: hay que guardar también las secciones de la vía
+                        // todo: hay que guardar también los largos de la vía
                         context.routeDao.save(route);
                     } catch (UserInterruptException e) {
                         FormUtils.showMessage(terminal, "Formulario cancelado.");

@@ -1,19 +1,19 @@
 package cat.sapalomera.models;
 
-public class RouteSection {
+public class RoutePitch {
     private long id;
-    private int sectionIndex;
+    private int pitchIndex;
     private double length;
     private String orientation; // N, NE, NO, SE, SO, E, O, S
     private String anchor;
     private String rockType;
     private long routeId;
 
-    public RouteSection() {}
+    public RoutePitch() {}
 
-    public RouteSection(long id, int sectionIndex, double length, String orientation, String anchor, String rockType, long routeId) {
+    public RoutePitch(long id, int pitchIndex, double length, String orientation, String anchor, String rockType, long routeId) {
         this.id = id;
-        this.sectionIndex = sectionIndex;
+        this.pitchIndex = pitchIndex;
         this.length = length;
         this.orientation = orientation;
         this.anchor = anchor;
@@ -24,8 +24,8 @@ public class RouteSection {
     public long getId() { return id; }
     public void setId(long id) { this.id = id; }
 
-    public int getSectionIndex() { return sectionIndex; }
-    public void setSectionIndex(int sectionIndex) { this.sectionIndex = sectionIndex; }
+    public int getPitchIndex() { return pitchIndex; }
+    public void setPitchIndex(int pitchIndex) { this.pitchIndex = pitchIndex; }
 
     public double getLength() { return length; }
     public void setLength(double length) { this.length = length; }

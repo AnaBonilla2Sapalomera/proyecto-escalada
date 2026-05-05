@@ -59,17 +59,17 @@ CREATE TABLE IF NOT EXISTS routes
     CHECK (difficulty REGEXP '^\d[abc]?\+?$')
 );
 
-CREATE TABLE IF NOT EXISTS route_sections
+CREATE TABLE IF NOT EXISTS route_pitch
 (
-    id            IDENTITY PRIMARY KEY,
-    section_index INT                                               NOT NULL,
-    length        DOUBLE                                            NOT NULL,
-    orientation   ENUM ('N', 'NE', 'NO', 'SE', 'SO', 'E', 'O', 'S') NOT NULL,
-    anchor        VARCHAR(100)                                      NOT NULL,
-    rock_type     VARCHAR(100)                                      NOT NULL,
-    route_id      BIGINT                                            NOT NULL,
+    id          IDENTITY PRIMARY KEY,
+    pitch_index INT                                               NOT NULL,
+    length      DOUBLE                                            NOT NULL,
+    orientation ENUM ('N', 'NE', 'NO', 'SE', 'SO', 'E', 'O', 'S') NOT NULL,
+    anchor      VARCHAR(100)                                      NOT NULL,
+    rock_type   VARCHAR(100)                                      NOT NULL,
+    route_id    BIGINT                                            NOT NULL,
     FOREIGN KEY (route_id) REFERENCES routes (id),
-    CONSTRAINT route_section_index_unique UNIQUE (section_index, route_id)
+    CONSTRAINT route_pitch_index_unique UNIQUE (pitch_index, route_id)
 );
 
 CREATE TABLE IF NOT EXISTS route_restrictions

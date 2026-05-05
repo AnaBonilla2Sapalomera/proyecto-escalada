@@ -1,25 +1,25 @@
 package cat.sapalomera.models.dao.h2;
 
-import cat.sapalomera.models.RouteSection;
-import cat.sapalomera.models.dao.RouteSectionDAO;
+import cat.sapalomera.models.RoutePitch;
+import cat.sapalomera.models.dao.RoutePitchDAO;
 import org.jdbi.v3.core.Jdbi;
 
 import java.util.List;
 import java.util.Optional;
 
-public class RouteSectionDAOH2 implements RouteSectionDAO {
+public class RoutePitchDAOH2 implements RoutePitchDAO {
     private final Jdbi jdbi;
 
-    public RouteSectionDAOH2(Jdbi jdbi) {
+    public RoutePitchDAOH2(Jdbi jdbi) {
         this.jdbi = jdbi;
     }
 
     @Override
-    public void save(RouteSection section) {
+    public void save(RoutePitch pitch) {
         jdbi.withHandle(handle ->
             handle.createUpdate("""
-                insert into ROUTE_SECTIONS (
-                    SECTION_INDEX,
+                insert into ROUTE_PITCH (
+                    PITCH_INDEX,
                     LENGTH,
                     ORIENTATION,
                     ANCHOR,
@@ -27,7 +27,7 @@ public class RouteSectionDAOH2 implements RouteSectionDAO {
                     ROUTE_ID
                 )
                 values (
-                    :sectionIndex,
+                    :pitchIndex,
                     :length,
                     :orientation,
                     :anchor,
@@ -35,18 +35,18 @@ public class RouteSectionDAOH2 implements RouteSectionDAO {
                     :routeId
                 )
             """)
-            .bindBean(section)
+            .bindBean(pitch)
             .execute()
         );
     }
 
     @Override
-    public void update(RouteSection section) {
+    public void update(RoutePitch pitch) {
         jdbi.useHandle(handle ->
             handle.createUpdate("""
-                update ROUTE_SECTIONS
+                update ROUTE_PITCH
                 set
-                    SECTION_INDEX = :sectionIndex,
+                    PITCH_INDEX = :pitchIndex,
                     LENGTH = :length,
                     ORIENTATION = :orientation,
                     ANCHOR = :anchor,
@@ -54,45 +54,45 @@ public class RouteSectionDAOH2 implements RouteSectionDAO {
                     ROUTE_ID = :routeId
                 where ID = :id
             """)
-            .bindBean(section)
+            .bindBean(pitch)
             .execute()
         );
     }
 
     @Override
-    public void delete(RouteSection section) {
+    public void delete(RoutePitch pitch) {
         jdbi.useHandle(handle ->
             handle.createUpdate("""
-                delete from ROUTE_SECTIONS
+                delete from ROUTE_PITCH
                 where ID = :id
             """)
-            .bind("id", section.getId())
+            .bind("id", pitch.getId())
             .execute()
         );
     }
 
     @Override
-    public Optional<RouteSection> findById(Long id) {
+    public Optional<RoutePitch> findById(Long id) {
         return jdbi.withHandle(handle ->
             handle.createQuery("""
                 select *
-                from ROUTE_SECTIONS
+                from ROUTE_PITCH
                 where ID = :id
             """)
             .bind("id", id)
-            .mapToBean(RouteSection.class)
+            .mapToBean(RoutePitch.class)
             .findOne()
         );
     }
 
     @Override
-    public List<RouteSection> findAll() {
+    public List<RoutePitch> findAll() {
         return jdbi.withHandle(handle ->
             handle.createQuery("""
                 select *
-                from ROUTE_SECTIONS
+                from ROUTE_PITCH
             """)
-            .mapToBean(RouteSection.class)
+            .mapToBean(RoutePitch.class)
             .list()
         );
     }
