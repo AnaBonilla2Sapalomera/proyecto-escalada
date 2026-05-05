@@ -24,7 +24,7 @@ public class FormUtils {
 
     public static String askString(LineReader reader, String message) {
         var msgPrompt = new AttributedStringBuilder()
-                .style(AttributedStyle.DEFAULT.foreground(AttributedStyle.BLUE).bold())
+                .style(AttributedStyle.DEFAULT.bold())
                 .append(message)
                 .toAnsi();
 

@@ -61,6 +61,10 @@ public class RoutesView {
                 .filter(s -> !s.equals("suitable"))
                 .map(s -> FormUtils.askDate(reader, "Fecha de reabertura: "));
 
+        var creator = FormUtils.askString(reader, "Nombre de usuario del creador: ");
+
+        FormUtils.showMessage("Creación de las secciones: ");
+
         var numberOfSections = routeType.equals("sport")
                 ? 1
                 : FormUtils.askUnsignedInt(reader, "Número de vías: ");
@@ -68,10 +72,8 @@ public class RoutesView {
         // todo: devolver esto de alguna forma
         var routeSections = showRouteSectionForm(
                 numberOfSections,
-                getRockTypesForRoute(routeType)
+                routeType
         );
-
-        var creator = FormUtils.askString(reader, "Nombre de usuario del creador: ");
 
         return climbers.stream()
                 .filter(c -> Objects.equals(c.getNickname(), creator))
@@ -79,6 +81,15 @@ public class RoutesView {
                 .map(Climber::getId)
                 .map(creatorId -> new Route(0, name, routeType, difficulty, status, reopeningDate, sectorId, creatorId));
 
+    }
+
+    private List<String> getAnchorsForRoute(String routeType) {
+        return switch (routeType) {
+            case "sport" -> List.of();
+            case "trad" -> List.of();
+            case "ice" -> List.of();
+            default -> throw new IllegalStateException("Unexpected value: " + routeType);
+        };
     }
 
     private List<String> getRockTypesForRoute(String routeType) {
@@ -90,13 +101,42 @@ public class RoutesView {
         };
     }
 
-    private List<RouteSection> showRouteSectionForm(int quantity, List<String> rockTypes) {
+    private List<RouteSection> showRouteSectionForm(int quantity, String routeType) {
+        var reader = LineReaderBuilder.builder().terminal(terminal).build();
+
+        var anchors = getAnchorsForRoute(routeType);
+        var rockTypes = getRockTypesForRoute(routeType);
+
         var list = new ArrayList<RouteSection>();
 
         for (var i = 0; i < quantity; i++) {
-            // todo: formulario
+            var length = FormUtils.askDouble(reader, "Largo de la sección (Km): ");
 
-            FormUtils.askListOptions(terminal, "Selecciona tipo de roca: ", rockTypes);
+            var orientations = Map.of(
+                    "N", "Norte",
+                    "NE", "Noreste",
+                    "NO", "Noroeste",
+                    "SE", "Sureste",
+                    "SO", "Suroeste",
+                    "E", "Este",
+                    "O", "Oeste",
+                    "S", "Sur"
+            );
+            var orientation = FormUtils.askOptions(terminal, "Selecciona la orientación: ", orientations);
+
+            var anchor = FormUtils.askListOptions(terminal, "Selecciona el anclaje: ", anchors);
+
+            var rockType = FormUtils.askListOptions(terminal, "Selecciona tipo de roca: ", rockTypes);
+
+            list.add(new RouteSection(
+                    0,
+                    i + 1,
+                    length,
+                    orientation,
+                    anchor,
+                    rockType,
+                    0
+            ));
         }
 
         return list;
