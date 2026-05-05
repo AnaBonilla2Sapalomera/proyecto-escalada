@@ -6,8 +6,11 @@ import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
 
-import java.time.LocalDate;
-import java.util.*;
+import java.util.Collections;
+import java.util.Optional;
+import java.util.Map;
+import java.util.List;
+import java.util.Objects;
 
 public class RoutesView {
     private final Terminal terminal;
@@ -63,19 +66,11 @@ public class RoutesView {
 
         var creator = FormUtils.askString(reader, "Nombre de usuario del creador: ");
 
-        var creatorid = climbers.stream()
+        return climbers.stream()
                 .filter(c -> Objects.equals(c.getNickname(), creator))
                 .findFirst()
                 .map(Climber::getId)
-                .orElse(0L);
+                .map(creatorId -> new Route(0, name, routeType, difficulty, status, reopeningDate, sectorId, creatorId));
 
-        if (creatorid == 0L) {
-            return Optional.empty();
-        }
-
-
-        return Optional.of(
-                new Route(0, name, routeType, difficulty, status, reopeningDate, sectorId, creatorid)
-        );
     }
 }
