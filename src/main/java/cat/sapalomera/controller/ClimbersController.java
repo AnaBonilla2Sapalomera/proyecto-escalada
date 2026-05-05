@@ -23,7 +23,11 @@ public class ClimbersController {
                     var climber = view.showCreateClimberForm();
                     context.climberDao.save(climber);
                 }
-                case "modify", "delete", "search", "list" -> System.out.println("No implementado aaaun!");
+                case "modify", "delete", "search" -> System.out.println("No implementado aaaun!");
+                case "list" -> {
+                    var climbers = context.climberDao.findAll();
+                    view.listClimbers(climbers);
+                }
                 case "back" -> exit = true;
             }
         }

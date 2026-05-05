@@ -51,7 +51,7 @@ public class ClimbersView {
 
     public void listClimbers(List<Climber> climbers) {
         if (climbers.isEmpty()) {
-            terminal.writer().println("No hay escaladores registradas.");
+            terminal.writer().println("No hay escaladores registrados.");
             terminal.flush();
             return;
         }
