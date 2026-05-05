@@ -97,9 +97,30 @@ public class SchoolsView {
     }
 
     public void listSchools(List<School> schools) {
-        for (var school : schools) {
-            terminal.writer().println(school);
+        if (schools.isEmpty()) {
+            terminal.writer().println("No hay escuelas registradas.");
+            terminal.flush();
+            return;
         }
-        terminal.flush();
+
+        var table = new TableUtil(terminal);
+
+        var headers = new String[]{
+                "ID",
+                "Nombre",
+                "Localización",
+                "Instrucciones de acceso",
+                "Popularidad",
+        };
+
+        table.printTable(
+                headers,
+                schools,
+                School::getId,
+                School::getName,
+                School::getLocation,
+                School::getAccessInstructions,
+                School::getPopularity
+        );
     }
 }
