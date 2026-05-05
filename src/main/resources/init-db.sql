@@ -1,10 +1,10 @@
 CREATE TABLE IF NOT EXISTS climbers
 (
     id              IDENTITY PRIMARY KEY,
-    full_name       VARCHAR(255) NOT NULL,
-    nickname        VARCHAR(255) NOT NULL,
-    birth_date      DATE         NOT NULL,
-    preferred_style VARCHAR(255),
+    full_name       VARCHAR(255)                  NOT NULL,
+    nickname        VARCHAR(255)                  NOT NULL,
+    birth_date      DATE                          NOT NULL,
+    preferred_style ENUM ('sport', 'trad', 'ice') NOT NULL,
     CONSTRAINT climber_nickname_unique UNIQUE (nickname)
 );
 

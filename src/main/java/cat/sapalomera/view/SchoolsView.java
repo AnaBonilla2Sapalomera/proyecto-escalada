@@ -43,10 +43,10 @@ public class SchoolsView {
     public School showCreateSchoolForm() {
         var reader = LineReaderBuilder.builder().terminal(terminal).build();
 
-        var name = FormUtils.askString(reader, "Nombre de la escuela: ");
+        var name = FormUtils.askStringRequired(reader, "Nombre de la escuela: ");
 
-        var location = FormUtils.askString(reader, "Localizacion de la escuela: ");
-        var accessInstructions = FormUtils.askString(reader, "Instrucciones de acceso: ");
+        var location = FormUtils.askStringRequired(reader, "Localizacion de la escuela: ");
+        var accessInstructions = FormUtils.askStringRequired(reader, "Instrucciones de acceso: ");
 
         var rankPopularity = Map.of("3", "Alta", "2", "Media", "1", "Baja");
         var popularity = FormUtils.askOptions(terminal, "Introduce la popularidad: ", rankPopularity);

@@ -86,12 +86,12 @@ public class SectorsView {
     public Sector showCreateSectorForm(long schoolId) {
         var reader = LineReaderBuilder.builder().terminal(terminal).build();
 
-        var name = FormUtils.askString(reader, "Nombre del sector: ");
+        var name = FormUtils.askStringRequired(reader, "Nombre del sector: ");
 
         var latitude = FormUtils.askDouble(reader, "Latitud del sector: ");
         var longitude = FormUtils.askDouble(reader, "Longitud del sector: ");
 
-        var accessInstructions = FormUtils.askString(reader, "Instrucciones de acceso: ");
+        var accessInstructions = FormUtils.askStringRequired(reader, "Instrucciones de acceso: ");
 
         var rankPopularity = Map.of("3", "Alta",
                 "2", "Media",

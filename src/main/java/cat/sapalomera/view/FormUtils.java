@@ -22,13 +22,24 @@ public class FormUtils {
             .append("✘")
             .toAnsi();
 
-    public static String askString(LineReader reader, String message) {
+    private static String askString(LineReader reader, String message) {
         var msgPrompt = new AttributedStringBuilder()
                 .style(AttributedStyle.DEFAULT.bold())
                 .append(message)
                 .toAnsi();
 
         return reader.readLine(QUESTION_MARK + ' ' + msgPrompt);
+    }
+
+    public static String askStringRequired(LineReader reader, String message) {
+        while (true) {
+            var str = askString(reader, message);
+            if (str.isBlank()) {
+                reader.printAbove(CROSS_MARK + " Este campo es obligatorio.");
+            } else {
+                return str;
+            }
+        }
     }
 
     public static void showMessage(Terminal terminal, String message) {

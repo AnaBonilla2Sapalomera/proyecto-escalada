@@ -43,7 +43,7 @@ public class RoutesView {
     public Route showCreateRouteForm(Sector sector, List<Climber> climbers) {
         var reader = LineReaderBuilder.builder().terminal(terminal).build();
 
-        var name = FormUtils.askString(reader, "Nombre de la vía: ");
+        var name = FormUtils.askStringRequired(reader, "Nombre de la vía: ");
 
         // ya que los sectores de hielo solo pueden ser de hielo, solo se preguntará cuando pueda ser deportiva o clásica
         var routeTypes = Map.of("sport", "Deportiva", "trad", "Clásica");

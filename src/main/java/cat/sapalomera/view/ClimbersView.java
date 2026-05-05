@@ -8,6 +8,7 @@ import org.jline.terminal.Terminal;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 public class ClimbersView {
     private final Terminal terminal;
@@ -41,10 +42,12 @@ public class ClimbersView {
     public Climber showCreateClimberForm() {
         var reader = LineReaderBuilder.builder().terminal(terminal).build();
 
-        var fullName = FormUtils.askString(reader, "Nombre completo: ");
-        var nickname = FormUtils.askString(reader, "Nombre de usuario: ");
+        var fullName = FormUtils.askStringRequired(reader, "Nombre completo: ");
+        var nickname = FormUtils.askStringRequired(reader, "Nombre de usuario: ");
         var birthDate = FormUtils.askDate(reader, "Fecha de nacimiento (YYYY-MM-DD): ");
-        var preferredStyle = FormUtils.askString(reader, "Estilo favorito: ");
+
+        var routeTypes = Map.of("sport", "Deportiva", "trad", "Clásica", "ice", "Hielo");
+        var preferredStyle = FormUtils.askOptions(terminal, "Estilo favorito: ", routeTypes);
 
         return new Climber(0, fullName, nickname, birthDate, preferredStyle);
     }
