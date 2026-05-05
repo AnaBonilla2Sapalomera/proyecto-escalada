@@ -1,6 +1,7 @@
 package cat.sapalomera.controller;
 
 import cat.sapalomera.AppContext;
+import cat.sapalomera.view.FormUtils;
 import cat.sapalomera.view.SchoolsView;
 import org.jline.terminal.Terminal;
 
@@ -28,7 +29,8 @@ public class SchoolsController {
                 case "manage_sectors" -> {
                     var schools = context.schoolDao.findAll();
                     var selected = view.selectSchool(schools);
-                    selected.ifPresent(school -> new SectorsController(context, terminal, school).showSubMenu());
+                    selected.ifPresentOrElse(school -> new SectorsController(context, terminal, school).showSubMenu(),
+                            () -> FormUtils.showMessage("No se han encontrado escuelas."));
                 }
                 case "modify", "delete", "search", "list" -> System.out.println("No implementado aaaun!");
                 case "back" -> exit = true;

@@ -54,7 +54,6 @@ public class SectorsView {
      */
     public Optional<Sector> selectSector(List<Sector> sectors) {
         if (sectors.isEmpty()) {
-            System.out.println("Ningún sector para seleccionar.");
             return Optional.empty();
         }
 
@@ -95,11 +94,10 @@ public class SectorsView {
 
         var accessInstructions = FormUtils.askString(reader, "Instrucciones de acceso: ");
 
-        var popularity = FormUtils.askInteger(reader, "Popularidad: ");
-        if (popularity < 1 || popularity > 3) {
-            // todo: implementar un mejor input para este XD
-            throw new RuntimeException("Not implemented yet");
-        }
+        var rankPopularity = Map.of("3", "Alta",
+                                    "2", "Media",
+                                    "1", "Baja");
+        var popularity = Integer.parseInt(FormUtils.askOptions(terminal, "Popularidad: ", rankPopularity));
 
         var terrainTypes = Map.of("rock", "Roca", "ice", "Hielo");
         var terrainType = FormUtils.askOptions(terminal, "Tipo de terreno: ", terrainTypes);
