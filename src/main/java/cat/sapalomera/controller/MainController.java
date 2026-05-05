@@ -23,6 +23,7 @@ public class MainController {
             switch (option) {
                 case "manage_schools" -> new SchoolsController(context, terminal).showSubMenu();
                 case "manage_climbers" -> new ClimbersController(context, terminal).showSubMenu();
+                case "search_menu" -> new SearchController(context, terminal).showSearchMenu();
                 case "exit" -> exit = true;
             }
         }

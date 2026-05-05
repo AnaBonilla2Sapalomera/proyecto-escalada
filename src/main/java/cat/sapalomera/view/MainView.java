@@ -20,6 +20,7 @@ public class MainView {
                 .name("option").message("Selecciona una opción:")
                 .newItem("manage_schools").text("Gestión de escuelas").add()
                 .newItem("manage_climbers").text("Gestión de escaladores").add()
+                .newItem("search_menu").text("Búsqueda").add()
                 .newItem("exit").text("Salir").add()
                 .addPrompt();
 

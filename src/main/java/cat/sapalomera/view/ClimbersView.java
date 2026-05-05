@@ -26,7 +26,6 @@ public class ClimbersView {
                 .newItem("create").text("Crear").add()
                 .newItem("modify").text("Modificar").add()
                 .newItem("delete").text("Eliminar").add()
-                .newItem("search").text("Buscar").add()
                 .newItem("list").text("Listar").add()
                 .newItem("back").text("Volver").add()
                 .addPrompt();
