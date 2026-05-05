@@ -28,7 +28,7 @@ public class SchoolsController {
                         var school = view.showCreateSchoolForm();
                         context.schoolDao.save(school);
                     } catch (UserInterruptException e) {
-                        FormUtils.showMessage("Formulario cancelado.");
+                        FormUtils.showMessage(terminal, "Formulario cancelado.");
                     }
                 }
                 case "manage_sectors" -> {

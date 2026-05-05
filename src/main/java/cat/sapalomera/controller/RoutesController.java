@@ -7,8 +7,6 @@ import cat.sapalomera.view.RoutesView;
 import org.jline.reader.UserInterruptException;
 import org.jline.terminal.Terminal;
 
-import java.util.concurrent.atomic.AtomicBoolean;
-
 public class RoutesController {
     private final AppContext context;
     private final Terminal terminal;
@@ -37,7 +35,7 @@ public class RoutesController {
                                 () -> FormUtils.showMessage("Vía no creada.")
                         );
                     } catch (UserInterruptException e) {
-                        FormUtils.showMessage("Formulario cancelado.");
+                        FormUtils.showMessage(terminal, "Formulario cancelado.");
                     }
                 }
                 case "modify", "delete", "search" -> System.out.println("No implementado aaaun!");

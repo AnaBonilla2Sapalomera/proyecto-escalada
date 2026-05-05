@@ -8,10 +8,12 @@ import org.jline.terminal.Terminal;
 
 public class ClimbersController {
     private final AppContext context;
+    private final Terminal terminal;
     private final ClimbersView view;
 
     public ClimbersController(AppContext context, Terminal terminal) {
         this.context = context;
+        this.terminal = terminal;
         this.view = new ClimbersView(terminal);
     }
 
@@ -26,7 +28,7 @@ public class ClimbersController {
                         var climber = view.showCreateClimberForm();
                         context.climberDao.save(climber);
                     } catch (UserInterruptException e) {
-                        FormUtils.showMessage("Formulario cancelado.");
+                        FormUtils.showMessage(terminal, "Formulario cancelado.");
                     }
                 }
                 case "modify", "delete", "search" -> System.out.println("No implementado aaaun!");

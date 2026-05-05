@@ -31,13 +31,14 @@ public class FormUtils {
         return reader.readLine(QUESTION_MARK + ' ' + msgPrompt);
     }
 
-    public static void showMessage(String message) {
+    public static void showMessage(Terminal terminal, String message) {
         var msgPrompt = new AttributedStringBuilder()
                 .style(AttributedStyle.DEFAULT.foreground(AttributedStyle.BLUE).bold())
                 .append(message)
                 .toAnsi();
 
-        System.out.println(msgPrompt);
+        terminal.writer().println(msgPrompt);
+        terminal.flush();
     }
 
     public static LocalDate askDate(LineReader reader, String message) {
