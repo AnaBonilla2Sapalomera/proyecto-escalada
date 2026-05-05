@@ -1,5 +1,6 @@
 package cat.sapalomera.models.dao.h2;
 
+import cat.sapalomera.models.School;
 import cat.sapalomera.models.Sector;
 import cat.sapalomera.models.dao.SectorDAO;
 import org.jdbi.v3.core.Jdbi;
@@ -84,21 +85,21 @@ public class SectorDAOH2 implements SectorDAO {
             """)
             .bind("id", id)
             .mapToBean(Sector.class)
-                    .findOne()
+            .findOne()
         );
     }
 
     @Override
-    public List<Sector> findAllById(Long schoolId) {
+    public List<Sector> findAllBySchool(School school) {
         return jdbi.withHandle(handle ->
                 handle.createQuery("""
                 select *
                 from SECTORS
                 where SCHOOL_ID = :schoolId
             """)
-                        .bind("schoolId", schoolId)
-                        .mapToBean(Sector.class)
-                        .list()
+            .bind("schoolId", school.getId())
+            .mapToBean(Sector.class)
+            .list()
         );
     }
 

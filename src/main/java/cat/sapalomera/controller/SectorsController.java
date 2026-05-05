@@ -30,7 +30,7 @@ public class SectorsController {
                     context.sectorDao.save(sector);
                 }
                 case "manage_routes" -> {
-                    var sectors = context.sectorDao.findAllById(school.getId());
+                    var sectors = context.sectorDao.findAllBySchool(school);
                     var sector = view.selectSector(sectors);
                     sector.ifPresentOrElse(
                             s -> new RoutesController(context, terminal, s).showSubMenu(),
