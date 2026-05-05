@@ -28,7 +28,7 @@ public class SectorsView {
         var builder = prompter.newBuilder();
 
         builder.createListPrompt()
-                .name("option").message("Sectores de " + schoolName + ". \nSelecciona una opción:")
+                .name("option").message("Sectores de " + schoolName + ". Selecciona una opción:")
                 .newItem("create").text("Crear").add()
                 .newItem("manage_routes").text("Gestionar Vías").add()
                 .newItem("modify").text("Modificar").add()
