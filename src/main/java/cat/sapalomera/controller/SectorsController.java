@@ -4,6 +4,7 @@ import cat.sapalomera.AppContext;
 import cat.sapalomera.models.School;
 import cat.sapalomera.view.FormUtils;
 import cat.sapalomera.view.SectorsView;
+import org.jline.reader.LineReaderBuilder;
 import org.jline.reader.UserInterruptException;
 import org.jline.terminal.Terminal;
 
@@ -39,7 +40,13 @@ public class SectorsController {
                     view.selectSector(sectors)
                             .ifPresent(sector -> new RoutesController(context, terminal, sector).showSubMenu());
                 }
-                case "modify", "delete", "search" -> System.out.println("No implementado aaaun!");
+                case "modify", "delete" -> System.out.println("No implementado aaaun!");
+                case "search" -> {
+                    var reader = LineReaderBuilder.builder().terminal(terminal).build();
+                    var query = FormUtils.askStringRequired(reader, "Introduce el término de búsqueda: ");
+                    var sectors = context.sectorDao.search(query);
+                    view.listSectors(sectors);
+                }
                 case "list" -> {
                     var sectors = context.sectorDao.findAll();
                     view.listSectors(sectors);

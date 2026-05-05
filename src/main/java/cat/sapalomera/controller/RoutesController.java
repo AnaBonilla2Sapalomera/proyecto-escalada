@@ -4,6 +4,7 @@ import cat.sapalomera.AppContext;
 import cat.sapalomera.models.Sector;
 import cat.sapalomera.view.FormUtils;
 import cat.sapalomera.view.RoutesView;
+import org.jline.reader.LineReaderBuilder;
 import org.jline.reader.UserInterruptException;
 import org.jline.terminal.Terminal;
 
@@ -36,7 +37,13 @@ public class RoutesController {
                         FormUtils.showMessage(terminal, "Formulario cancelado.");
                     }
                 }
-                case "modify", "delete", "search" -> System.out.println("No implementado aaaun!");
+                case "modify", "delete" -> System.out.println("No implementado aaaun!");
+                case "search" -> {
+                    var reader = LineReaderBuilder.builder().terminal(terminal).build();
+                    var query = FormUtils.askStringRequired(reader, "Introduce el término de búsqueda: ");
+                    var routes = context.routeDao.search(query);
+                    view.listRoutes(routes);
+                }
                 case "list" -> {
                     var routes = context.routeDao.findAll();
                     view.listRoutes(routes);

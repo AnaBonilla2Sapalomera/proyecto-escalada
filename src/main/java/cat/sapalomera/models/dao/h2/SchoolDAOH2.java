@@ -90,4 +90,19 @@ public class SchoolDAOH2 implements SchoolDAO {
             .list()
         );
     }
+
+    @Override
+    public List<School> search(String query) {
+        return jdbi.withHandle(handle ->
+            handle.createQuery("""
+                select *
+                from SCHOOLS
+                where NAME LIKE :query
+                   or LOCATION LIKE :query
+            """)
+            .bind("query", "%" + query + "%")
+            .mapToBean(School.class)
+            .list()
+        );
+    }
 }

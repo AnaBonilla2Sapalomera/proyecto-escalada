@@ -114,4 +114,18 @@ public class SectorDAOH2 implements SectorDAO {
             .list()
         );
     }
+
+    @Override
+    public List<Sector> search(String query) {
+        return jdbi.withHandle(handle ->
+            handle.createQuery("""
+                select *
+                from SECTORS
+                where NAME LIKE :query
+            """)
+            .bind("query", "%" + query + "%")
+            .mapToBean(Sector.class)
+            .list()
+        );
+    }
 }
