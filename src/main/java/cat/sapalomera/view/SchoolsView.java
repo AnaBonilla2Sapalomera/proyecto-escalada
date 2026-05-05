@@ -2,10 +2,12 @@ package cat.sapalomera.view;
 
 import cat.sapalomera.models.School;
 import org.jline.prompt.PrompterFactory;
+import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 public class SchoolsView {
@@ -39,43 +41,32 @@ public class SchoolsView {
     }
 
     public School showCreateSchoolForm() {
-        var prompter = PrompterFactory.create(terminal);
-        var builder = prompter.newBuilder();
+        var reader = LineReaderBuilder.builder().terminal(terminal).build();
 
-        builder.createInputPrompt()
-                .name("name").message("Introduce el nombre de la escuela: ")
-                .addPrompt();
+        var name = FormUtils.askString(reader, "Nombre de la escuela: ");
 
-        builder.createInputPrompt()
-                .name("location").message("Introduce la localizacion de la escuela: ")
-                .addPrompt();
+        var location = FormUtils.askString(reader, "Localizacion de la escuela: ");
+        var accessInstructions = FormUtils.askString(reader, "Instrucciones de acceso: ");
 
-        builder.createInputPrompt()
-                .name("access_instructions").message("Introduce instrucciones de acceso: ")
-                .addPrompt();
+        var rankPopularity = Map.of("3", "Alta", "2", "Media", "1", "Baja");
+        var popularity = FormUtils.askOptions(terminal, "Introduce la popularidad: ", rankPopularity);
 
-        builder.createListPrompt()
-                .name("popularity").message("Introduce la popularidad de la escuela: ")
-                .add("3", "Alta")
-                .add("2", "Media")
-                .add("1", "Baja")
-                .addPrompt();
-
-        try {
-            var result = prompter.prompt(Collections.emptyList(), builder.build());
             return new School(
                     0,
-                    result.get("name").getResult(),
-                    result.get("location").getResult(),
-                    result.get("access_instructions").getResult(),
-                    Integer.parseUnsignedInt(result.get("popularity").getResult())
+                    name,
+                    location,
+                    accessInstructions,
+                    Integer.parseUnsignedInt(popularity)
             );
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
     }
 
-    public Optional<School> selectSchool(java.util.List<School> schools) {
+
+    public Optional<School> selectSchool(List<School> schools) {
+        if (schools.isEmpty()) {
+            System.out.println("Ninguna escuela para seleccionar.");
+            return Optional.empty();
+        }
+
         var prompter = PrompterFactory.create(terminal);
         var builder = prompter.newBuilder();
 

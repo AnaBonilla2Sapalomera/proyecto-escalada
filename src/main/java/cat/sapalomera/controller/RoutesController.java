@@ -2,6 +2,7 @@ package cat.sapalomera.controller;
 
 import cat.sapalomera.AppContext;
 import cat.sapalomera.models.Sector;
+import cat.sapalomera.view.FormUtils;
 import cat.sapalomera.view.RoutesView;
 import org.jline.terminal.Terminal;
 
@@ -24,7 +25,15 @@ public class RoutesController {
             var option = view.showSubMenu(sector.getName());
 
             switch (option) {
-                case "create", "modify", "delete", "search", "list" -> System.out.println("No implementado aaaun!");
+                case "create" -> {
+                    var climbers = context.climberDao.findAll();
+                    view.showCreateRouteForm(sector.getId(), climbers)
+                            .ifPresentOrElse(
+                                    context.routeDao::save,
+                                    () -> FormUtils.showError("Error al crear la ruta.")
+                            );
+                }
+                case "modify", "delete", "search", "list" -> System.out.println("No implementado aaaun!");
                 case "back" -> exit = true;
             }
         }

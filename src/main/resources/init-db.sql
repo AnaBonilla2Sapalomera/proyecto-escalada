@@ -14,7 +14,8 @@ CREATE TABLE IF NOT EXISTS schools
     name                VARCHAR(255) NOT NULL,
     location            VARCHAR(255) NOT NULL,
     access_instructions VARCHAR(500) NOT NULL,
-    popularity          INT          NOT NULL
+    popularity          INT          NOT NULL,
+    CONSTRAINT school_name_unique UNIQUE (name)
 );
 
 CREATE TABLE IF NOT EXISTS sectors

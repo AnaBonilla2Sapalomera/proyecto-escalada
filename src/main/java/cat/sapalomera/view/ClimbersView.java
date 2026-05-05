@@ -41,7 +41,7 @@ public class ClimbersView {
 
         var fullName = FormUtils.askString(reader, "Nombre completo: ");
         var nickname = FormUtils.askString(reader, "Nombre de usuario: ");
-        var birthDate = FormUtils.askDate(reader, "Fecha de nacimiento: ");
+        var birthDate = FormUtils.askDate(reader, "Fecha de nacimiento (YYYY-MM-DD): ");
         var preferredStyle = FormUtils.askString(reader, "Estilo favorito: ");
 
         return new Climber(0, fullName, nickname, birthDate, preferredStyle);

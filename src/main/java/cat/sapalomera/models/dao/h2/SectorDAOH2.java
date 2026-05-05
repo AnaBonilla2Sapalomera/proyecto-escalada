@@ -90,26 +90,26 @@ public class SectorDAOH2 implements SectorDAO {
     }
 
     @Override
-    public List<Sector> findAll() {
+    public List<Sector> findAllBySchool(School school) {
         return jdbi.withHandle(handle ->
-            handle.createQuery("""
+                handle.createQuery("""
                 select *
                 from SECTORS
+                where SCHOOL_ID = :schoolId
             """)
+            .bind("schoolId", school.getId())
             .mapToBean(Sector.class)
             .list()
         );
     }
 
     @Override
-    public List<Sector> findAllBySchool(School school) {
+    public List<Sector> findAll() {
         return jdbi.withHandle(handle ->
             handle.createQuery("""
                 select *
                 from SECTORS
-                where SCHOOL_ID = :school_id
             """)
-            .bind("school_id", school.getId())
             .mapToBean(Sector.class)
             .list()
         );
