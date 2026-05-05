@@ -4,6 +4,7 @@ import cat.sapalomera.AppContext;
 import cat.sapalomera.models.School;
 import cat.sapalomera.view.FormUtils;
 import cat.sapalomera.view.SectorsView;
+import org.jline.reader.UserInterruptException;
 import org.jline.terminal.Terminal;
 
 public class SectorsController {
@@ -26,16 +27,17 @@ public class SectorsController {
 
             switch (option) {
                 case "create" -> {
-                    var sector = view.showCreateSectorForm(school.getId());
-                    context.sectorDao.save(sector);
+                    try {
+                        var sector = view.showCreateSectorForm(school.getId());
+                        context.sectorDao.save(sector);
+                    } catch (UserInterruptException e) {
+                        FormUtils.showMessage("Formulario cancelado.");
+                    }
                 }
                 case "manage_routes" -> {
                     var sectors = context.sectorDao.findAllBySchool(school);
-                    var sector = view.selectSector(sectors);
-                    sector.ifPresentOrElse(
-                            s -> new RoutesController(context, terminal, s).showSubMenu(),
-                            () -> FormUtils.showMessage("No se han encontrado sectores.")
-                    );
+                    view.selectSector(sectors)
+                            .ifPresent(sector -> new RoutesController(context, terminal, sector).showSubMenu());
                 }
                 case "modify", "delete", "search" -> System.out.println("No implementado aaaun!");
                 case "list" -> {

@@ -2,6 +2,8 @@ package cat.sapalomera.controller;
 
 import cat.sapalomera.AppContext;
 import cat.sapalomera.view.ClimbersView;
+import cat.sapalomera.view.FormUtils;
+import org.jline.reader.UserInterruptException;
 import org.jline.terminal.Terminal;
 
 public class ClimbersController {
@@ -20,8 +22,12 @@ public class ClimbersController {
 
             switch (option) {
                 case "create" -> {
-                    var climber = view.showCreateClimberForm();
-                    context.climberDao.save(climber);
+                    try {
+                        var climber = view.showCreateClimberForm();
+                        context.climberDao.save(climber);
+                    } catch (UserInterruptException e) {
+                        FormUtils.showMessage("Formulario cancelado.");
+                    }
                 }
                 case "modify", "delete", "search" -> System.out.println("No implementado aaaun!");
                 case "list" -> {

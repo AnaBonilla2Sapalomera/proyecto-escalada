@@ -21,22 +21,9 @@ public class MainController {
             var option = view.showMainMenu();
 
             switch (option) {
-                case "manage_schools": {
-                    new SchoolsController(context, terminal).showSubMenu();
-                    break;
-                }
-                case "manage_climbers": {
-                    new ClimbersController(context, terminal).showSubMenu();
-                    break;
-                }
-
-                case "exit": {
-                    exit = true;
-                    break;
-                }
-                default: {
-                    throw new UnsupportedOperationException("No implementado: " + option);
-                }
+                case "manage_schools" -> new SchoolsController(context, terminal).showSubMenu();
+                case "manage_climbers" -> new ClimbersController(context, terminal).showSubMenu();
+                case "exit" -> exit = true;
             }
         }
     }
