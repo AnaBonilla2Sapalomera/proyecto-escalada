@@ -29,6 +29,14 @@ public class RoutesController {
                 case "create" -> {
                     try {
                         var climbers = context.climberDao.findAll();
+                        if (climbers.isEmpty()) {
+                            FormUtils.showMessage(
+                                    terminal,
+                                    "No hay escaladores registrados. "
+                                            + "Debería crearlos para poder establecerse el creador de la vía."
+                            );
+                            break;
+                        }
                         var route = view.showCreateRouteForm(sector, climbers);
                         // todo: hay que guardar también los largos de la vía
                         context.routeDao.save(route);
