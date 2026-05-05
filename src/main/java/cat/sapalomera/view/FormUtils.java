@@ -2,7 +2,6 @@ package cat.sapalomera.view;
 
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReader;
-import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
 import org.jline.utils.AttributedStringBuilder;
 import org.jline.utils.AttributedStyle;
@@ -40,7 +39,7 @@ public class FormUtils {
                 .append(message)
                 .toAnsi();
 
-        System.out.println(msgPrompt);;
+        System.out.println(msgPrompt);
     }
 
     public static void showMessage(String message) {
@@ -49,7 +48,7 @@ public class FormUtils {
                 .append(message)
                 .toAnsi();
 
-        System.out.println(msgPrompt);;
+        System.out.println(msgPrompt);
     }
 
     public static LocalDate askDate(LineReader reader, String message) {

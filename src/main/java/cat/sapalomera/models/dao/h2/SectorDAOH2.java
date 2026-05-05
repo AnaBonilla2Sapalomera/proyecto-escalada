@@ -6,7 +6,6 @@ import org.jdbi.v3.core.Jdbi;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 public class SectorDAOH2 implements SectorDAO {
     private final Jdbi jdbi;

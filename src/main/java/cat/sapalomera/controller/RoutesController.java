@@ -1,14 +1,10 @@
 package cat.sapalomera.controller;
 
 import cat.sapalomera.AppContext;
-import cat.sapalomera.models.Climber;
 import cat.sapalomera.models.Sector;
 import cat.sapalomera.view.FormUtils;
 import cat.sapalomera.view.RoutesView;
 import org.jline.terminal.Terminal;
-
-import java.util.Objects;
-import java.util.Optional;
 
 public class RoutesController {
     private final AppContext context;
