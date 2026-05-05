@@ -86,4 +86,32 @@ public class SchoolsView {
             throw new RuntimeException(e);
         }
     }
+
+    public void listSchools(List<School> schools) {
+        if (schools.isEmpty()) {
+            terminal.writer().println("No hay escuelas registradas.");
+            terminal.flush();
+            return;
+        }
+
+        var table = new TableUtil(terminal);
+
+        var headers = new String[]{
+                "ID",
+                "Nombre",
+                "Localización",
+                "Instrucciones de acceso",
+                "Popularidad",
+        };
+
+        table.printTable(
+                headers,
+                schools,
+                School::getId,
+                School::getName,
+                School::getLocation,
+                School::getAccessInstructions,
+                School::getPopularity
+        );
+    }
 }

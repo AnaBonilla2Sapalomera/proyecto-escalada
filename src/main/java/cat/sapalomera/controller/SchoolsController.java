@@ -32,7 +32,11 @@ public class SchoolsController {
                     selected.ifPresentOrElse(school -> new SectorsController(context, terminal, school).showSubMenu(),
                             () -> FormUtils.showMessage("No se han encontrado escuelas."));
                 }
-                case "modify", "delete", "search", "list" -> System.out.println("No implementado aaaun!");
+                case "modify", "delete", "search" -> System.out.println("No implementado aaaun!");
+                case "list" -> {
+                    var schools = context.schoolDao.findAll();
+                    view.listSchools(schools);
+                }
                 case "back" -> exit = true;
             }
         }

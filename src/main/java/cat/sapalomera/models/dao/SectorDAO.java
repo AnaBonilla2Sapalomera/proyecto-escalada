@@ -7,5 +7,4 @@ import java.util.List;
 
 public interface SectorDAO extends DAO<Sector, Long> {
     List<Sector> findAllBySchool(School school);
-
 }

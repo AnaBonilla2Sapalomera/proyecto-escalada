@@ -36,9 +36,12 @@ public class SectorsController {
                             s -> new RoutesController(context, terminal, s).showSubMenu(),
                             () -> FormUtils.showMessage("No se han encontrado sectores.")
                     );
-
                 }
-                case "modify", "delete", "search", "list" -> System.out.println("No implementado aaaun!");
+                case "modify", "delete", "search" -> System.out.println("No implementado aaaun!");
+                case "list" -> {
+                    var sectors = context.sectorDao.findAll();
+                    view.listSectors(sectors);
+                }
                 case "back" -> exit = true;
             }
         }

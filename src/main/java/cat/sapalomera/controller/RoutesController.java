@@ -33,7 +33,11 @@ public class RoutesController {
                                     () -> FormUtils.showError("Error al crear la ruta.")
                             );
                 }
-                case "modify", "delete", "search", "list" -> System.out.println("No implementado aaaun!");
+                case "modify", "delete", "search" -> System.out.println("No implementado aaaun!");
+                case "list" -> {
+                    var routes = context.routeDao.findAll();
+                    view.listRoutes(routes);
+                }
                 case "back" -> exit = true;
             }
         }

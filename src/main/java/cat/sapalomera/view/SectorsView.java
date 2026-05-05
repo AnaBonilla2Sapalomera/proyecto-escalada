@@ -95,13 +95,45 @@ public class SectorsView {
         var accessInstructions = FormUtils.askString(reader, "Instrucciones de acceso: ");
 
         var rankPopularity = Map.of("3", "Alta",
-                                    "2", "Media",
-                                    "1", "Baja");
+                "2", "Media",
+                "1", "Baja");
         var popularity = Integer.parseInt(FormUtils.askOptions(terminal, "Popularidad: ", rankPopularity));
 
         var terrainTypes = Map.of("rock", "Roca", "ice", "Hielo");
         var terrainType = FormUtils.askOptions(terminal, "Tipo de terreno: ", terrainTypes);
 
         return new Sector(0, name, latitude, longitude, accessInstructions, popularity, terrainType, schoolId);
+    }
+
+    public void listSectors(List<Sector> sectors) {
+        if (sectors.isEmpty()) {
+            terminal.writer().println("No hay sectores registrados.");
+            terminal.flush();
+            return;
+        }
+
+        var table = new TableUtil(terminal);
+
+        var headers = new String[]{
+                "ID",
+                "Nombre",
+                "Latitud",
+                "Longitud",
+                "Instrucciones de acceso",
+                "Popularidad",
+                "Tipo de terreno"
+        };
+
+        table.printTable(
+                headers,
+                sectors,
+                Sector::getId,
+                Sector::getName,
+                Sector::getLatitude,
+                Sector::getLongitude,
+                Sector::getAccessInstructions,
+                Sector::getPopularity,
+                Sector::getTerrainType
+        );
     }
 }

@@ -114,5 +114,4 @@ public class SectorDAOH2 implements SectorDAO {
             .list()
         );
     }
-
 }
