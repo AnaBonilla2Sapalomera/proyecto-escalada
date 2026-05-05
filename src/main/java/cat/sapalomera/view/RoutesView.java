@@ -29,7 +29,7 @@ public class RoutesView {
         var builder = prompter.newBuilder();
 
         builder.createListPrompt()
-                .name("option").message("Vías de " + sectorName + ". \nSelecciona una opción:")
+                .name("option").message("Vías de " + sectorName + ". Selecciona una opción:")
                 .newItem("create").text("Crear").add()
                 .newItem("modify").text("Modificar").add()
                 .newItem("delete").text("Eliminar").add()
