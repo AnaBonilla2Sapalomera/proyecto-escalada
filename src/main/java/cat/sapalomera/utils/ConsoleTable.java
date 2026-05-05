@@ -1,4 +1,4 @@
-package cat.sapalomera.view;
+package cat.sapalomera.utils;
 
 import org.jline.terminal.Terminal;
 
@@ -6,10 +6,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
 
-public class TableUtil {
+public class ConsoleTable {
     private final Terminal terminal;
 
-    public TableUtil(Terminal terminal) {
+    public ConsoleTable(Terminal terminal) {
         this.terminal = terminal;
     }
 

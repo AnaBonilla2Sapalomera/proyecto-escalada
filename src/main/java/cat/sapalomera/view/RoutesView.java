@@ -4,7 +4,9 @@ import cat.sapalomera.models.Climber;
 import cat.sapalomera.models.Route;
 import cat.sapalomera.models.RoutePitch;
 import cat.sapalomera.models.Sector;
+import cat.sapalomera.utils.FormUtils;
 import cat.sapalomera.utils.RegexInputValidator;
+import cat.sapalomera.utils.ConsoleTable;
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
@@ -138,7 +140,7 @@ public class RoutesView {
             return;
         }
 
-        var table = new TableUtil(terminal);
+        var table = new ConsoleTable(terminal);
 
         var headers = new String[]{
                 "ID",

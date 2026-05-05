@@ -1,6 +1,8 @@
 package cat.sapalomera.view;
 
 import cat.sapalomera.models.Sector;
+import cat.sapalomera.utils.FormUtils;
+import cat.sapalomera.utils.ConsoleTable;
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
@@ -111,7 +113,7 @@ public class SectorsView {
             return;
         }
 
-        var table = new TableUtil(terminal);
+        var table = new ConsoleTable(terminal);
 
         var headers = new String[]{
                 "ID",

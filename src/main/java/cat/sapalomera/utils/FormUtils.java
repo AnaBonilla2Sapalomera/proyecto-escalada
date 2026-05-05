@@ -1,6 +1,5 @@
-package cat.sapalomera.view;
+package cat.sapalomera.utils;
 
-import cat.sapalomera.utils.RegexInputValidator;
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReader;
 import org.jline.terminal.Terminal;

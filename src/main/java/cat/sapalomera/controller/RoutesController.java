@@ -2,7 +2,7 @@ package cat.sapalomera.controller;
 
 import cat.sapalomera.AppContext;
 import cat.sapalomera.models.Sector;
-import cat.sapalomera.view.FormUtils;
+import cat.sapalomera.utils.FormUtils;
 import cat.sapalomera.view.RoutesView;
 import org.jline.reader.UserInterruptException;
 import org.jline.terminal.Terminal;
