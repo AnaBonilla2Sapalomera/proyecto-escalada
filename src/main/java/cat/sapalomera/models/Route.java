@@ -1,6 +1,7 @@
 package cat.sapalomera.models;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 public class Route {
@@ -12,12 +13,13 @@ public class Route {
     private Optional<LocalDate> reopeningDate;
     private long sectorId;
     private long creatorId;
+    private List<RouteSection> routeSections;
 
     public Route() {
     }
 
     public Route(long id, String name, String routeType, String difficulty, String status,
-                 Optional<LocalDate> reopeningDate, long sectorId, long creatorId) {
+                 Optional<LocalDate> reopeningDate, long sectorId, long creatorId, List<RouteSection> routeSections) {
         this.id = id;
         this.name = name;
         this.routeType = routeType;
@@ -26,6 +28,7 @@ public class Route {
         this.reopeningDate = reopeningDate;
         this.sectorId = sectorId;
         this.creatorId = creatorId;
+        this.routeSections = routeSections;
     }
 
     public long getId() {
@@ -91,6 +94,14 @@ public class Route {
 
     public void setCreatorId(long creatorId) {
         this.creatorId = creatorId;
+    }
+
+    public List<RouteSection> getRouteSections() {
+        return routeSections;
+    }
+
+    public void setRouteSections(List<RouteSection> routeSections) {
+        this.routeSections = routeSections;
     }
 
     @Override

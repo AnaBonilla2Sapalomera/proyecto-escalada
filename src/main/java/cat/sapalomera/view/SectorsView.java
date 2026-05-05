@@ -51,7 +51,8 @@ public class SectorsView {
      */
     public Optional<Sector> selectSector(List<Sector> sectors) {
         if (sectors.isEmpty()) {
-            System.out.println("Ningún sector para seleccionar.");
+            terminal.writer().println("Ningún sector para seleccionar.");
+            terminal.flush();
             return Optional.empty();
         }
 

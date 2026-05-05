@@ -31,7 +31,7 @@ public class SectorsController {
                         var sector = view.showCreateSectorForm(school.getId());
                         context.sectorDao.save(sector);
                     } catch (UserInterruptException e) {
-                        FormUtils.showMessage("Formulario cancelado.");
+                        FormUtils.showMessage(terminal, "Formulario cancelado.");
                     }
                 }
                 case "manage_routes" -> {

@@ -63,7 +63,8 @@ public class SchoolsView {
 
     public Optional<School> selectSchool(List<School> schools) {
         if (schools.isEmpty()) {
-            System.out.println("Ninguna escuela para seleccionar.");
+            terminal.writer().println("Ninguna escuela para seleccionar.");
+            terminal.flush();
             return Optional.empty();
         }
 

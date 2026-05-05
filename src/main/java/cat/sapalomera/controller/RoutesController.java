@@ -29,13 +29,11 @@ public class RoutesController {
                 case "create" -> {
                     try {
                         var climbers = context.climberDao.findAll();
-                        var route = view.showCreateRouteForm(sector.getId(), climbers);
-                        route.ifPresentOrElse(
-                                context.routeDao::save,
-                                () -> FormUtils.showMessage("Vía no creada.")
-                        );
+                        var route = view.showCreateRouteForm(sector, climbers);
+                        // todo: hay que guardar también las secciones de la vía
+                        context.routeDao.save(route);
                     } catch (UserInterruptException e) {
-                        FormUtils.showMessage("Formulario cancelado.");
+                        FormUtils.showMessage(terminal, "Formulario cancelado.");
                     }
                 }
                 case "modify", "delete", "search" -> System.out.println("No implementado aaaun!");
