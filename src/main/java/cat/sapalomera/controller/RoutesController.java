@@ -23,8 +23,8 @@ public class RoutesController {
     }
 
     public void showSubMenu() {
-        var exit = new AtomicBoolean(false);
-        userInterruptWrapper(exit, () -> {
+        var exit = false;
+        while (!exit) {
             var option = view.showSubMenu(sector.getName());
 
             switch (option) {
@@ -45,17 +45,7 @@ public class RoutesController {
                     var routes = context.routeDao.findAll();
                     view.listRoutes(routes);
                 }
-                case "back" -> exit.set(true);
-            }
-        });
-    }
-
-    private void userInterruptWrapper(AtomicBoolean exit, Runnable runnable) {
-        while (!exit.get()) {
-            try {
-                runnable.run();
-            } catch (UserInterruptException e) {
-                System.out.println("Interrupte el programa.");
+                case "back" -> exit = true;
             }
         }
     }
