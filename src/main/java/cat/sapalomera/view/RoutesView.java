@@ -2,15 +2,12 @@ package cat.sapalomera.view;
 
 import cat.sapalomera.models.Climber;
 import cat.sapalomera.models.Route;
+import cat.sapalomera.models.RouteSection;
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
 
-import java.util.Collections;
-import java.util.Optional;
-import java.util.Map;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 public class RoutesView {
     private final Terminal terminal;
@@ -64,7 +61,15 @@ public class RoutesView {
                 .filter(s -> !s.equals("suitable"))
                 .map(s -> FormUtils.askDate(reader, "Fecha de reabertura: "));
 
-        // todo: hay que implementar que depende del tipo de via nos presente el formulario de secciones de via
+        var numberOfSections = routeType.equals("sport")
+                ? 1
+                : FormUtils.askUnsignedInt(reader, "Número de vías: ");
+
+        // todo: devolver esto de alguna forma
+        var routeSections = showRouteSectionForm(
+                numberOfSections,
+                getRockTypesForRoute(routeType)
+        );
 
         var creator = FormUtils.askString(reader, "Nombre de usuario del creador: ");
 
@@ -74,6 +79,27 @@ public class RoutesView {
                 .map(Climber::getId)
                 .map(creatorId -> new Route(0, name, routeType, difficulty, status, reopeningDate, sectorId, creatorId));
 
+    }
+
+    private List<String> getRockTypesForRoute(String routeType) {
+        return switch (routeType) {
+            case "sport" -> List.of();
+            case "trad" -> List.of();
+            case "ice" -> List.of();
+            default -> throw new IllegalStateException("Unexpected value: " + routeType);
+        };
+    }
+
+    private List<RouteSection> showRouteSectionForm(int quantity, List<String> rockTypes) {
+        var list = new ArrayList<RouteSection>();
+
+        for (var i = 0; i < quantity; i++) {
+            // todo: formulario
+
+            FormUtils.askListOptions(terminal, "Selecciona tipo de roca: ", rockTypes);
+        }
+
+        return list;
     }
 
     public void listRoutes(List<Route> routes) {

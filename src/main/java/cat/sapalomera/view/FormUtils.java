@@ -9,9 +9,7 @@ import org.jline.utils.InfoCmp;
 
 import java.time.DateTimeException;
 import java.time.LocalDate;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.Map;
+import java.util.*;
 
 public class FormUtils {
     private static final String QUESTION_MARK = new AttributedStringBuilder()
@@ -31,15 +29,6 @@ public class FormUtils {
                 .toAnsi();
 
         return reader.readLine(QUESTION_MARK + ' ' + msgPrompt);
-    }
-
-    public static void showError(String message) {
-        var msgPrompt = new AttributedStringBuilder()
-                .style(AttributedStyle.DEFAULT.foreground(AttributedStyle.RED).bold())
-                .append(message)
-                .toAnsi();
-
-        System.out.println(msgPrompt);
     }
 
     public static void showMessage(String message) {
@@ -64,11 +53,11 @@ public class FormUtils {
         }
     }
 
-    public static int askInteger(LineReader reader, String message) {
+    public static int askUnsignedInt(LineReader reader, String message) {
         while (true) {
             try {
                 var result = askString(reader, message);
-                return Integer.parseInt(result);
+                return Integer.parseUnsignedInt(result);
             } catch (NumberFormatException e) {
                 reader.printAbove(
                         CROSS_MARK + " Número inválido. Inténtalo de nuevo."
@@ -88,6 +77,15 @@ public class FormUtils {
                 );
             }
         }
+    }
+
+    public static String askListOptions(Terminal terminal, String message, List<String> options) {
+        var optionMap = new HashMap<String, String>();
+        for (var opt : options) {
+            optionMap.put(opt, opt);
+        }
+
+        return askOptions(terminal, message, optionMap);
     }
 
     public static String askOptions(Terminal terminal, String message, Map<String, String> options) {
