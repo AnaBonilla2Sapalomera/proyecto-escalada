@@ -107,7 +107,7 @@ public class SectorsView {
 
     public void listSectors(List<Sector> sectors) {
         if (sectors.isEmpty()) {
-            terminal.writer().println("No hay sectores registraoas.");
+            terminal.writer().println("No hay sectores registrados.");
             terminal.flush();
             return;
         }

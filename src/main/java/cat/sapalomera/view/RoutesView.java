@@ -73,4 +73,36 @@ public class RoutesView {
                 .map(creatorId -> new Route(0, name, routeType, difficulty, status, reopeningDate, sectorId, creatorId));
 
     }
+
+    public void listRoutes(List<Route> routes) {
+        if (routes.isEmpty()) {
+            terminal.writer().println("No hay vias registradas.");
+            terminal.flush();
+            return;
+        }
+
+        var table = new TableUtil(terminal);
+
+        var headers = new String[]{
+                "ID",
+                "Nombre",
+                "Tipo de ruta",
+                "Dificultad",
+                "Estado",
+                "Fecha de reabertura",
+                "ID del creador"
+        };
+
+        table.printTable(
+                headers,
+                routes,
+                Route::getId,
+                Route::getName,
+                Route::getRouteType,
+                Route::getDifficulty,
+                Route::getStatus,
+                Route::getReopeningDate,
+                Route::getCreatorId
+        );
+    }
 }
