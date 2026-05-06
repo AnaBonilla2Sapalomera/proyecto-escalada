@@ -82,8 +82,8 @@ public class Route {
         this.status = status;
     }
 
-    public Optional<LocalDate> getReopeningDate() {
-        return Optional.ofNullable(reopeningDate);
+    public @Nullable LocalDate getReopeningDate() {
+        return reopeningDate;
     }
 
     public void setReopeningDate(@Nullable LocalDate reopeningDate) {

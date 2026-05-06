@@ -33,17 +33,19 @@ public class SchoolManagerController {
                     var sectors = context.sectorDao.findAllBySchool(school);
                     sectors.forEach(sector -> {
                         var routes = context.routeDao.findAllBySector(sector)
-                        .stream()
-                                .filter(r -> !r.getStatus() .equals( "suitable"))
-                                .filter(r ->
-                                        r.getReopeningDate().stream().anyMatch(d -> d.isAfter(LocalDate.now()))
-                                )
+                                .stream()
+                                .filter(r -> !r.getStatus().equals("suitable"))
+                                .filter(r -> {
+                                    var reopeningDate = r.getReopeningDate();
+                                    assert reopeningDate != null;
+                                    return reopeningDate.isAfter(LocalDate.now());
+                                })
                                 .toList();
 
                         new RoutesView(terminal).listRoutes(routes);
                     });
                 }
-                case "modify"-> System.out.println("No implementado aaaun!");
+                case "modify" -> System.out.println("No implementado aaaun!");
                 case "delete" -> {
                     var confirmation = FormUtils.askYesNo(terminal, "ESTAS SEGURO QUE QUIERES BORRAR?");
                     if (!confirmation) {
