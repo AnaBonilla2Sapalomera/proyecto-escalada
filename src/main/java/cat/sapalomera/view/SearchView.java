@@ -1,5 +1,6 @@
 package cat.sapalomera.view;
 
+import cat.sapalomera.utils.FormUtils;
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReaderBuilder;
 import org.jline.reader.UserInterruptException;
@@ -19,7 +20,7 @@ public class SearchView {
         try {
             var reader = LineReaderBuilder.builder().terminal(terminal).build();
 
-            var result = FormUtils.askStringRequired(reader, message);
+            var result = FormUtils.askString(reader, message);
             return Optional.of(result);
 
         } catch (UserInterruptException e) {

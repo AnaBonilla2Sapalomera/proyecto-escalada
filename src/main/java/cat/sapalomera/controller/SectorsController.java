@@ -41,7 +41,7 @@ public class SectorsController {
                 }
                 case "modify", "delete" -> System.out.println("No implementado aaaun!");
                 case "list" -> {
-                    var sectors = context.sectorDao.findAll();
+                    var sectors = context.sectorDao.findAllBySchool(school);
                     view.listSectors(sectors);
                 }
                 case "back" -> exit = true;
