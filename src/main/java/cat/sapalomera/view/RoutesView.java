@@ -61,7 +61,8 @@ public class RoutesView {
 
         var reopeningDate = Optional.of(status)
                 .filter(s -> !s.equals("suitable"))
-                .map(s -> FormUtils.askDate(reader, "Fecha de reabertura: "));
+                .map(s -> FormUtils.askDate(reader, "Fecha de reabertura: "))
+                .orElse(null);
 
         var creatorMap = climbers.stream().collect(Collectors.toMap(
                 c -> String.valueOf(c.getId()),

@@ -1,5 +1,7 @@
 package cat.sapalomera.models;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -10,7 +12,8 @@ public class Route {
     private String routeType;
     private String difficulty;
     private String status;
-    private Optional<LocalDate> reopeningDate;
+    @Nullable
+    private LocalDate reopeningDate;
     private long sectorId;
     private long creatorId;
     private List<RoutePitch> routePitches;
@@ -18,8 +21,15 @@ public class Route {
     public Route() {
     }
 
-    public Route(long id, String name, String routeType, String difficulty, String status,
-                 Optional<LocalDate> reopeningDate, long sectorId, long creatorId, List<RoutePitch> routePitches) {
+    public Route(long id,
+                 String name,
+                 String routeType,
+                 String difficulty,
+                 String status,
+                 @Nullable LocalDate reopeningDate,
+                 long sectorId,
+                 long creatorId,
+                 List<RoutePitch> routePitches) {
         this.id = id;
         this.name = name;
         this.routeType = routeType;
@@ -73,10 +83,10 @@ public class Route {
     }
 
     public Optional<LocalDate> getReopeningDate() {
-        return reopeningDate;
+        return Optional.ofNullable(reopeningDate);
     }
 
-    public void setReopeningDate(Optional<LocalDate> reopeningDate) {
+    public void setReopeningDate(@Nullable LocalDate reopeningDate) {
         this.reopeningDate = reopeningDate;
     }
 
