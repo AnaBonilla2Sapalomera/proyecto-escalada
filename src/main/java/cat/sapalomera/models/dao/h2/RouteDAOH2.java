@@ -1,6 +1,7 @@
 package cat.sapalomera.models.dao.h2;
 
 import cat.sapalomera.models.Route;
+import cat.sapalomera.models.Sector;
 import cat.sapalomera.models.dao.RouteDAO;
 import org.jdbi.v3.core.Jdbi;
 
@@ -97,6 +98,20 @@ public class RouteDAOH2 implements RouteDAO {
             """)
             .mapToBean(Route.class)
             .list()
+        );
+    }
+
+    @Override
+    public List<Route> findAllBySector(Sector sector) {
+        return jdbi.withHandle(handle ->
+                handle.createQuery("""
+                select *
+                from ROUTES
+                where SECTOR_ID = :sectorId
+            """)
+                        .bind("sectorId", sector.getId())
+                        .mapToBean(Route.class)
+                        .list()
         );
     }
 

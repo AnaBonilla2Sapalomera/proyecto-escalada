@@ -31,6 +31,10 @@ public class FormUtils {
         return reader.readLine(QUESTION_MARK + ' ' + msgPrompt);
     }
 
+    public static String askStringNotRequired(LineReader reader, String message) {
+        return askString(reader, message);
+    }
+
     public static String askStringRequired(LineReader reader, String message) {
         while (true) {
             var str = askString(reader, message);

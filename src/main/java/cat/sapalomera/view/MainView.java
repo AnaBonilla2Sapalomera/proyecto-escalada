@@ -1,6 +1,7 @@
 package cat.sapalomera.view;
 
 import org.jline.prompt.PrompterFactory;
+
 import org.jline.terminal.Terminal;
 
 import java.util.Collections;

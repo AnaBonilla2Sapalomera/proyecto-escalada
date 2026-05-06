@@ -46,7 +46,7 @@ public class RoutesController {
                 }
                 case "modify", "delete" -> System.out.println("No implementado aaaun!");
                 case "list" -> {
-                    var routes = context.routeDao.findAll();
+                    var routes = context.routeDao.findAllBySector(sector);
                     view.listRoutes(routes);
                 }
                 case "back" -> exit = true;
