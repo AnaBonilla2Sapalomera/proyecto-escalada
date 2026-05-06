@@ -2,6 +2,8 @@ package cat.sapalomera.view;
 
 import cat.sapalomera.models.Climber;
 
+import cat.sapalomera.utils.FormUtils;
+import cat.sapalomera.utils.ConsoleTable;
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
@@ -59,7 +61,7 @@ public class ClimbersView {
             return;
         }
 
-        var table = new TableUtil(terminal);
+        var table = new ConsoleTable(terminal);
 
         var headers = new String[]{
                 "ID",

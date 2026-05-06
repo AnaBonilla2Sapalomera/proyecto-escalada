@@ -4,11 +4,15 @@ import cat.sapalomera.models.Climber;
 import cat.sapalomera.models.Route;
 import cat.sapalomera.models.RoutePitch;
 import cat.sapalomera.models.Sector;
+import cat.sapalomera.utils.FormUtils;
+import cat.sapalomera.utils.RegexInputValidator;
+import cat.sapalomera.utils.ConsoleTable;
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
 
 import java.util.*;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 public class RoutesView {
@@ -51,8 +55,11 @@ public class RoutesView {
                 ? FormUtils.askOptions(terminal, "Tipo de vía: ", routeTypes)
                 : "ice";
 
-        var difficultyTypes = Map.of("3", "Alta", "2", "Media", "1", "Baja");
-        var difficulty = FormUtils.askOptions(terminal, "Dificultad: ", difficultyTypes);
+        var difficultyValidator = new RegexInputValidator(
+                Pattern.compile("^\\d[abc]?\\+?$"),
+                "La dificultad no coincide con un formato valido (ej. 5c+, 6a, 6a+, 6b, 6b+)."
+        );
+        var difficulty = FormUtils.askWithValidator(reader, difficultyValidator, "Dificultad: ");
 
         var statusTypes = Map.of("suitable", "Apta", "construction", "Construccion", "closed", "Cerrada");
         var status = FormUtils.askOptions(terminal, "Estado: ", statusTypes);
@@ -69,7 +76,7 @@ public class RoutesView {
 
         var numberOfPitches = routeType.equals("sport")
                 ? 1
-                : FormUtils.askUnsignedInt(reader, "Número de vías: ");
+                : FormUtils.askUnsignedInt(reader, "Número de vías: ", 1);
 
         var routePitches = showRoutePitchesForm(numberOfPitches, routeType);
 
@@ -133,7 +140,7 @@ public class RoutesView {
             return;
         }
 
-        var table = new TableUtil(terminal);
+        var table = new ConsoleTable(terminal);
 
         var headers = new String[]{
                 "ID",
