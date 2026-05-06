@@ -38,12 +38,15 @@ public class RoutesController {
                             break;
                         }
                         var route = view.showCreateRouteForm(sector, climbers);
-                        var routeId = context.routeDao.save(route);
 
-                        for (var pitch : route.getRoutePitches()) {
-                            pitch.setRouteId(routeId);
-                            context.routePitchDao.save(pitch);
-                        }
+                        context.getJdbi().useTransaction(handle -> {
+                            var routeId = context.routeDao.save(route);
+                            for (var pitch : route.getRoutePitches()) {
+                                pitch.setRouteId(routeId);
+                                context.routePitchDao.save(pitch);
+                            }
+                        });
+
                     } catch (UserInterruptException e) {
                         FormUtils.showMessage(terminal, "Formulario cancelado.");
                     }
