@@ -16,8 +16,8 @@ public class RouteDAOH2 implements RouteDAO {
     }
 
     @Override
-    public void save(Route route) {
-        jdbi.useHandle(handle ->
+    public Long save(Route route) {
+        return jdbi.withHandle(handle ->
             handle.createUpdate("""
                 insert into ROUTES (
                     NAME,
@@ -39,7 +39,9 @@ public class RouteDAOH2 implements RouteDAO {
                 )
             """)
             .bindBean(route)
-            .execute()
+            .executeAndReturnGeneratedKeys()
+            .mapTo(Long.class)
+            .one()
         );
     }
 
