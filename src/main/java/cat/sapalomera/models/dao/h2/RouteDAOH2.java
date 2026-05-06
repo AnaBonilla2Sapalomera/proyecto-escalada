@@ -99,4 +99,18 @@ public class RouteDAOH2 implements RouteDAO {
             .list()
         );
     }
+
+    @Override
+    public List<Route> search(String query) {
+        return jdbi.withHandle(handle ->
+            handle.createQuery("""
+                select *
+                from ROUTES
+                where NAME LIKE :query
+            """)
+            .bind("query", "%" + query + "%")
+            .mapToBean(Route.class)
+            .list()
+        );
+    }
 }

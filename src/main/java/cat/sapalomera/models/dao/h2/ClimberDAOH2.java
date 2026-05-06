@@ -90,4 +90,19 @@ public class ClimberDAOH2 implements ClimberDAO {
             .list()
         );
     }
+
+    @Override
+    public List<Climber> search(String query) {
+        return jdbi.withHandle(handle ->
+            handle.createQuery("""
+                select *
+                from CLIMBERS
+                where FULL_NAME LIKE :query
+                   or NICKNAME LIKE :query
+            """)
+            .bind("query", "%" + query + "%")
+            .mapToBean(Climber.class)
+            .list()
+        );
+    }
 }

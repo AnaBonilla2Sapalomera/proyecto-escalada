@@ -44,7 +44,7 @@ public class RoutesController {
                         FormUtils.showMessage(terminal, "Formulario cancelado.");
                     }
                 }
-                case "modify", "delete", "search" -> System.out.println("No implementado aaaun!");
+                case "modify", "delete" -> System.out.println("No implementado aaaun!");
                 case "list" -> {
                     var routes = context.routeDao.findAll();
                     view.listRoutes(routes);

@@ -36,7 +36,7 @@ public class SchoolsController {
                     view.selectSchool(schools)
                             .ifPresent(school -> new SectorsController(context, terminal, school).showSubMenu());
                 }
-                case "modify", "delete", "search" -> System.out.println("No implementado aaaun!");
+                case "modify", "delete" -> System.out.println("No implementado aaaun!");
                 case "list" -> {
                     var schools = context.schoolDao.findAll();
                     view.listSchools(schools);

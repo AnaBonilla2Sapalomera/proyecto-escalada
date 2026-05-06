@@ -39,7 +39,7 @@ public class SectorsController {
                     view.selectSector(sectors)
                             .ifPresent(sector -> new RoutesController(context, terminal, sector).showSubMenu());
                 }
-                case "modify", "delete", "search" -> System.out.println("No implementado aaaun!");
+                case "modify", "delete" -> System.out.println("No implementado aaaun!");
                 case "list" -> {
                     var sectors = context.sectorDao.findAll();
                     view.listSectors(sectors);
