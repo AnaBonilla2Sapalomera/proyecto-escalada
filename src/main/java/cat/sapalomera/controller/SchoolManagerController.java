@@ -2,6 +2,7 @@ package cat.sapalomera.controller;
 
 import cat.sapalomera.AppContext;
 import cat.sapalomera.models.School;
+import cat.sapalomera.utils.FormUtils;
 import cat.sapalomera.view.RoutesView;
 import cat.sapalomera.view.SchoolsView;
 import org.jline.terminal.Terminal;
@@ -42,7 +43,16 @@ public class SchoolManagerController {
                         new RoutesView(terminal).listRoutes(routes);
                     });
                 }
-                case "modify", "delete" -> System.out.println("No implementado aaaun!");
+                case "modify"-> System.out.println("No implementado aaaun!");
+                case "delete" -> {
+                    var confirmation = FormUtils.askYesNo(terminal, "ESTAS SEGURO QUE QUIERES BORRAR?");
+                    if (!confirmation) {
+                        break;
+                    }
+
+                    context.schoolDao.delete(school);
+                    exit = true;
+                }
                 case "list" -> {
                     var schools = context.schoolDao.findAll();
                     view.listSchools(schools);

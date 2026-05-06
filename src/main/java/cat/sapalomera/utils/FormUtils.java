@@ -1,5 +1,6 @@
 package cat.sapalomera.utils;
 
+import org.jline.prompt.ConfirmResult;
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReader;
 import org.jline.terminal.Terminal;
@@ -137,6 +138,30 @@ public class FormUtils {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public static boolean askYesNo(Terminal terminal, String message) {
+            var prompter = PrompterFactory.create(terminal);
+            var builder = prompter.newBuilder();
+
+            final var keyName = "default";
+
+            builder.createConfirmPrompt()
+                    .name(keyName)
+                    .message(message)
+            .addPrompt();
+
+            try {
+                var result = prompter.prompt(Collections.emptyList(), builder.build());
+
+                // mover cursor arriba
+                terminal.puts(InfoCmp.Capability.cursor_up);
+
+                var confirmValue = (ConfirmResult) result.get(keyName);
+                return confirmValue.isConfirmed();
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
     }
 
     public static void showMessage(Terminal terminal, String message) {

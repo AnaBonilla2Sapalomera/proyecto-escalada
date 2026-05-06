@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS sectors
     popularity          INT                  NOT NULL,
     terrain_type        ENUM ('rock', 'ice') NOT NULL,
     school_id           BIGINT               NOT NULL,
-    FOREIGN KEY (school_id) REFERENCES schools (id),
+    FOREIGN KEY (school_id) REFERENCES schools (id) ON DELETE CASCADE,
     CONSTRAINT sector_name_unique UNIQUE (name, school_id)
 );
 
