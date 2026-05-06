@@ -16,8 +16,6 @@ public class RouteDifficultyInputValidator implements InputValidator {
             return false;
         }
 
-        System.out.println(matcher.group(1) + " " + matcher.group(2) + " " + matcher.group(3));
-
         var grade = Integer.parseUnsignedInt(matcher.group(1));
 
         // regla común: mínimo 4
