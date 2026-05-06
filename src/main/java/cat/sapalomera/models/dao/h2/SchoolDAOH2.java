@@ -15,8 +15,8 @@ public class SchoolDAOH2 implements SchoolDAO {
     }
 
     @Override
-    public void save(School school) {
-        jdbi.useHandle(handle ->
+    public Long save(School school) {
+        return jdbi.withHandle(handle ->
             handle.createUpdate("""
                 insert into SCHOOLS (
                     NAME,
@@ -32,7 +32,9 @@ public class SchoolDAOH2 implements SchoolDAO {
                 )
             """)
             .bindBean(school)
-            .execute()
+            .executeAndReturnGeneratedKeys()
+            .mapTo(Long.class)
+            .one()
         );
     }
 

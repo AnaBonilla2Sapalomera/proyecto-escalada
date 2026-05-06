@@ -16,8 +16,8 @@ public class SectorDAOH2 implements SectorDAO {
     }
 
     @Override
-    public void save(Sector sector) {
-        jdbi.useHandle(handle ->
+    public Long save(Sector sector) {
+        return jdbi.withHandle(handle ->
             handle.createUpdate("""
                 insert into SECTORS (
                     NAME,
@@ -39,7 +39,9 @@ public class SectorDAOH2 implements SectorDAO {
                 )
             """)
             .bindBean(sector)
-            .execute()
+            .executeAndReturnGeneratedKeys()
+            .mapTo(Long.class)
+            .one()
         );
     }
 

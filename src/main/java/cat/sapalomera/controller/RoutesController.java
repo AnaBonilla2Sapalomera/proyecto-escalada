@@ -38,8 +38,12 @@ public class RoutesController {
                             break;
                         }
                         var route = view.showCreateRouteForm(sector, climbers);
-                        // todo: hay que guardar también los largos de la vía
-                        context.routeDao.save(route);
+                        var routeId = context.routeDao.save(route);
+
+                        for (var pitch : route.getRoutePitches()) {
+                            pitch.setRouteId(routeId);
+                            context.routePitchDao.save(pitch);
+                        }
                     } catch (UserInterruptException e) {
                         FormUtils.showMessage(terminal, "Formulario cancelado.");
                     }

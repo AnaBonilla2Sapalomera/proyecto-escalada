@@ -60,7 +60,7 @@ public class RoutesView {
         );
         var difficulty = FormUtils.askWithValidator(reader, difficultyValidator, "Dificultad: ");
 
-        var statusTypes = Map.of("suitable", "Apta", "construction", "Construccion", "closed", "Cerrada");
+        var statusTypes = Map.of("suitable", "Apta", "construction", "Construccion", "enclosed", "Cerrada");
         var status = FormUtils.askOptions(terminal, "Estado: ", statusTypes);
 
         var reopeningDate = Optional.of(status)
@@ -75,7 +75,7 @@ public class RoutesView {
 
         var numberOfPitches = routeType.equals("sport")
                 ? 1
-                : FormUtils.askUnsignedInt(reader, "Número de vías: ", 1);
+                : FormUtils.askUnsignedInt(reader, "Número de largos: ", 1);
 
         var routePitches = showRoutePitchesForm(numberOfPitches, routeType);
 
@@ -113,7 +113,7 @@ public class RoutesView {
         for (var i = 0; i < quantity; i++) {
             FormUtils.showMessage(terminal, "Creación del largo " + (i + 1) + ":");
 
-            var length = FormUtils.askDouble(reader, "Longitud del largo (Km): ");
+            var length = FormUtils.askDouble(reader, "Longitud del largo (m): ");
             var orientation = FormUtils.askOptions(terminal, "Selecciona la orientación: ", orientations);
             var anchor = FormUtils.askListOptions(terminal, "Selecciona el anclaje: ", anchors);
             var rockType = FormUtils.askListOptions(terminal, "Selecciona tipo de roca: ", rockTypes);

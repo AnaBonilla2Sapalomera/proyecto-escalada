@@ -15,8 +15,8 @@ public class ClimberDAOH2 implements ClimberDAO {
     }
 
     @Override
-    public void save(Climber climber) {
-        jdbi.useHandle(handle ->
+    public Long save(Climber climber) {
+        return jdbi.withHandle(handle ->
             handle.createUpdate("""
                 insert into CLIMBERS (
                     FULL_NAME,
@@ -32,7 +32,9 @@ public class ClimberDAOH2 implements ClimberDAO {
                 )
             """)
             .bindBean(climber)
-            .execute()
+            .executeAndReturnGeneratedKeys()
+            .mapTo(Long.class)
+            .one()
         );
     }
 

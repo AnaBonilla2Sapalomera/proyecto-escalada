@@ -15,8 +15,8 @@ public class RoutePitchDAOH2 implements RoutePitchDAO {
     }
 
     @Override
-    public void save(RoutePitch pitch) {
-        jdbi.withHandle(handle ->
+    public Long save(RoutePitch pitch) {
+        return jdbi.withHandle(handle ->
             handle.createUpdate("""
                 insert into ROUTE_PITCH (
                     PITCH_INDEX,
@@ -36,7 +36,9 @@ public class RoutePitchDAOH2 implements RoutePitchDAO {
                 )
             """)
             .bindBean(pitch)
-            .execute()
+            .executeAndReturnGeneratedKeys()
+            .mapTo(Long.class)
+            .one()
         );
     }
 
