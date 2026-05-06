@@ -2,6 +2,7 @@ package cat.sapalomera.view;
 
 import cat.sapalomera.models.Climber;
 
+import cat.sapalomera.models.RouteType;
 import cat.sapalomera.utils.FormUtils;
 import cat.sapalomera.utils.ConsoleTable;
 import org.jline.prompt.PrompterFactory;
@@ -10,7 +11,6 @@ import org.jline.terminal.Terminal;
 
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 
 public class ClimbersView {
     private final Terminal terminal;
@@ -47,8 +47,8 @@ public class ClimbersView {
         var nickname = FormUtils.askStringRequired(reader, "Nombre de usuario: ");
         var birthDate = FormUtils.askDate(reader, "Fecha de nacimiento (YYYY-MM-DD): ");
 
-        var routeTypes = Map.of("sport", "Deportiva", "trad", "Clásica", "ice", "Hielo");
-        var preferredStyle = FormUtils.askOptions(terminal, "Estilo favorito: ", routeTypes);
+        var routeTypes = List.of(RouteType.SPORT, RouteType.TRAD, RouteType.ICE);
+        var preferredStyle = FormUtils.askListOptions(terminal, "Estilo favorito: ", routeTypes);
 
         return new Climber(0, fullName, nickname, birthDate, preferredStyle);
     }

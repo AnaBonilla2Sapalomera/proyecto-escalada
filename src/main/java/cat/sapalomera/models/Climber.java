@@ -8,12 +8,12 @@ public class Climber {
     private String fullName;
     private String nickname;
     private LocalDate birthDate;
-    private String preferredStyle;
+    private RouteType preferredStyle;
 
     public Climber() {
     }
 
-    public Climber(long id, String fullName, String nickname, LocalDate birthDate, String preferredStyle) {
+    public Climber(long id, String fullName, String nickname, LocalDate birthDate, RouteType preferredStyle) {
         this.id = id;
         this.fullName = fullName;
         this.nickname = nickname;
@@ -52,11 +52,11 @@ public class Climber {
         this.birthDate = birthDate;
     }
 
-    public String getPreferredStyle() {
+    public RouteType getPreferredStyle() {
         return preferredStyle;
     }
 
-    public void setPreferredStyle(String preferredStyle) {
+    public void setPreferredStyle(RouteType preferredStyle) {
         this.preferredStyle = preferredStyle;
     }
 

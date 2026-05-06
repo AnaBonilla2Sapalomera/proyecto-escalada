@@ -1,6 +1,8 @@
 package cat.sapalomera.view;
 
+import cat.sapalomera.models.Popularity;
 import cat.sapalomera.models.Sector;
+import cat.sapalomera.models.TerrainType;
 import cat.sapalomera.utils.FormUtils;
 import cat.sapalomera.utils.ConsoleTable;
 import org.jline.prompt.PrompterFactory;
@@ -94,13 +96,11 @@ public class SectorsView {
 
         var accessInstructions = FormUtils.askStringRequired(reader, "Instrucciones de acceso: ");
 
-        var rankPopularity = Map.of("3", "Alta",
-                "2", "Media",
-                "1", "Baja");
-        var popularity = Integer.parseInt(FormUtils.askOptions(terminal, "Popularidad: ", rankPopularity));
+        var rankPopularity = List.of(Popularity.HIGH, Popularity.MEDIUM, Popularity.LOW);
+        var popularity = FormUtils.askListOptions(terminal, "Popularidad: ", rankPopularity);
 
-        var terrainTypes = Map.of("rock", "Roca (Clásica/Deportiva)", "ice", "Hielo (Gel)");
-        var terrainType = FormUtils.askOptions(terminal, "Tipo de terreno: ", terrainTypes);
+        var terrainTypes = List.of(TerrainType.ROCK, TerrainType.ICE);
+        var terrainType = FormUtils.askListOptions(terminal, "Tipo de terreno: ", terrainTypes);
 
         return new Sector(0, name, latitude, longitude, accessInstructions, popularity, terrainType, schoolId);
     }

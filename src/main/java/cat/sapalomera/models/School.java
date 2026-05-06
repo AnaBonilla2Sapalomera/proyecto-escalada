@@ -6,12 +6,12 @@ public class School {
     private String name;
     private String location;
     private String accessInstructions;
-    private int popularity;
+    private Popularity popularity;
 
     public School() {
     }
 
-    public School(long id, String name, String location, String accessInstructions, int popularity) {
+    public School(long id, String name, String location, String accessInstructions, Popularity popularity) {
         this.id = id;
         this.name = name;
         this.location = location;
@@ -51,11 +51,11 @@ public class School {
         this.accessInstructions = accessInstructions;
     }
 
-    public int getPopularity() {
+    public Popularity getPopularity() {
         return popularity;
     }
 
-    public void setPopularity(int popularity) {
+    public void setPopularity(Popularity popularity) {
         this.popularity = popularity;
     }
 
