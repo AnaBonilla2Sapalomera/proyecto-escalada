@@ -26,10 +26,29 @@ public class SchoolsView {
         builder.createListPrompt()
                 .name("option").message("Selecciona una opción:")
                 .newItem("create").text("Crear").add()
+                .newItem("select").text("Seleccionar escuela").add()
+                .newItem("list").text("Listar").add()
+                .newItem("back").text("Volver").add()
+                .addPrompt();
+
+        try {
+            var result = prompter.prompt(Collections.emptyList(), builder.build());
+            return result.get("option").getDisplayResult();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public String showSchoolSubMenu() {
+        var prompter = PrompterFactory.create(terminal);
+        var builder = prompter.newBuilder();
+
+        builder.createListPrompt()
+                .name("option").message("Selecciona una opción:")
                 .newItem("manage_sectors").text("Gestionar Sectores").add()
+                .newItem("show_future_routes").text("Mostrar vias disponibles en el futuro").add()
                 .newItem("modify").text("Modificar").add()
                 .newItem("delete").text("Eliminar").add()
-                .newItem("list").text("Listar").add()
                 .newItem("back").text("Volver").add()
                 .addPrompt();
 

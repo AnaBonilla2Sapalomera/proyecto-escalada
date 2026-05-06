@@ -1,0 +1,54 @@
+package cat.sapalomera.controller;
+
+import cat.sapalomera.AppContext;
+import cat.sapalomera.models.School;
+import cat.sapalomera.view.RoutesView;
+import cat.sapalomera.view.SchoolsView;
+import org.jline.terminal.Terminal;
+
+import java.time.LocalDate;
+
+public class SchoolManagerController {
+    private final AppContext context;
+    private final Terminal terminal;
+    private final SchoolsView view;
+    private final School school;
+
+    public SchoolManagerController(AppContext context, Terminal terminal, School school) {
+        this.context = context;
+        this.terminal = terminal;
+        this.view = new SchoolsView(terminal);
+        this.school = school;
+    }
+
+    public void showSubMenu() {
+        var exit = false;
+        while (!exit) {
+            var option = view.showSchoolSubMenu();
+
+            switch (option) {
+                case "manage_sectors" -> new SectorsController(context, terminal, school).showSubMenu();
+                case "show_future_routes" -> {
+                    var sectors = context.sectorDao.findAllBySchool(school);
+                    sectors.forEach(sector -> {
+                        var routes = context.routeDao.findAllBySector(sector)
+                        .stream()
+                                .filter(r -> !r.getStatus() .equals( "suitable"))
+                                .filter(r ->
+                                        r.getReopeningDate().stream().anyMatch(d -> d.isAfter(LocalDate.now()))
+                                )
+                                .toList();
+
+                        new RoutesView(terminal).listRoutes(routes);
+                    });
+                }
+                case "modify", "delete" -> System.out.println("No implementado aaaun!");
+                case "list" -> {
+                    var schools = context.schoolDao.findAll();
+                    view.listSchools(schools);
+                }
+                case "back" -> exit = true;
+            }
+        }
+    }
+}
