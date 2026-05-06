@@ -89,7 +89,7 @@ public class FormUtils {
         }
     }
 
-    public static String askWithValidator(LineReader reader, RegexInputValidator validator, String message) {
+    public static String askWithValidator(LineReader reader, InputValidator validator, String message) {
         while (true) {
             var result = askString(reader, message);
             if (validator.isValid(result)) {

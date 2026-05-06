@@ -5,14 +5,13 @@ import cat.sapalomera.models.Route;
 import cat.sapalomera.models.RoutePitch;
 import cat.sapalomera.models.Sector;
 import cat.sapalomera.utils.FormUtils;
-import cat.sapalomera.utils.RegexInputValidator;
+import cat.sapalomera.utils.RouteDifficultyInputValidator;
 import cat.sapalomera.utils.ConsoleTable;
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
 
 import java.util.*;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 public class RoutesView {
@@ -54,10 +53,7 @@ public class RoutesView {
                 ? FormUtils.askOptions(terminal, "Tipo de vía: ", routeTypes)
                 : "ice";
 
-        var difficultyValidator = new RegexInputValidator(
-                Pattern.compile("^\\d[abc]?\\+?$"),
-                "La dificultad no coincide con un formato valido (ej. 5c+, 6a, 6a+, 6b, 6b+)."
-        );
+        var difficultyValidator = new RouteDifficultyInputValidator(routeType);
         var difficulty = FormUtils.askWithValidator(reader, difficultyValidator, "Dificultad: ");
 
         var statusTypes = Map.of("suitable", "Apta", "construction", "Construccion", "enclosed", "Cerrada");
