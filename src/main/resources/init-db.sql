@@ -62,12 +62,12 @@ CREATE TABLE IF NOT EXISTS routes
 CREATE TABLE IF NOT EXISTS route_pitch
 (
     id          IDENTITY PRIMARY KEY,
-    pitch_index INT                                               NOT NULL,
-    length      DOUBLE                                            NOT NULL,
-    orientation ENUM ('N', 'NE', 'NO', 'SE', 'SO', 'E', 'O', 'S') NOT NULL,
-    anchor      VARCHAR(100)                                      NOT NULL,
-    rock_type   VARCHAR(100)                                      NOT NULL,
-    route_id    BIGINT                                            NOT NULL,
+    pitch_index INT                                                                                         NOT NULL,
+    length      DOUBLE                                                                                      NOT NULL,
+    orientation ENUM ('north', 'south', 'east', 'west', 'northeast', 'northwest', 'southeast', 'southwest') NOT NULL,
+    anchor      VARCHAR(100)                                                                                NOT NULL,
+    rock_type   VARCHAR(100)                                                                                NOT NULL,
+    route_id    BIGINT                                                                                      NOT NULL,
     FOREIGN KEY (route_id) REFERENCES routes (id),
     CONSTRAINT route_pitch_index_unique UNIQUE (pitch_index, route_id)
 );
