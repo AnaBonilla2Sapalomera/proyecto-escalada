@@ -11,6 +11,7 @@ import org.jline.terminal.Terminal;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class ClimbersView {
     private final Terminal terminal;
@@ -79,5 +80,32 @@ public class ClimbersView {
                 Climber::getBirthDate,
                 Climber::getPreferredStyle
         );
+    }
+
+    public Optional<Climber> selectClimber(List<Climber> climbers) {
+        if (climbers.isEmpty()) {
+            terminal.writer().println("Ningún escalador para seleccionar.");
+            terminal.flush();
+            return Optional.empty();
+        }
+
+        var prompter = PrompterFactory.create(terminal);
+        var builder = prompter.newBuilder();
+
+        var listPrompt = builder.createListPrompt()
+                .name("climber").message("Selecciona un escalador:");
+
+        for (var climber : climbers) {
+            listPrompt.newItem(String.valueOf(climber.getId())).text(climber.getNickname()).add();
+        }
+        listPrompt.addPrompt();
+
+        try {
+            var result = prompter.prompt(Collections.emptyList(), builder.build());
+            var id = Long.parseLong(result.get("climber").getDisplayResult());
+            return climbers.stream().filter(c -> c.getId() == id).findFirst();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 }

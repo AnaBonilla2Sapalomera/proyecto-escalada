@@ -1,5 +1,6 @@
 package cat.sapalomera.view;
 
+import cat.sapalomera.utils.FormUtils;
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReaderBuilder;
 import org.jline.reader.UserInterruptException;
