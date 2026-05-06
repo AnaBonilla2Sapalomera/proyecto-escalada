@@ -22,17 +22,13 @@ public class FormUtils {
             .append("✘")
             .toAnsi();
 
-    private static String askString(LineReader reader, String message) {
+    public static String askString(LineReader reader, String message) {
         var msgPrompt = new AttributedStringBuilder()
                 .style(AttributedStyle.DEFAULT.bold())
                 .append(message)
                 .toAnsi();
 
         return reader.readLine(QUESTION_MARK + ' ' + msgPrompt);
-    }
-
-    public static String askStringNotRequired(LineReader reader, String message) {
-        return askString(reader, message);
     }
 
     public static String askStringRequired(LineReader reader, String message) {

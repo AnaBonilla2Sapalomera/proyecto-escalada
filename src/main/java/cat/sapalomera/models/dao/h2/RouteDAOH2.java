@@ -109,9 +109,9 @@ public class RouteDAOH2 implements RouteDAO {
                 from ROUTES
                 where SECTOR_ID = :sectorId
             """)
-                        .bind("sectorId", sector.getId())
-                        .mapToBean(Route.class)
-                        .list()
+            .bind("sectorId", sector.getId())
+            .mapToBean(Route.class)
+            .list()
         );
     }
 
