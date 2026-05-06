@@ -20,7 +20,7 @@ public class SearchView {
         try {
             var reader = LineReaderBuilder.builder().terminal(terminal).build();
 
-            var result = FormUtils.askStringRequired(reader, message);
+            var result = FormUtils.askString(reader, message);
             return Optional.of(result);
 
         } catch (UserInterruptException e) {

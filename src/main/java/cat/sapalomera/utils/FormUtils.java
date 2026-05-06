@@ -22,7 +22,7 @@ public class FormUtils {
             .append("✘")
             .toAnsi();
 
-    private static String askString(LineReader reader, String message) {
+    public static String askString(LineReader reader, String message) {
         var msgPrompt = new AttributedStringBuilder()
                 .style(AttributedStyle.DEFAULT.bold())
                 .append(message)
