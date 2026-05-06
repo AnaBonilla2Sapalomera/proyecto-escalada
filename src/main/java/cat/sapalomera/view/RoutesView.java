@@ -56,12 +56,12 @@ public class RoutesView {
         var difficultyValidator = new RouteDifficultyInputValidator(routeType);
         var difficulty = FormUtils.askWithValidator(reader, difficultyValidator, "Dificultad: ");
 
-        var statusTypes = Map.of("suitable", "Apta", "construction", "Construccion", "enclosed", "Cerrada");
+        var statusTypes = Map.of("suitable", "Apta", "construction", "Construcción", "enclosed", "Cerrada");
         var status = FormUtils.askOptions(terminal, "Estado: ", statusTypes);
 
         var reopeningDate = Optional.of(status)
                 .filter(s -> !s.equals("suitable"))
-                .map(s -> FormUtils.askDate(reader, "Fecha de reabertura: "))
+                .map(s -> FormUtils.askDate(reader, "Fecha de reapertura: "))
                 .orElse(null);
 
         var creatorMap = climbers.stream().collect(Collectors.toMap(
@@ -98,8 +98,8 @@ public class RoutesView {
                 "N", "Norte",
                 "NE", "Noreste",
                 "NO", "Noroeste",
-                "SE", "Sureste",
-                "SO", "Suroeste",
+                "SE", "Sudeste",
+                "SO", "Sudoeste",
                 "E", "Este",
                 "O", "Oeste",
                 "S", "Sur"
@@ -131,7 +131,7 @@ public class RoutesView {
 
     public void listRoutes(List<Route> routes) {
         if (routes.isEmpty()) {
-            terminal.writer().println("No hay vias registradas.");
+            terminal.writer().println("No hay vías registradas.");
             terminal.flush();
             return;
         }
@@ -144,7 +144,7 @@ public class RoutesView {
                 "Tipo de ruta",
                 "Dificultad",
                 "Estado",
-                "Fecha de reabertura",
+                "Fecha de reapertura",
                 "ID del creador"
         };
 

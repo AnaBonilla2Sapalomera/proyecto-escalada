@@ -46,7 +46,7 @@ public class SchoolsView {
         builder.createListPrompt()
                 .name("option").message("Selecciona una opción:")
                 .newItem("manage_sectors").text("Gestionar Sectores").add()
-                .newItem("show_future_routes").text("Mostrar vias disponibles en el futuro").add()
+                .newItem("show_future_routes").text("Mostrar vías disponibles en el futuro").add()
                 .newItem("modify").text("Modificar").add()
                 .newItem("delete").text("Eliminar").add()
                 .newItem("back").text("Volver").add()
@@ -65,7 +65,7 @@ public class SchoolsView {
 
         var name = FormUtils.askStringRequired(reader, "Nombre de la escuela: ");
 
-        var location = FormUtils.askStringRequired(reader, "Localizacion de la escuela: ");
+        var location = FormUtils.askStringRequired(reader, "Localización de la escuela: ");
         var accessInstructions = FormUtils.askStringRequired(reader, "Instrucciones de acceso: ");
 
         var rankPopularity = Map.of("3", "Alta", "2", "Media", "1", "Baja");

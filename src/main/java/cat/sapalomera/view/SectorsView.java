@@ -99,7 +99,7 @@ public class SectorsView {
                 "1", "Baja");
         var popularity = Integer.parseInt(FormUtils.askOptions(terminal, "Popularidad: ", rankPopularity));
 
-        var terrainTypes = Map.of("rock", "Roca (Clásica/Esportiva)", "ice", "Hielo (Gel)");
+        var terrainTypes = Map.of("rock", "Roca (Clásica/Deportiva)", "ice", "Hielo (Gel)");
         var terrainType = FormUtils.askOptions(terminal, "Tipo de terreno: ", terrainTypes);
 
         return new Sector(0, name, latitude, longitude, accessInstructions, popularity, terrainType, schoolId);

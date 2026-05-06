@@ -47,7 +47,9 @@ public class SchoolManagerController {
                 }
                 case "modify" -> System.out.println("No implementado aaaun!");
                 case "delete" -> {
-                    var confirmation = FormUtils.askYesNo(terminal, "ESTAS SEGURO QUE QUIERES BORRAR?");
+                    var confirmation = FormUtils.askYesNo(terminal,
+                            "Estás seguro de querer eliminar esta escuela?"
+                                    + " Se eliminara todo lo relacionado con ella.");
                     if (!confirmation) {
                         break;
                     }
