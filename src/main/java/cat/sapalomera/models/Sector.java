@@ -1,5 +1,6 @@
 package cat.sapalomera.models;
 
+@SuppressWarnings("unused")
 public class Sector {
     private long id;
     private String name;

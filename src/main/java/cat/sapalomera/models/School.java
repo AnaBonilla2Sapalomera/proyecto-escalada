@@ -1,5 +1,6 @@
 package cat.sapalomera.models;
 
+@SuppressWarnings("unused")
 public class School {
     private long id;
     private String name;

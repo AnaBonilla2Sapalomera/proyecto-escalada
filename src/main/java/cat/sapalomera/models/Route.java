@@ -4,8 +4,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
 
+@SuppressWarnings("unused")
 public class Route {
     private long id;
     private String name;

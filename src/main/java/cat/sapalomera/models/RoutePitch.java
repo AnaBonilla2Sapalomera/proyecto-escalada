@@ -1,5 +1,6 @@
 package cat.sapalomera.models;
 
+@SuppressWarnings("unused")
 public class RoutePitch {
     private long id;
     private int pitchIndex;

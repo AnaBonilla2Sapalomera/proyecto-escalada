@@ -2,6 +2,7 @@ package cat.sapalomera.models;
 
 import java.time.LocalDate;
 
+@SuppressWarnings("unused")
 public class Climber {
     private long id;
     private String fullName;
