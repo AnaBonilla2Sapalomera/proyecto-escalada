@@ -1,5 +1,6 @@
 package cat.sapalomera.util;
 
+import org.jetbrains.annotations.NotNullByDefault;
 import org.jetbrains.annotations.Nullable;
 import org.jline.prompt.ConfirmResult;
 import org.jline.prompt.ListResult;
@@ -16,6 +17,7 @@ import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.util.*;
 
+@NotNullByDefault
 public class FormUtils {
     private static final String QUESTION_MARK = new AttributedStringBuilder()
             .style(AttributedStyle.DEFAULT.foreground(AttributedStyle.GREEN))

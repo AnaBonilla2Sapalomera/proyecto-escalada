@@ -1,11 +1,14 @@
 package cat.sapalomera.util;
 
+import org.jetbrains.annotations.NotNullByDefault;
+import org.jetbrains.annotations.Nullable;
 import org.jline.terminal.Terminal;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
 
+@NotNullByDefault
 public class ConsoleTable {
     private final Terminal terminal;
 
@@ -14,7 +17,7 @@ public class ConsoleTable {
     }
 
     @SafeVarargs
-    public final <T> void printTable(String[] headers, List<T> items, Function<T, Object>... columns) {
+    public final <T> void printTable(String[] headers, List<T> items, Function<T, @Nullable Object>... columns) {
         var rows = items.stream()
                 .map(item -> Arrays.stream(columns)
                         .map(column -> column.apply(item))
@@ -24,7 +27,7 @@ public class ConsoleTable {
         printTable(headers, rows);
     }
 
-    private void printTable(String[] headers, List<List<Object>> rows) {
+    private void printTable(String[] headers, List<List<@Nullable Object>> rows) {
         var widths = new int[headers.length];
 
         for (var i = 0; i < headers.length; i++) {
