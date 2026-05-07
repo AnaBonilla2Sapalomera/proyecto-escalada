@@ -2,17 +2,14 @@ package cat.sapalomera.controller;
 
 import cat.sapalomera.config.AppContext;
 import cat.sapalomera.view.MainView;
-import org.jline.terminal.Terminal;
 
 public class MainController {
     private final AppContext context;
-    private final Terminal terminal;
     private final MainView view;
 
-    public MainController(AppContext context, Terminal terminal) {
+    public MainController(AppContext context) {
         this.context = context;
-        this.terminal = terminal;
-        this.view = new MainView(terminal);
+        this.view = new MainView(context.getTerminal());
     }
 
     public void showMainMenu() {
@@ -21,9 +18,9 @@ public class MainController {
             var option = view.showMainMenu();
 
             switch (option) {
-                case "manage_schools" -> new SchoolsController(context, terminal).showSubMenu();
-                case "manage_climbers" -> new ClimbersController(context, terminal).showSubMenu();
-                case "search_menu" -> new SearchController(context, terminal).showSearchMenu();
+                case "manage_schools" -> new SchoolsController(context).showSubMenu();
+                case "manage_climbers" -> new ClimbersController(context).showSubMenu();
+                case "search_menu" -> new SearchController(context).showSearchMenu();
                 case "exit" -> exit = true;
             }
         }

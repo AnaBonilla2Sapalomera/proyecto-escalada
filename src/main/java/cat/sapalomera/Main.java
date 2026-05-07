@@ -12,8 +12,8 @@ public class Main {
         var jdbi = H2DataSource.getJdbi();
 
         try (var terminal = TerminalBuilder.builder().system(true).build()) {
-            var context = new AppContext(jdbi);
-            var controller = new MainController(context, terminal);
+            var context = new AppContext(jdbi, terminal);
+            var controller = new MainController(context);
             controller.showMainMenu();
         }
 

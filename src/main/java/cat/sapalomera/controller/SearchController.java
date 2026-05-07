@@ -2,17 +2,14 @@ package cat.sapalomera.controller;
 
 import cat.sapalomera.config.AppContext;
 import cat.sapalomera.view.*;
-import org.jline.terminal.Terminal;
 
 public class SearchController {
     private final AppContext context;
-    private final Terminal terminal;
     private final SearchView view;
 
-    public SearchController(AppContext context, Terminal terminal) {
+    public SearchController(AppContext context) {
         this.context = context;
-        this.terminal = terminal;
-        this.view = new SearchView(terminal);
+        this.view = new SearchView(context.getTerminal());
     }
 
     public void showSearchMenu() {
@@ -35,7 +32,7 @@ public class SearchController {
         if (query.isEmpty()) return;
 
         var results = context.climberDao.search(query.get());
-        new ClimbersView(terminal).listClimbers(results);
+        new ClimbersView(context.getTerminal()).listClimbers(results);
     }
 
     private void searchSchools() {
@@ -43,7 +40,7 @@ public class SearchController {
         if (query.isEmpty()) return;
 
         var results = context.schoolDao.search(query.get());
-        new SchoolsView(terminal).listSchools(results);
+        new SchoolsView(context.getTerminal()).listSchools(results);
     }
 
     private void searchSectors() {
@@ -51,7 +48,7 @@ public class SearchController {
         if (query.isEmpty()) return;
 
         var results = context.sectorDao.search(query.get());
-        new SectorsView(terminal).listSectors(results);
+        new SectorsView(context.getTerminal()).listSectors(results);
     }
 
     private void searchRoutes() {
@@ -59,6 +56,6 @@ public class SearchController {
         if (query.isEmpty()) return;
 
         var results = context.routeDao.search(query.get());
-        new RoutesView(terminal).listRoutes(results);
+        new RoutesView(context.getTerminal()).listRoutes(results);
     }
 }

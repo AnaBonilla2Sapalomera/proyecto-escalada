@@ -6,20 +6,17 @@ import cat.sapalomera.model.entity.School;
 import cat.sapalomera.util.FormUtils;
 import cat.sapalomera.view.RoutesView;
 import cat.sapalomera.view.SchoolsView;
-import org.jline.terminal.Terminal;
 
 import java.time.LocalDate;
 
 public class SchoolManagerController {
     private final AppContext context;
-    private final Terminal terminal;
     private final SchoolsView view;
     private final School school;
 
-    public SchoolManagerController(AppContext context, Terminal terminal, School school) {
+    public SchoolManagerController(AppContext context, School school) {
         this.context = context;
-        this.terminal = terminal;
-        this.view = new SchoolsView(terminal);
+        this.view = new SchoolsView(context.getTerminal());
         this.school = school;
     }
 
@@ -29,7 +26,7 @@ public class SchoolManagerController {
             var option = view.showSchoolSubMenu();
 
             switch (option) {
-                case "manage_sectors" -> new SectorsController(context, terminal, school).showSubMenu();
+                case "manage_sectors" -> new SectorsController(context, school).showSubMenu();
                 case "show_future_routes" -> {
                     var sectors = context.sectorDao.findAllBySchool(school);
                     sectors.forEach(sector -> {
@@ -43,12 +40,12 @@ public class SchoolManagerController {
                                 })
                                 .toList();
 
-                        new RoutesView(terminal).listRoutes(routes);
+                        new RoutesView(context.getTerminal()).listRoutes(routes);
                     });
                 }
                 case "modify" -> System.out.println("No implementado aaaun!");
                 case "delete" -> {
-                    var confirmation = FormUtils.askYesNo(terminal,
+                    var confirmation = FormUtils.askYesNo(context.getTerminal(),
                             "Estás seguro de querer eliminar esta escuela?"
                                     + " Se eliminara todo lo relacionado con ella.");
                     if (!confirmation) {

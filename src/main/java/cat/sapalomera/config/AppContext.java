@@ -3,6 +3,7 @@ package cat.sapalomera.config;
 import cat.sapalomera.persistence.dao.*;
 import cat.sapalomera.persistence.h2.*;
 import org.jdbi.v3.core.Jdbi;
+import org.jline.terminal.Terminal;
 
 public class AppContext {
     public final ClimberDAO climberDao;
@@ -11,9 +12,11 @@ public class AppContext {
     public final SchoolDAO schoolDao;
     public final SectorDAO sectorDao;
     private final Jdbi jdbi;
+    private final Terminal terminal;
 
-    public AppContext(Jdbi jdbi) {
+    public AppContext(Jdbi jdbi, Terminal terminal) {
         this.jdbi = jdbi;
+        this.terminal = terminal;
         this.climberDao = new ClimberDAOH2(jdbi);
         this.routeDao = new RouteDAOH2(jdbi);
         this.routePitchDao = new RoutePitchDAOH2(jdbi);
@@ -23,5 +26,9 @@ public class AppContext {
 
     public Jdbi getJdbi() {
         return jdbi;
+    }
+
+    public Terminal getTerminal() {
+        return terminal;
     }
 }
