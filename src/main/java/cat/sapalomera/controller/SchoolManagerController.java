@@ -52,10 +52,6 @@ public class SchoolManagerController {
                     context.schoolDao.delete(school);
                     exit = true;
                 }
-                case "list" -> {
-                    var schools = context.schoolDao.findAll();
-                    view.listSchools(schools);
-                }
                 case "back" -> exit = true;
             }
         }

@@ -26,8 +26,7 @@ public class RoutesView {
         builder.createListPrompt()
                 .name("option").message("Vías de " + sector.getName() + ". Selecciona una opción:")
                 .newItem("create").text("Crear").add()
-                .newItem("modify").text("Modificar").add()
-                .newItem("delete").text("Eliminar").add()
+                .newItem("select").text("Seleccionar vía").add()
                 .newItem("list").text("Listar").add()
                 .newItem("back").text("Volver").add()
                 .addPrompt();
@@ -35,6 +34,53 @@ public class RoutesView {
         try {
             var result = prompter.prompt(Collections.emptyList(), builder.build());
             return result.get("option").getDisplayResult();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public String showRouteSubMenu(Route route) {
+        var prompter = PrompterFactory.create(terminal);
+        var builder = prompter.newBuilder();
+
+        builder.createListPrompt()
+                .name("option").message("Opciones para " + route.getName() + ". Selecciona una opción:")
+                .newItem("modify").text("Modificar").add()
+                .newItem("delete").text("Eliminar").add()
+                .newItem("back").text("Volver").add()
+                .addPrompt();
+
+        try {
+            var result = prompter.prompt(Collections.emptyList(), builder.build());
+            return result.get("option").getDisplayResult();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public Optional<Route> selectRoute(List<Route> routes) {
+        if (routes.isEmpty()) {
+            terminal.writer().println("Ninguna vía para seleccionar.");
+            terminal.flush();
+            return Optional.empty();
+        }
+
+        var prompter = PrompterFactory.create(terminal);
+        var builder = prompter.newBuilder();
+
+        var listPrompt = builder.createListPrompt()
+                .name("route").message("Selecciona una vía:");
+
+        for (var route : routes) {
+            listPrompt.newItem(String.valueOf(route.getId())).text(route.getName()).add();
+        }
+
+        listPrompt.addPrompt();
+
+        try {
+            var result = prompter.prompt(Collections.emptyList(), builder.build());
+            var id = Long.parseLong(result.get("route").getDisplayResult());
+            return routes.stream().filter(r -> r.getId() == id).findFirst();
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

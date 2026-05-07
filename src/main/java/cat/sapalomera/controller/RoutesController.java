@@ -30,8 +30,7 @@ public class RoutesController {
                             FormUtils.showMessage(
                                     context.getTerminal(),
                                     "No hay escaladores registrados. "
-                                            + "Debería crearlos para poder establecerse el creador de la vía."
-                            );
+                                            + "Debería crearlos para poder establecerse el creador de la vía.");
                             break;
                         }
                         var route = view.showCreateRouteForm(sector, climbers);
@@ -48,7 +47,12 @@ public class RoutesController {
                         FormUtils.showMessage(context.getTerminal(), "Formulario cancelado.");
                     }
                 }
-                case "modify", "delete" -> System.out.println("No implementado aaaun!");
+                case "select" -> {
+                    var routes = context.routeDao.findAllBySector(sector);
+                    view.selectRoute(routes)
+                            .ifPresent(route -> new RouteManagerController(context, route).showSubMenu());
+
+                }
                 case "list" -> {
                     var routes = context.routeDao.findAllBySector(sector);
                     view.listRoutes(routes);

@@ -31,12 +31,12 @@ public class SectorsController {
                         FormUtils.showMessage(context.getTerminal(), "Formulario cancelado.");
                     }
                 }
-                case "manage_routes" -> {
+                case "select" -> {
                     var sectors = context.sectorDao.findAllBySchool(school);
                     view.selectSector(sectors)
-                            .ifPresent(sector -> new RoutesController(context, sector).showSubMenu());
+                            .ifPresent(sector -> new SectorManagerController(context, sector)
+                                    .showSubMenu());
                 }
-                case "modify", "delete" -> System.out.println("No implementado aaaun!");
                 case "list" -> {
                     var sectors = context.sectorDao.findAllBySchool(school);
                     view.listSectors(sectors);
