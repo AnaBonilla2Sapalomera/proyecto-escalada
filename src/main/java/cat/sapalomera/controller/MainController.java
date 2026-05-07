@@ -1,6 +1,6 @@
 package cat.sapalomera.controller;
 
-import cat.sapalomera.AppContext;
+import cat.sapalomera.config.AppContext;
 import cat.sapalomera.view.MainView;
 import org.jline.terminal.Terminal;
 
