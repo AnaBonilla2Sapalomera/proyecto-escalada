@@ -1,5 +1,6 @@
 package cat.sapalomera.utils;
 
+import org.jetbrains.annotations.Nullable;
 import org.jline.prompt.ConfirmResult;
 import org.jline.prompt.ListResult;
 import org.jline.prompt.PrompterFactory;
@@ -9,6 +10,8 @@ import org.jline.utils.AttributedStringBuilder;
 import org.jline.utils.AttributedStyle;
 import org.jline.utils.InfoCmp;
 
+import java.text.NumberFormat;
+import java.text.ParseException;
 import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.util.*;
@@ -57,18 +60,20 @@ public class FormUtils {
         }
     }
 
-    public static int askUnsignedInt(LineReader reader, String message, int minInclusive) {
+    public static int askPositiveInt(LineReader reader, String message) {
         while (true) {
             try {
-                var result = Integer.parseUnsignedInt(askString(reader, message));
-                if (result >= minInclusive) {
-                    return result;
+                var input = askString(reader, message);
+                var result = Integer.parseInt(input);
+
+                if (result <= 0) {
+                    reader.printAbove(
+                            CROSS_MARK + " El valor debe ser positivo."
+                    );
+                    continue;
                 }
 
-
-                reader.printAbove(
-                        CROSS_MARK + " El valor debe ser mayor o igual a " + minInclusive + "."
-                );
+                return result;
             } catch (NumberFormatException e) {
                 reader.printAbove(
                         CROSS_MARK + " Número inválido. Inténtalo de nuevo."
@@ -77,17 +82,49 @@ public class FormUtils {
         }
     }
 
-    public static double askDouble(LineReader reader, String message) {
+    public static double askDouble(
+            LineReader reader,
+            String message,
+            @Nullable Double minInclusive,
+            @Nullable Double maxInclusive) {
+        if (minInclusive != null && maxInclusive != null && minInclusive > maxInclusive) {
+            throw new IllegalArgumentException(
+                    "minInclusive no puede ser mayor que maxInclusive"
+            );
+        }
+
+        var format = NumberFormat.getInstance(Locale.getDefault());
+
         while (true) {
             try {
-                var result = askString(reader, message).replace(",", ".");
-                return Double.parseDouble(result);
-            } catch (NumberFormatException e) {
+                var input = askString(reader, message);
+                var value = format.parse(input).doubleValue();
+
+                if (minInclusive != null && value < minInclusive) {
+                    reader.printAbove(
+                            CROSS_MARK + " El número debe ser mayor o igual a " + minInclusive
+                    );
+                    continue;
+                }
+
+                if (maxInclusive != null && value > maxInclusive) {
+                    reader.printAbove(
+                            CROSS_MARK + " El número debe ser menor o igual a " + maxInclusive
+                    );
+                    continue;
+                }
+
+                return value;
+            } catch (ParseException e) {
                 reader.printAbove(
                         CROSS_MARK + " Número inválido. Inténtalo de nuevo."
                 );
             }
         }
+    }
+
+    public static double askDouble(LineReader reader, String message) {
+        return askDouble(reader, message, null, null);
     }
 
     public static String askWithValidator(LineReader reader, InputValidator validator, String message) {
@@ -146,27 +183,27 @@ public class FormUtils {
     }
 
     public static boolean askYesNo(Terminal terminal, String message) {
-            var prompter = PrompterFactory.create(terminal);
-            var builder = prompter.newBuilder();
+        var prompter = PrompterFactory.create(terminal);
+        var builder = prompter.newBuilder();
 
-            final var keyName = "default";
+        final var keyName = "default";
 
-            builder.createConfirmPrompt()
-                    .name(keyName)
-                    .message(message)
-            .addPrompt();
+        builder.createConfirmPrompt()
+                .name(keyName)
+                .message(message)
+                .addPrompt();
 
-            try {
-                var result = prompter.prompt(Collections.emptyList(), builder.build());
+        try {
+            var result = prompter.prompt(Collections.emptyList(), builder.build());
 
-                // mover cursor arriba
-                terminal.puts(InfoCmp.Capability.cursor_up);
+            // mover cursor arriba
+            terminal.puts(InfoCmp.Capability.cursor_up);
 
-                var confirmValue = (ConfirmResult) result.get(keyName);
-                return confirmValue.isConfirmed();
-            } catch (Exception e) {
-                throw new RuntimeException(e);
-            }
+            var confirmValue = (ConfirmResult) result.get(keyName);
+            return confirmValue.isConfirmed();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public static void showMessage(Terminal terminal, String message) {

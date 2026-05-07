@@ -69,7 +69,7 @@ public class RoutesView {
 
         var numberOfPitches = routeType == RouteType.SPORT
                 ? 1
-                : FormUtils.askUnsignedInt(reader, "Número de largos: ", 1);
+                : FormUtils.askPositiveInt(reader, "Número de largos: ");
 
         var routePitches = showRoutePitchesForm(numberOfPitches, routeType);
 
@@ -101,12 +101,14 @@ public class RoutesView {
                 CardinalDirection.SOUTHWEST
         );
 
+        var minLength = routeType == RouteType.SPORT ? 5.0 : 15.0;
+
         var list = new ArrayList<RoutePitch>(quantity);
 
         for (var i = 0; i < quantity; i++) {
             FormUtils.showMessage(terminal, "Creación del largo " + (i + 1) + ":");
 
-            var length = FormUtils.askDouble(reader, "Longitud del largo (m): ");
+            var length = FormUtils.askDouble(reader, "Longitud del largo (m): ", minLength, 30.0);
             var orientation = FormUtils.askListOptions(terminal, "Selecciona la orientación: ", orientations);
             var anchor = FormUtils.askListOptions(terminal, "Selecciona el anclaje: ", anchors);
             var rockType = FormUtils.askListOptions(terminal, "Selecciona tipo de roca: ", rockTypes);

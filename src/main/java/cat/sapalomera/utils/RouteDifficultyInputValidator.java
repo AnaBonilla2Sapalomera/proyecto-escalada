@@ -14,11 +14,11 @@ public class RouteDifficultyInputValidator implements InputValidator {
 
     public boolean isValid(String value) {
         var matcher = pattern.matcher(value);
-        if (!matcher.find()) {
+        if (!matcher.matches()) {
             return false;
         }
 
-        var grade = Integer.parseUnsignedInt(matcher.group(1));
+        var grade = Integer.parseInt(matcher.group(1));
 
         // regla común: mínimo 4
         if (grade < 4) {
