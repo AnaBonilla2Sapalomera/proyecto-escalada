@@ -9,12 +9,12 @@ VALUES ('Alex Honnold', 'Free Soloist', '1985-08-17', 'trad'),
 INSERT INTO schools (name, location, access_instructions, popularity)
 VALUES ('Siurana', 'Tarragona, España', 'Seguir la T-322 desde Cornudella de Montsant.', 1),
        ('Rodellar', 'Huesca, España', 'Desde Huesca por la N-240 dirección Barbastro.', 2),
-       ('Yosemite', 'California, USA', 'Acceso por la CA-120 West hasta Yosemite Valley.', 3);
+       ('Yosemite', 'California, USA', 'Acceso por la CA-120 West hasta Yosemite Valley.', 0);
 
 -- 3. Inserción de Sectores (Sectors)
 INSERT INTO sectors (name, latitude, longitude, access_instructions, popularity, terrain_type, school_id)
 VALUES ('Siuranella Central', 41.2581, 0.9324, 'Camino evidente desde el parking del pueblo.', 2, 'rock', 1),
-       ('El Delfín', 42.2811, -0.0789, 'Descenso por sendero empinado desde el pueblo.', 3, 'rock', 2),
+       ('El Delfín', 42.2811, -0.0789, 'Descenso por sendero empinado desde el pueblo.', 0, 'rock', 2),
        ('El Capitan', 37.7339, -119.6377, 'Aproximación corta desde el parking de la base.', 1, 'rock', 3);
 
 -- 4. Inserción de Restricciones de Sector (Sector Restrictions)
