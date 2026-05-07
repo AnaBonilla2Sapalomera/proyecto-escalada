@@ -1,8 +1,8 @@
 package cat.sapalomera.controller;
 
-import cat.sapalomera.AppContext;
+import cat.sapalomera.config.AppContext;
 import cat.sapalomera.view.ClimbersView;
-import cat.sapalomera.utils.FormUtils;
+import cat.sapalomera.util.FormUtils;
 import org.jline.reader.UserInterruptException;
 import org.jline.terminal.Terminal;
 

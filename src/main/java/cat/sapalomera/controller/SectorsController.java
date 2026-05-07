@@ -1,8 +1,8 @@
 package cat.sapalomera.controller;
 
-import cat.sapalomera.AppContext;
-import cat.sapalomera.models.School;
-import cat.sapalomera.utils.FormUtils;
+import cat.sapalomera.config.AppContext;
+import cat.sapalomera.model.entity.School;
+import cat.sapalomera.util.FormUtils;
 import cat.sapalomera.view.SectorsView;
 import org.jline.reader.UserInterruptException;
 import org.jline.terminal.Terminal;

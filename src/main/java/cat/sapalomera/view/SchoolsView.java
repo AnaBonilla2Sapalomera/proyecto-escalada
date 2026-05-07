@@ -1,9 +1,9 @@
 package cat.sapalomera.view;
 
-import cat.sapalomera.models.Popularity;
-import cat.sapalomera.models.School;
-import cat.sapalomera.utils.FormUtils;
-import cat.sapalomera.utils.ConsoleTable;
+import cat.sapalomera.model.enums.Popularity;
+import cat.sapalomera.model.entity.School;
+import cat.sapalomera.util.FormUtils;
+import cat.sapalomera.util.ConsoleTable;
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;

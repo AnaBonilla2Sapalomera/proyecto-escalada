@@ -1,5 +1,7 @@
 package cat.sapalomera;
 
+import cat.sapalomera.config.AppContext;
+import cat.sapalomera.config.H2DataSource;
 import cat.sapalomera.controller.MainController;
 import org.jline.terminal.TerminalBuilder;
 

@@ -1,9 +1,10 @@
 package cat.sapalomera.view;
 
-import cat.sapalomera.models.*;
-import cat.sapalomera.utils.FormUtils;
-import cat.sapalomera.utils.RouteDifficultyInputValidator;
-import cat.sapalomera.utils.ConsoleTable;
+import cat.sapalomera.model.entity.*;
+import cat.sapalomera.model.enums.*;
+import cat.sapalomera.util.FormUtils;
+import cat.sapalomera.util.RouteDifficultyInputValidator;
+import cat.sapalomera.util.ConsoleTable;
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
