@@ -2,6 +2,7 @@ package cat.sapalomera.persistence.h2;
 
 import cat.sapalomera.model.entity.Route;
 import cat.sapalomera.model.entity.Sector;
+import cat.sapalomera.model.enums.RouteStatus;
 import cat.sapalomera.persistence.dao.RouteDAO;
 import org.jdbi.v3.core.Jdbi;
 
@@ -112,6 +113,20 @@ public class RouteDAOH2 implements RouteDAO {
                 where SECTOR_ID = :sectorId
             """)
             .bind("sectorId", sector.getId())
+            .mapToBean(Route.class)
+            .list()
+        );
+    }
+
+    @Override
+    public List<Route> findAllByStatus(RouteStatus status) {
+        return jdbi.withHandle(handle ->
+            handle.createQuery("""
+                select *
+                from ROUTES
+                where STATUS = :status
+            """)
+            .bind("status", status)
             .mapToBean(Route.class)
             .list()
         );

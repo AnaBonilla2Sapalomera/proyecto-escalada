@@ -38,6 +38,7 @@ public class SearchView {
                 .newItem("search_schools").text("Buscar Escuelas").add()
                 .newItem("search_sectors").text("Buscar Sectores").add()
                 .newItem("search_routes").text("Buscar Vías").add()
+                .newItem("search_routes_by_status").text("Buscar Vías según estado").add()
                 .newItem("back").text("Volver").add()
                 .addPrompt();
 
