@@ -26,8 +26,7 @@ public class SectorManagerController {
                 case "modify" -> System.out.println("No implementado aaaun!");
                 case "delete" -> {
                     var confirmation = FormUtils.askYesNo(context.getTerminal(),
-                            "Estás seguro de querer eliminar este sector?"
-                                    + " Se borrarán todas las vías asociadas.");
+                            "Estás seguro de querer eliminar este sector?");
                     if (!confirmation) {
                         break;
                     }

@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS sectors
     terrain_type        terrain_type NOT NULL,
     school_id           BIGINT       NOT NULL,
 
-    FOREIGN KEY (school_id) REFERENCES schools (id) ON DELETE CASCADE,
+    FOREIGN KEY (school_id) REFERENCES schools (id),
     CONSTRAINT sector_name_unique UNIQUE (name, school_id)
 );
 
@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS sector_restrictions
     end_date    DATE         NOT NULL,
     sector_id   BIGINT       NOT NULL,
 
-    FOREIGN KEY (sector_id) REFERENCES sectors (id),
+    FOREIGN KEY (sector_id) REFERENCES sectors (id) ON DELETE CASCADE,
     CHECK start_date <= end_date
 );
 
@@ -87,7 +87,7 @@ CREATE TABLE IF NOT EXISTS route_pitch
     rock_type   VARCHAR(100)       NOT NULL,
     route_id    BIGINT             NOT NULL,
 
-    FOREIGN KEY (route_id) REFERENCES routes (id),
+    FOREIGN KEY (route_id) REFERENCES routes (id) ON DELETE CASCADE,
     CONSTRAINT route_pitch_index_unique UNIQUE (pitch_index, route_id)
 );
 
@@ -99,6 +99,6 @@ CREATE TABLE IF NOT EXISTS route_restrictions
     end_date    DATE         NOT NULL,
     route_id    BIGINT       NOT NULL,
 
-    FOREIGN KEY (route_id) REFERENCES routes (id),
+    FOREIGN KEY (route_id) REFERENCES routes (id) ON DELETE CASCADE,
     CHECK start_date <= end_date
 );
