@@ -23,7 +23,7 @@ public class SchoolManagerController {
     public void showSubMenu() {
         var exit = false;
         while (!exit) {
-            var option = view.showSchoolSubMenu();
+            var option = view.showSchoolSubMenu(school);
 
             switch (option) {
                 case "manage_sectors" -> new SectorsController(context, school).showSubMenu();

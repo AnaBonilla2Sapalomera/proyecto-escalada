@@ -21,15 +21,15 @@ public class SectorsView {
     /**
      * function to show the submenu of sectors
      *
-     * @param schoolName the name of the school
+     * @param school the parent school
      * @return returns the option selected by the user
      */
-    public String showSubMenu(String schoolName) {
+    public String showSubMenu(School school) {
         var prompter = PrompterFactory.create(terminal);
         var builder = prompter.newBuilder();
 
         builder.createListPrompt()
-                .name("option").message("Sectores de " + schoolName + ". Selecciona una opción:")
+                .name("option").message("Sectores de " + school.getName() + ". Selecciona una opción:")
                 .newItem("create").text("Crear").add()
                 .newItem("manage_routes").text("Gestionar Vías").add()
                 .newItem("modify").text("Modificar").add()

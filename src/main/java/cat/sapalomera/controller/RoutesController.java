@@ -20,7 +20,7 @@ public class RoutesController {
     public void showSubMenu() {
         var exit = false;
         while (!exit) {
-            var option = view.showSubMenu(sector.getName());
+            var option = view.showSubMenu(sector);
 
             switch (option) {
                 case "create" -> {

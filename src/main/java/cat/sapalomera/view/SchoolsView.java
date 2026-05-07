@@ -39,12 +39,12 @@ public class SchoolsView {
         }
     }
 
-    public String showSchoolSubMenu() {
+    public String showSchoolSubMenu(School school) {
         var prompter = PrompterFactory.create(terminal);
         var builder = prompter.newBuilder();
 
         builder.createListPrompt()
-                .name("option").message("Selecciona una opción:")
+                .name("option").message("Opciones para " + school.getName() + ":")
                 .newItem("manage_sectors").text("Gestionar Sectores").add()
                 .newItem("show_future_routes").text("Mostrar vías disponibles en el futuro").add()
                 .newItem("modify").text("Modificar").add()

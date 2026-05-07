@@ -20,7 +20,7 @@ public class SectorsController {
     public void showSubMenu() {
         var exit = false;
         while (!exit) {
-            var option = view.showSubMenu(school.getName());
+            var option = view.showSubMenu(school);
 
             switch (option) {
                 case "create" -> {
