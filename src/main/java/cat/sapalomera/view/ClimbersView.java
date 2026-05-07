@@ -1,6 +1,7 @@
 package cat.sapalomera.view;
 
 import cat.sapalomera.model.entity.Climber;
+import cat.sapalomera.model.entity.Route;
 import cat.sapalomera.model.enums.RouteType;
 import cat.sapalomera.util.ConsoleTable;
 import cat.sapalomera.util.FormUtils;
@@ -125,5 +126,19 @@ public class ClimbersView {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public void showRoutesWarning(List<Route> routes) {
+        var writer = terminal.writer();
+        writer.println("El escalador ha creado las siguientes vías, hay que eliminarlas antes de eliminarlo:");
+        for (var route : routes) {
+            writer.printf("- %s%n", route.getName());
+        }
+        writer.flush();
+    }
+
+    public boolean askDeleteConfirmation(boolean hasRoutes) {
+        var msg = "Estás seguro de querer eliminar este escalador" + (hasRoutes ? " y sus vías creadas?" : "?");
+        return FormUtils.askYesNo(terminal, msg);
     }
 }

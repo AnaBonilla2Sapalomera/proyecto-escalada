@@ -2,7 +2,6 @@ package cat.sapalomera.controller;
 
 import cat.sapalomera.config.AppContext;
 import cat.sapalomera.model.entity.Climber;
-import cat.sapalomera.util.FormUtils;
 import cat.sapalomera.view.ClimbersView;
 
 public class ClimberManagerController {
@@ -24,13 +23,21 @@ public class ClimberManagerController {
             switch (option) {
                 case "modify" -> System.out.println("No implementado aaaun!");
                 case "delete" -> {
-                    var confirmation = FormUtils.askYesNo(context.getTerminal(),
-                            "Estás seguro de querer eliminar este escalador?");
+                    var routes = context.routeDao.findAllByCreator(climber);
+                    var hasRoutes = !routes.isEmpty();
+
+                    if (hasRoutes) {
+                        view.showRoutesWarning(routes);
+                    }
+
+                    var confirmation = view.askDeleteConfirmation(hasRoutes);
                     if (!confirmation) {
                         break;
                     }
 
+                    routes.forEach(context.routeDao::delete);
                     context.climberDao.delete(climber);
+
                     exit = true;
                 }
                 case "back" -> exit = true;

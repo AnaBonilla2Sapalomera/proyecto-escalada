@@ -1,5 +1,6 @@
 package cat.sapalomera.persistence.h2;
 
+import cat.sapalomera.model.entity.Climber;
 import cat.sapalomera.model.entity.Route;
 import cat.sapalomera.model.entity.Sector;
 import cat.sapalomera.model.enums.RouteStatus;
@@ -105,14 +106,14 @@ public class RouteDAOH2 implements RouteDAO {
     }
 
     @Override
-    public List<Route> findAllBySector(Sector sector) {
+    public List<Route> search(String query) {
         return jdbi.withHandle(handle ->
-                handle.createQuery("""
+            handle.createQuery("""
                 select *
                 from ROUTES
-                where SECTOR_ID = :sectorId
+                where NAME LIKE :query
             """)
-            .bind("sectorId", sector.getId())
+            .bind("query", "%" + query + "%")
             .mapToBean(Route.class)
             .list()
         );
@@ -133,14 +134,28 @@ public class RouteDAOH2 implements RouteDAO {
     }
 
     @Override
-    public List<Route> search(String query) {
+    public List<Route> findAllBySector(Sector sector) {
         return jdbi.withHandle(handle ->
             handle.createQuery("""
                 select *
                 from ROUTES
-                where NAME LIKE :query
+                where SECTOR_ID = :sectorId
             """)
-            .bind("query", "%" + query + "%")
+            .bind("sectorId", sector.getId())
+            .mapToBean(Route.class)
+            .list()
+        );
+    }
+
+    @Override
+    public List<Route> findAllByCreator(Climber climber) {
+        return jdbi.withHandle(handle ->
+            handle.createQuery("""
+                select *
+                from ROUTES
+                where CREATOR_ID = :creatorId
+            """)
+            .bind("creatorId", climber.getId())
             .mapToBean(Route.class)
             .list()
         );
