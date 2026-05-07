@@ -1,6 +1,7 @@
 package cat.sapalomera.controller;
 
 import cat.sapalomera.AppContext;
+import cat.sapalomera.models.RouteStatus;
 import cat.sapalomera.models.School;
 import cat.sapalomera.utils.FormUtils;
 import cat.sapalomera.view.RoutesView;
@@ -34,7 +35,7 @@ public class SchoolManagerController {
                     sectors.forEach(sector -> {
                         var routes = context.routeDao.findAllBySector(sector)
                                 .stream()
-                                .filter(r -> !r.getStatus().equals("suitable"))
+                                .filter(r -> r.getStatus() != RouteStatus.SUITABLE)
                                 .filter(r -> {
                                     var reopeningDate = r.getReopeningDate();
                                     assert reopeningDate != null;

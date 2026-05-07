@@ -9,9 +9,9 @@ import java.util.List;
 public class Route {
     private long id;
     private String name;
-    private String routeType;
+    private RouteType routeType;
     private String difficulty;
-    private String status;
+    private RouteStatus status;
     @Nullable
     private LocalDate reopeningDate;
     private long sectorId;
@@ -23,9 +23,9 @@ public class Route {
 
     public Route(long id,
                  String name,
-                 String routeType,
+                 RouteType routeType,
                  String difficulty,
-                 String status,
+                 RouteStatus status,
                  @Nullable LocalDate reopeningDate,
                  long sectorId,
                  long creatorId,
@@ -58,11 +58,11 @@ public class Route {
         this.name = name;
     }
 
-    public String getRouteType() {
+    public RouteType getRouteType() {
         return routeType;
     }
 
-    public void setRouteType(String routeType) {
+    public void setRouteType(RouteType routeType) {
         this.routeType = routeType;
     }
 
@@ -74,11 +74,11 @@ public class Route {
         this.difficulty = difficulty;
     }
 
-    public String getStatus() {
+    public RouteStatus getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(RouteStatus status) {
         this.status = status;
     }
 

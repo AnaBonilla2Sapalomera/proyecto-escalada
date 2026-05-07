@@ -5,14 +5,14 @@ public class RoutePitch {
     private long id;
     private int pitchIndex;
     private double length;
-    private String orientation; // N, NE, NO, SE, SO, E, O, S
+    private CardinalDirection orientation;
     private String anchor;
     private String rockType;
     private long routeId;
 
     public RoutePitch() {}
 
-    public RoutePitch(long id, int pitchIndex, double length, String orientation, String anchor, String rockType, long routeId) {
+    public RoutePitch(long id, int pitchIndex, double length, CardinalDirection orientation, String anchor, String rockType, long routeId) {
         this.id = id;
         this.pitchIndex = pitchIndex;
         this.length = length;
@@ -31,8 +31,8 @@ public class RoutePitch {
     public double getLength() { return length; }
     public void setLength(double length) { this.length = length; }
 
-    public String getOrientation() { return orientation; }
-    public void setOrientation(String orientation) { this.orientation = orientation; }
+    public CardinalDirection getOrientation() { return orientation; }
+    public void setOrientation(CardinalDirection orientation) { this.orientation = orientation; }
 
     public String getAnchor() { return anchor; }
     public void setAnchor(String anchor) { this.anchor = anchor; }

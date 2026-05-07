@@ -7,15 +7,15 @@ public class Sector {
     private double latitude;
     private double longitude;
     private String accessInstructions;
-    private int popularity;
-    private String terrainType;
+    private Popularity popularity;
+    private TerrainType terrainType;
     private long schoolId;
 
     public Sector() {
     }
 
     public Sector(long id, String name, double latitude, double longitude, String accessInstructions,
-                  int popularity, String terrainType, long schoolId) {
+                  Popularity popularity, TerrainType terrainType, long schoolId) {
         this.id = id;
         this.name = name;
         this.latitude = latitude;
@@ -66,19 +66,19 @@ public class Sector {
         this.accessInstructions = accessInstructions;
     }
 
-    public int getPopularity() {
+    public Popularity getPopularity() {
         return popularity;
     }
 
-    public void setPopularity(int popularity) {
+    public void setPopularity(Popularity popularity) {
         this.popularity = popularity;
     }
 
-    public String getTerrainType() {
+    public TerrainType getTerrainType() {
         return terrainType;
     }
 
-    public void setTerrainType(String terrainType) {
+    public void setTerrainType(TerrainType terrainType) {
         this.terrainType = terrainType;
     }
 

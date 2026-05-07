@@ -1,5 +1,6 @@
 package cat.sapalomera.view;
 
+import cat.sapalomera.models.Popularity;
 import cat.sapalomera.models.School;
 import cat.sapalomera.utils.FormUtils;
 import cat.sapalomera.utils.ConsoleTable;
@@ -9,7 +10,6 @@ import org.jline.terminal.Terminal;
 
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 public class SchoolsView {
@@ -68,16 +68,16 @@ public class SchoolsView {
         var location = FormUtils.askStringRequired(reader, "Localización de la escuela: ");
         var accessInstructions = FormUtils.askStringRequired(reader, "Instrucciones de acceso: ");
 
-        var rankPopularity = Map.of("3", "Alta", "2", "Media", "1", "Baja");
-        var popularity = FormUtils.askOptions(terminal, "Introduce la popularidad: ", rankPopularity);
+        var rankPopularity = List.of(Popularity.HIGH, Popularity.MEDIUM, Popularity.LOW);
+        var popularity = FormUtils.askListOptions(terminal, "Introduce la popularidad: ", rankPopularity);
 
-            return new School(
-                    0,
-                    name,
-                    location,
-                    accessInstructions,
-                    Integer.parseUnsignedInt(popularity)
-            );
+        return new School(
+                0,
+                name,
+                location,
+                accessInstructions,
+                popularity
+        );
     }
 
 

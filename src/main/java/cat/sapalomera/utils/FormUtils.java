@@ -1,6 +1,7 @@
 package cat.sapalomera.utils;
 
 import org.jline.prompt.ConfirmResult;
+import org.jline.prompt.ListResult;
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReader;
 import org.jline.terminal.Terminal;
@@ -102,16 +103,16 @@ public class FormUtils {
         }
     }
 
-    public static String askListOptions(Terminal terminal, String message, List<String> options) {
-        var optionMap = new HashMap<String, String>();
+    public static <T> T askListOptions(Terminal terminal, String message, List<T> options) {
+        var optionMap = new LinkedHashMap<T, String>();
         for (var opt : options) {
-            optionMap.put(opt, opt);
+            optionMap.put(opt, opt.toString());
         }
 
         return askOptions(terminal, message, optionMap);
     }
 
-    public static String askOptions(Terminal terminal, String message, Map<String, String> options) {
+    public static <T> T askOptions(Terminal terminal, String message, Map<T, String> options) {
         var prompter = PrompterFactory.create(terminal);
         var builder = prompter.newBuilder();
 
@@ -121,10 +122,13 @@ public class FormUtils {
                 .name(keyName)
                 .message(message);
 
-        options.entrySet().stream()
-                .sorted(Map.Entry.comparingByKey(Comparator.reverseOrder()))
-                .forEachOrdered(e ->
-                        listPromptBuilder.newItem(e.getKey()).text(e.getValue()).add());
+        var idToKey = new HashMap<String, T>();
+
+        for (var entry : options.entrySet()) {
+            var id = entry.getKey().toString();
+            idToKey.put(id, entry.getKey());
+            listPromptBuilder.newItem(id).text(entry.getValue()).add();
+        }
 
         listPromptBuilder.addPrompt();
 
@@ -134,7 +138,8 @@ public class FormUtils {
             // mover cursor arriba
             terminal.puts(InfoCmp.Capability.cursor_up);
 
-            return result.get(keyName).getDisplayResult();
+            var listValue = (ListResult) result.get(keyName);
+            return idToKey.get(listValue.getSelectedId());
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

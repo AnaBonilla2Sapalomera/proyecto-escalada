@@ -1,12 +1,14 @@
 package cat.sapalomera.utils;
 
+import cat.sapalomera.models.RouteType;
+
 import java.util.regex.Pattern;
 
 public class RouteDifficultyInputValidator implements InputValidator {
     private final Pattern pattern = Pattern.compile("^(\\d)([abc]?)(\\+?)$");
-    private final String routeType;
+    private final RouteType routeType;
 
-    public RouteDifficultyInputValidator(String routeType) {
+    public RouteDifficultyInputValidator(RouteType routeType) {
         this.routeType = routeType;
     }
 
@@ -23,7 +25,7 @@ public class RouteDifficultyInputValidator implements InputValidator {
             return false;
         }
 
-        var isIce = routeType.equals("ice");
+        var isIce = routeType == RouteType.ICE;
 
         // máximos según tipo
         var maxGrade = isIce ? 8 : 9;

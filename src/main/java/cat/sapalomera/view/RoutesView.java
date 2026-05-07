@@ -1,9 +1,6 @@
 package cat.sapalomera.view;
 
-import cat.sapalomera.models.Climber;
-import cat.sapalomera.models.Route;
-import cat.sapalomera.models.RoutePitch;
-import cat.sapalomera.models.Sector;
+import cat.sapalomera.models.*;
 import cat.sapalomera.utils.FormUtils;
 import cat.sapalomera.utils.RouteDifficultyInputValidator;
 import cat.sapalomera.utils.ConsoleTable;
@@ -48,29 +45,29 @@ public class RoutesView {
         var name = FormUtils.askStringRequired(reader, "Nombre de la vía: ");
 
         // ya que los sectores de hielo solo pueden ser de hielo, solo se preguntará cuando pueda ser deportiva o clásica
-        var routeTypes = Map.of("sport", "Deportiva", "trad", "Clásica");
-        var routeType = sector.getTerrainType().equals("rock")
-                ? FormUtils.askOptions(terminal, "Tipo de vía: ", routeTypes)
-                : "ice";
+        var routeTypes = List.of(RouteType.SPORT, RouteType.TRAD);
+        var routeType = sector.getTerrainType() == TerrainType.ROCK
+                ? FormUtils.askListOptions(terminal, "Tipo de vía: ", routeTypes)
+                : RouteType.ICE;
 
         var difficultyValidator = new RouteDifficultyInputValidator(routeType);
         var difficulty = FormUtils.askWithValidator(reader, difficultyValidator, "Dificultad: ");
 
-        var statusTypes = Map.of("suitable", "Apta", "construction", "Construcción", "enclosed", "Cerrada");
-        var status = FormUtils.askOptions(terminal, "Estado: ", statusTypes);
+        var statusTypes = List.of(RouteStatus.SUITABLE, RouteStatus.CONSTRUCTION, RouteStatus.ENCLOSED);
+        var status = FormUtils.askListOptions(terminal, "Estado: ", statusTypes);
 
         var reopeningDate = Optional.of(status)
-                .filter(s -> !s.equals("suitable"))
+                .filter(s -> s != RouteStatus.SUITABLE)
                 .map(s -> FormUtils.askDate(reader, "Fecha de reapertura: "))
                 .orElse(null);
 
         var creatorMap = climbers.stream().collect(Collectors.toMap(
-                c -> String.valueOf(c.getId()),
+                Climber::getId,
                 Climber::getNickname
         ));
-        var creatorId = Long.parseUnsignedLong(FormUtils.askOptions(terminal, "Creador: ", creatorMap));
+        var creatorId = FormUtils.askOptions(terminal, "Creador: ", creatorMap);
 
-        var numberOfPitches = routeType.equals("sport")
+        var numberOfPitches = routeType == RouteType.SPORT
                 ? 1
                 : FormUtils.askUnsignedInt(reader, "Número de largos: ", 1);
 
@@ -79,30 +76,29 @@ public class RoutesView {
         return new Route(0, name, routeType, difficulty, status, reopeningDate, sector.getId(), creatorId, routePitches);
     }
 
-    private List<String> getAnchorsForRoute(String routeType) {
+    private List<String> getAnchorsForRoute(RouteType routeType) {
         return switch (routeType) {
-            case "sport" -> List.of("Spits", "Parabolts", "Químicos");
-            case "trad" ->
+            case SPORT -> List.of("Spits", "Parabolts", "Químicos");
+            case TRAD ->
                     List.of("Friends", "Tascones", "Bagas", "Pitones", "Tricams", "Big Bros", "Spits", "Parabolts", "Químicos");
-            case "ice" -> List.of("Friends", "Tascones", "Bagas", "Pitones", "Tricams", "Big Bros");
-            default -> throw new IllegalStateException("Unexpected value: " + routeType);
+            case ICE -> List.of("Friends", "Tascones", "Bagas", "Pitones", "Tricams", "Big Bros");
         };
     }
 
-    private List<RoutePitch> showRoutePitchesForm(int quantity, String routeType) {
+    private List<RoutePitch> showRoutePitchesForm(int quantity, RouteType routeType) {
         var reader = LineReaderBuilder.builder().terminal(terminal).build();
 
         var anchors = getAnchorsForRoute(routeType);
         var rockTypes = List.of("Conglomerado", "Granito", "Caliza", "Arenisca", "Otros");
-        var orientations = Map.of(
-                "N", "Norte",
-                "NE", "Noreste",
-                "NO", "Noroeste",
-                "SE", "Sudeste",
-                "SO", "Sudoeste",
-                "E", "Este",
-                "O", "Oeste",
-                "S", "Sur"
+        var orientations = List.of(
+                CardinalDirection.NORTH,
+                CardinalDirection.SOUTH,
+                CardinalDirection.EAST,
+                CardinalDirection.WEST,
+                CardinalDirection.NORTHEAST,
+                CardinalDirection.NORTHWEST,
+                CardinalDirection.SOUTHEAST,
+                CardinalDirection.SOUTHWEST
         );
 
         var list = new ArrayList<RoutePitch>(quantity);
@@ -111,7 +107,7 @@ public class RoutesView {
             FormUtils.showMessage(terminal, "Creación del largo " + (i + 1) + ":");
 
             var length = FormUtils.askDouble(reader, "Longitud del largo (m): ");
-            var orientation = FormUtils.askOptions(terminal, "Selecciona la orientación: ", orientations);
+            var orientation = FormUtils.askListOptions(terminal, "Selecciona la orientación: ", orientations);
             var anchor = FormUtils.askListOptions(terminal, "Selecciona el anclaje: ", anchors);
             var rockType = FormUtils.askListOptions(terminal, "Selecciona tipo de roca: ", rockTypes);
 
