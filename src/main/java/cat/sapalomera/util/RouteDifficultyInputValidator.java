@@ -1,11 +1,9 @@
 package cat.sapalomera.util;
 
 import cat.sapalomera.model.enums.RouteType;
-import org.jetbrains.annotations.NotNullByDefault;
 
 import java.util.regex.Pattern;
 
-@NotNullByDefault
 public class RouteDifficultyInputValidator implements InputValidator {
     private final Pattern pattern = Pattern.compile("^(\\d)([abc]?)(\\+?)$");
     private final RouteType routeType;

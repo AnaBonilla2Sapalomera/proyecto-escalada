@@ -40,7 +40,7 @@ public class RoutesController {
                         var route = view.showCreateRouteForm(sector, climbers);
 
                         context.getJdbi().useTransaction(handle -> {
-                            var routeId = context.routeDao.save(route);
+                            long routeId = context.routeDao.save(route);
                             for (var pitch : route.getRoutePitches()) {
                                 pitch.setRouteId(routeId);
                                 context.routePitchDao.save(pitch);

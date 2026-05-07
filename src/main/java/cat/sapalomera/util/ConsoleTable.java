@@ -1,6 +1,5 @@
 package cat.sapalomera.util;
 
-import org.jetbrains.annotations.NotNullByDefault;
 import org.jetbrains.annotations.Nullable;
 import org.jline.terminal.Terminal;
 
@@ -8,7 +7,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
 
-@NotNullByDefault
 public class ConsoleTable {
     private final Terminal terminal;
 
