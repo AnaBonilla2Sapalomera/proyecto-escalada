@@ -5,7 +5,7 @@ public class RoutePitch {
     private long id;
     private int pitchIndex;
     private double length;
-    private CardinalDirection orientation; // N, NE, NO, SE, SO, E, O, S
+    private CardinalDirection orientation;
     private String anchor;
     private String rockType;
     private long routeId;
