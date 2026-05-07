@@ -139,7 +139,7 @@ public class FormUtils {
             terminal.puts(InfoCmp.Capability.cursor_up);
 
             var listValue = (ListResult) result.get(keyName);
-            return idToKey.get(listValue.getResult());
+            return idToKey.get(listValue.getSelectedId());
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
