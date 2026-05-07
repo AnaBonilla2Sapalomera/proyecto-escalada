@@ -31,10 +31,10 @@ VALUES ('La Rambla', 'sport', '9a+', 'suitable', NULL, 1, 2),
 
 -- 6. Inserción de Largos (Route Pitches)
 INSERT INTO route_pitch (pitch_index, length, orientation, anchor, rock_type, route_id)
-VALUES (1, 40.0, 'SO', 'M10 Bolts', 'Limestone', 1),     -- La Rambla
-       (1, 35.0, 'S', 'Chemical Bolts', 'Limestone', 2), -- Welcome to Tijuana
-       (1, 50.0, 'SE', 'Gear/Bolts', 'Granite', 3),      -- The Nose (Largo 1)
-       (2, 45.0, 'E', 'Gear', 'Granite', 3);
+VALUES (1, 40.0, 'southwest', 'M10 Bolts', 'Limestone', 1),     -- La Rambla
+       (1, 35.0, 'south', 'Chemical Bolts', 'Limestone', 2), -- Welcome to Tijuana
+       (1, 50.0, 'southeast', 'Gear/Bolts', 'Granite', 3),      -- The Nose (Largo 1)
+       (2, 45.0, 'east', 'Gear', 'Granite', 3);
 -- The Nose (Largo 2)
 
 -- 7. Inserción de Restricciones de Vía (Route Restrictions)
