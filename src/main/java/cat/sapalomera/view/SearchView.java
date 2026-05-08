@@ -15,11 +15,11 @@ public class SearchView extends AbstractView {
 
     public String showSearchMenu() {
         return showMenu("¿Qué deseas buscar?", List.of(
-                new MenuItem("search_climbers", "Buscar Escaladores"),
-                new MenuItem("search_schools", "Buscar Escuelas"),
-                new MenuItem("search_sectors", "Buscar Sectores"),
-                new MenuItem("search_routes", "Buscar Vías"),
-                new MenuItem("search_routes_by_status", "Buscar Vías según estado"),
+                new MenuItem("search_climbers", "Buscar escaladores"),
+                new MenuItem("search_schools", "Buscar escuelas"),
+                new MenuItem("search_sectors", "Buscar sectores"),
+                new MenuItem("search_routes", "Buscar vías"),
+                new MenuItem("search_routes_by_status", "Buscar vías por estado"),
                 new MenuItem("back", "Volver")
         ));
     }

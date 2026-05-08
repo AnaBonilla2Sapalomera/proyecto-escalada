@@ -16,18 +16,18 @@ public class ClimbersView extends AbstractView {
     }
 
     public String showSubMenu() {
-        return showMenu("Selecciona una opción:", List.of(
-                new MenuItem("create", "Crear"),
-                new MenuItem("select", "Seleccionar escalador"),
-                new MenuItem("list", "Listar"),
+        return showMenu("Gestión de escaladores:", List.of(
+                new MenuItem("create", "Añadir nuevo escalador"),
+                new MenuItem("select", "Gestionar un escalador"),
+                new MenuItem("list", "Listar escaladores registrados"),
                 new MenuItem("back", "Volver")
         ));
     }
 
     public String showClimberSubMenu(Climber climber) {
         return showMenu("Opciones para " + climber.getNickname() + ":", List.of(
-                new MenuItem("modify", "Modificar"),
-                new MenuItem("delete", "Eliminar"),
+                new MenuItem("modify", "Modificar datos del escalador"),
+                new MenuItem("delete", "Eliminar este escalador"),
                 new MenuItem("back", "Volver")
         ));
     }
@@ -68,7 +68,7 @@ public class ClimbersView extends AbstractView {
         return selectEntityFromList(
                 climbers,
                 "Selecciona un escalador:",
-                "Ninguna escalador para seleccionar.",
+                "No hay escaladores para seleccionar.",
                 Climber::getNickname,
                 Climber::getId
         );

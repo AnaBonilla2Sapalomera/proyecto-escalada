@@ -18,22 +18,22 @@ public class SectorsView extends AbstractView {
     }
 
     public String showSubMenu(School school) {
-        return showMenu("Sectores de " + school.getName() + ". Selecciona una opción:", List.of(
-                new MenuItem("create", "Crear"),
-                new MenuItem("select", "Seleccionar sector"),
-                new MenuItem("list", "Listar"),
+        return showMenu("Sectores de " + school.getName() + ":", List.of(
+                new MenuItem("create", "Añadir nuevo sector"),
+                new MenuItem("select", "Gestionar un sector"),
+                new MenuItem("list", "Listar sectores registrados"),
                 new MenuItem("back", "Volver")
         ));
     }
 
     public String showSectorSubMenu(Sector sector) {
         return showMenu("Opciones para " + sector.getName() + ":", List.of(
-                new MenuItem("manage_routes", "Gestionar Vías"),
-                new MenuItem("view_restrictions", "Ver restricciones"),
-                new MenuItem("add_restriction", "Añadir restricción"),
+                new MenuItem("manage_routes", "Gestionar vías"),
+                new MenuItem("view_restrictions", "Ver restricciones vigentes"),
+                new MenuItem("add_restriction", "Añadir restricción temporal"),
                 new MenuItem("delete_restriction", "Eliminar restricción"),
-                new MenuItem("modify", "Modificar"),
-                new MenuItem("delete", "Eliminar sector"),
+                new MenuItem("modify", "Modificar datos del sector"),
+                new MenuItem("delete", "Eliminar este sector"),
                 new MenuItem("back", "Volver")
         ));
     }

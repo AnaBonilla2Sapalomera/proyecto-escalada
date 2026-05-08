@@ -20,21 +20,21 @@ public class RoutesView extends AbstractView {
     }
 
     public String showSubMenu(Sector sector) {
-        return showMenu("Vías de " + sector.getName() + ". Selecciona una opción:", List.of(
-                new MenuItem("create", "Crear"),
-                new MenuItem("select", "Seleccionar vía"),
-                new MenuItem("list", "Listar"),
+        return showMenu("Vías de " + sector.getName() + ":", List.of(
+                new MenuItem("create", "Añadir nueva vía"),
+                new MenuItem("select", "Gestionar una vía"),
+                new MenuItem("list", "Listar vías registradas"),
                 new MenuItem("back", "Volver")
         ));
     }
 
     public String showRouteSubMenu(Route route) {
-        return showMenu("Opciones para " + route.getName() + ". Selecciona una opción:", List.of(
-                new MenuItem("view_restrictions", "Ver restricciones"),
-                new MenuItem("add_restriction", "Añadir restricción"),
+        return showMenu("Opciones para " + route.getName() + ":", List.of(
+                new MenuItem("view_restrictions", "Ver restricciones vigentes"),
+                new MenuItem("add_restriction", "Añadir restricción temporal"),
                 new MenuItem("delete_restriction", "Eliminar restricción"),
-                new MenuItem("modify", "Modificar"),
-                new MenuItem("delete", "Eliminar vía"),
+                new MenuItem("modify", "Modificar datos de la vía"),
+                new MenuItem("delete", "Eliminar esta vía"),
                 new MenuItem("back", "Volver")
         ));
     }
