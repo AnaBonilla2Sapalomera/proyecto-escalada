@@ -1,12 +1,15 @@
 package cat.sapalomera.view;
 
 import cat.sapalomera.model.entity.Climber;
+import cat.sapalomera.model.entity.Restriction;
 import cat.sapalomera.model.entity.Route;
 import cat.sapalomera.model.entity.Sector;
 import cat.sapalomera.util.ConsoleTable;
+import cat.sapalomera.view.form.RestrictionForm;
 import cat.sapalomera.view.form.RouteForm;
 import org.jline.terminal.Terminal;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -27,10 +30,60 @@ public class RoutesView extends AbstractView {
 
     public String showRouteSubMenu(Route route) {
         return showMenu("Opciones para " + route.getName() + ". Selecciona una opción:", List.of(
+                new MenuItem("view_restrictions", "Ver restricciones"),
+                new MenuItem("add_restriction", "Añadir restricción"),
+                new MenuItem("delete_restriction", "Eliminar restricción"),
                 new MenuItem("modify", "Modificar"),
-                new MenuItem("delete", "Eliminar"),
+                new MenuItem("delete", "Eliminar vía"),
                 new MenuItem("back", "Volver")
         ));
+    }
+
+    public Optional<Restriction> selectRestriction(List<Restriction> restrictions) {
+        return selectEntityFromList(
+                restrictions,
+                "Selecciona una restricción:",
+                "No hay restricciones para seleccionar.",
+                Restriction::getDescription,
+                Restriction::getId
+        );
+    }
+
+    public void listRestrictions(List<Restriction> routeRestrictions,
+                                 List<Restriction> sectorRestrictions) {
+        if (routeRestrictions.isEmpty() && sectorRestrictions.isEmpty()) {
+            terminal.writer().println("No hay restricciones registradas para esta vía ni para su sector.");
+            terminal.flush();
+            return;
+        }
+
+        var table = new ConsoleTable(terminal);
+        var headers = new String[]{
+                "Dónde",
+                "ID",
+                "Descripción",
+                "Fecha inicio",
+                "Fecha fin"
+        };
+
+        var allRows = new ArrayList<RestrictionRow>();
+
+        for (var r : sectorRestrictions) {
+            allRows.add(new RestrictionRow("Sector", r));
+        }
+        for (var r : routeRestrictions) {
+            allRows.add(new RestrictionRow("Vía", r));
+        }
+
+        table.printTable(
+                headers,
+                allRows,
+                RestrictionRow::type,
+                r -> r.restriction().getId(),
+                r -> r.restriction().getDescription(),
+                r -> r.restriction().getStartDate(),
+                r -> r.restriction().getEndDate()
+        );
     }
 
     public Optional<Route> selectRoute(List<Route> routes) {
@@ -50,6 +103,10 @@ public class RoutesView extends AbstractView {
 
     public Route showCreateRouteForm(Sector sector, List<Climber> climbers) {
         return new RouteForm(formUtils).show(sector, climbers);
+    }
+
+    public Restriction showCreateRestrictionForm(Route route) {
+        return new RestrictionForm(formUtils).show(null, route.getId());
     }
 
     public void listRoutes(List<Route> routes) {
@@ -86,5 +143,12 @@ public class RoutesView extends AbstractView {
 
     public boolean askDeleteConfirmation() {
         return askDeleteConfirmation("Estás seguro de querer eliminar esta vía?");
+    }
+
+    public boolean askDeleteRestrictionConfirmation() {
+        return askDeleteConfirmation("¿Estás seguro de querer eliminar esta restricción?");
+    }
+
+    private record RestrictionRow(String type, Restriction restriction) {
     }
 }

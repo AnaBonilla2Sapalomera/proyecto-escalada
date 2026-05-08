@@ -11,6 +11,7 @@ public class AppContext {
     public final RoutePitchDAO routePitchDao;
     public final SchoolDAO schoolDao;
     public final SectorDAO sectorDao;
+    public final RestrictionDAO restrictionDao;
     private final Jdbi jdbi;
     private final Terminal terminal;
 
@@ -22,6 +23,7 @@ public class AppContext {
         this.routePitchDao = new RoutePitchDAOH2(jdbi);
         this.schoolDao = new SchoolDAOH2(jdbi);
         this.sectorDao = new SectorDAOH2(jdbi);
+        this.restrictionDao = new RestrictionDAOH2(jdbi);
     }
 
     public Jdbi getJdbi() {

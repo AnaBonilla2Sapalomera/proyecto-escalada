@@ -17,11 +17,7 @@ VALUES ('Siuranella Central', 41.2581, 0.9324, 'Camino evidente desde el parking
        ('El Delfín', 42.2811, -0.0789, 'Descenso por sendero empinado desde el pueblo.', 0, 'rock', 2),
        ('El Capitan', 37.7339, -119.6377, 'Aproximación corta desde el parking de la base.', 1, 'rock', 3);
 
--- 4. Inserción de Restricciones de Sector (Sector Restrictions)
-INSERT INTO sector_restrictions (description, start_date, end_date, sector_id)
-VALUES ('Restricción por nidificación de aves rapaces.', '2024-03-01', '2024-06-30', 1);
-
--- 5. Inserción de Vías (Routes)
+-- 4. Inserción de Vías (Routes)
 -- Nota: La dificultad cumple con el REGEXP ^\d[abc]?\+?$ (ej. 7b, 8a+, 9c)
 INSERT INTO routes (name, route_type, difficulty, status, reopening_date, sector_id, creator_id)
 VALUES ('La Rambla', 'sport', '9a+', 'suitable', NULL, 1, 2),
@@ -29,7 +25,7 @@ VALUES ('La Rambla', 'sport', '9a+', 'suitable', NULL, 1, 2),
        ('The Nose', 'trad', '8a', 'suitable', NULL, 3, 1),
        ('Vía en Mantenimiento', 'sport', '6a', 'construction', '2024-12-01', 1, 4);
 
--- 6. Inserción de Largos (Route Pitches)
+-- 5. Inserción de Largos (Route Pitches)
 INSERT INTO route_pitch (pitch_index, length, orientation, anchor, rock_type, route_id)
 VALUES (1, 40.0, 'southwest', 'M10 Bolts', 'Limestone', 1),     -- La Rambla
        (1, 35.0, 'south', 'Chemical Bolts', 'Limestone', 2), -- Welcome to Tijuana
@@ -37,6 +33,7 @@ VALUES (1, 40.0, 'southwest', 'M10 Bolts', 'Limestone', 1),     -- La Rambla
        (2, 45.0, 'east', 'Gear', 'Granite', 3);
 -- The Nose (Largo 2)
 
--- 7. Inserción de Restricciones de Vía (Route Restrictions)
-INSERT INTO route_restrictions (description, start_date, end_date, route_id)
-VALUES ('Equipamiento antiguo, re-equipando primera chapa.', '2024-05-01', '2024-05-20', 4);
+-- 6. Inserción de Restricciones (Restrictions)
+INSERT INTO restrictions (description, start_date, end_date, sector_id, route_id)
+VALUES ('Restricción por nidificación de aves rapaces.', '2024-03-01', '2024-06-30', 1, NULL),
+       ('Equipamiento antiguo, re-equipando primera chapa.', '2024-05-01', '2024-05-20', NULL, 4);
