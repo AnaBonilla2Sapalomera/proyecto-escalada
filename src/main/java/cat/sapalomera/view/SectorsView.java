@@ -1,8 +1,10 @@
 package cat.sapalomera.view;
 
+import cat.sapalomera.model.entity.Restriction;
 import cat.sapalomera.model.entity.School;
 import cat.sapalomera.model.entity.Sector;
 import cat.sapalomera.util.ConsoleTable;
+import cat.sapalomera.view.form.RestrictionForm;
 import cat.sapalomera.view.form.SectorForm;
 import org.jline.terminal.Terminal;
 
@@ -27,10 +29,49 @@ public class SectorsView extends AbstractView {
     public String showSectorSubMenu(Sector sector) {
         return showMenu("Opciones para " + sector.getName() + ":", List.of(
                 new MenuItem("manage_routes", "Gestionar Vías"),
+                new MenuItem("view_restrictions", "Ver restricciones"),
+                new MenuItem("add_restriction", "Añadir restricción"),
+                new MenuItem("delete_restriction", "Eliminar restricción"),
                 new MenuItem("modify", "Modificar"),
-                new MenuItem("delete", "Eliminar"),
+                new MenuItem("delete", "Eliminar sector"),
                 new MenuItem("back", "Volver")
         ));
+    }
+
+    public Optional<cat.sapalomera.model.entity.Restriction> selectRestriction(List<cat.sapalomera.model.entity.Restriction> restrictions) {
+        return selectEntityFromList(
+                restrictions,
+                "Selecciona una restricción:",
+                "No hay restricciones para seleccionar.",
+                cat.sapalomera.model.entity.Restriction::getDescription,
+                cat.sapalomera.model.entity.Restriction::getId
+        );
+    }
+
+    public void listRestrictions(List<Restriction> restrictions) {
+        if (restrictions.isEmpty()) {
+            terminal.writer().println("No hay restricciones registradas para este sector.");
+            terminal.flush();
+            return;
+        }
+
+        var table = new ConsoleTable(terminal);
+
+        var headers = new String[]{
+                "ID",
+                "Descripción",
+                "Fecha inicio",
+                "Fecha fin"
+        };
+
+        table.printTable(
+                headers,
+                restrictions,
+                Restriction::getId,
+                Restriction::getDescription,
+                Restriction::getStartDate,
+                Restriction::getEndDate
+        );
     }
 
     public Optional<Sector> selectSector(List<Sector> sectors) {
@@ -45,6 +86,10 @@ public class SectorsView extends AbstractView {
 
     public Sector showCreateSectorForm(long schoolId) {
         return new SectorForm(formUtils).show(schoolId);
+    }
+
+    public Restriction showCreateRestrictionForm(Sector sector) {
+        return new RestrictionForm(formUtils).show(sector.getId(), null);
     }
 
     public void listSectors(List<Sector> sectors) {
@@ -81,5 +126,9 @@ public class SectorsView extends AbstractView {
 
     public boolean askDeleteConfirmation() {
         return askDeleteConfirmation("Estás seguro de querer eliminar este sector?");
+    }
+
+    public boolean askDeleteRestrictionConfirmation() {
+        return askDeleteConfirmation("¿Estás seguro de querer eliminar esta restricción?");
     }
 }

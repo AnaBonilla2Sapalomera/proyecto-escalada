@@ -3,6 +3,7 @@ package cat.sapalomera.controller;
 import cat.sapalomera.config.AppContext;
 import cat.sapalomera.model.entity.Route;
 import cat.sapalomera.view.RoutesView;
+import org.jline.reader.UserInterruptException;
 
 public class RouteManagerController {
     private final AppContext context;
@@ -21,6 +22,30 @@ public class RouteManagerController {
             var option = view.showRouteSubMenu(route);
 
             switch (option) {
+                case "view_restrictions" -> {
+                    var routeRestrictions = context.restrictionDao.findAllByRoute(route);
+                    var sectorId = route.getSectorId();
+
+                    var sector = context.sectorDao.findById(sectorId).orElseThrow();
+                    var sectorRestrictions = context.restrictionDao.findAllBySector(sector);
+                    
+                    view.listRestrictions(routeRestrictions, sectorRestrictions);
+                }
+                case "add_restriction" -> {
+                    try {
+                        var restriction = view.showCreateRestrictionForm(route);
+                        context.restrictionDao.save(restriction);
+                    } catch (UserInterruptException e) {
+                        view.showFormCancelledMessage();
+                    }
+                }
+                case "delete_restriction" -> {
+                    var restrictions = context.restrictionDao.findAllByRoute(route);
+                    var restriction = view.selectRestriction(restrictions);
+                    if (restriction.isPresent() && view.askDeleteRestrictionConfirmation()) {
+                        context.restrictionDao.delete(restriction.get());
+                    }
+                }
                 case "modify" -> System.out.println("No implementado aaaun!");
                 case "delete" -> {
                     var confirmation = view.askDeleteConfirmation();
