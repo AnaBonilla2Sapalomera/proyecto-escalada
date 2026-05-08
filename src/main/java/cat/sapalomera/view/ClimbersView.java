@@ -2,73 +2,38 @@ package cat.sapalomera.view;
 
 import cat.sapalomera.model.entity.Climber;
 import cat.sapalomera.model.entity.Route;
-import cat.sapalomera.model.enums.RouteType;
 import cat.sapalomera.util.ConsoleTable;
-import cat.sapalomera.util.FormUtils;
-import org.jline.prompt.PrompterFactory;
+import cat.sapalomera.view.form.ClimberForm;
 import org.jline.terminal.Terminal;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-public class ClimbersView {
-    private final Terminal terminal;
+public class ClimbersView extends AbstractView {
 
     public ClimbersView(Terminal terminal) {
-        this.terminal = terminal;
+        super(terminal);
     }
 
     public String showSubMenu() {
-        var prompter = PrompterFactory.create(terminal);
-        var builder = prompter.newBuilder();
-
-        builder.createListPrompt()
-                .name("option").message("Selecciona una opción:")
-                .newItem("create").text("Crear").add()
-                .newItem("select").text("Seleccionar escalador").add()
-                .newItem("list").text("Listar").add()
-                .newItem("back").text("Volver").add()
-                .addPrompt();
-
-        try {
-            var result = prompter.prompt(Collections.emptyList(), builder.build());
-            return result.get("option").getDisplayResult();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        return showMenu("Selecciona una opción:", List.of(
+                new MenuItem("create", "Crear"),
+                new MenuItem("select", "Seleccionar escalador"),
+                new MenuItem("list", "Listar"),
+                new MenuItem("back", "Volver")
+        ));
     }
 
     public String showClimberSubMenu(Climber climber) {
-        var prompter = PrompterFactory.create(terminal);
-        var builder = prompter.newBuilder();
-
-        builder.createListPrompt()
-                .name("option").message("Opciones para " + climber.getNickname() + ":")
-                .newItem("modify").text("Modificar").add()
-                .newItem("delete").text("Eliminar").add()
-                .newItem("back").text("Volver").add()
-                .addPrompt();
-
-        try {
-            var result = prompter.prompt(Collections.emptyList(), builder.build());
-            return result.get("option").getDisplayResult();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        return showMenu("Opciones para " + climber.getNickname() + ":", List.of(
+                new MenuItem("modify", "Modificar"),
+                new MenuItem("delete", "Eliminar"),
+                new MenuItem("back", "Volver")
+        ));
     }
 
     public Climber showCreateClimberForm() {
-        var formUtils = new FormUtils(terminal);
-
-        var fullName = formUtils.askStringRequired("Nombre completo: ");
-        var nickname = formUtils.askStringRequired("Nombre de usuario: ");
-        var birthDate = formUtils.askDate("Fecha de nacimiento (YYYY-MM-DD): ");
-
-        var routeTypes = List.of(RouteType.SPORT, RouteType.TRAD, RouteType.ICE);
-        var preferredStyle = formUtils.askListOptions("Estilo favorito: ", routeTypes);
-
-        return new Climber(0, fullName, nickname, birthDate, preferredStyle);
+        return new ClimberForm(formUtils).show();
     }
 
     public void listClimbers(List<Climber> climbers) {
@@ -99,32 +64,14 @@ public class ClimbersView {
         );
     }
 
-
     public Optional<Climber> selectClimber(List<Climber> climbers) {
-        if (climbers.isEmpty()) {
-            terminal.writer().println("Ninguna escuela para seleccionar.");
-            terminal.flush();
-            return Optional.empty();
-        }
-
-        var prompter = PrompterFactory.create(terminal);
-        var builder = prompter.newBuilder();
-
-        var listPrompt = builder.createListPrompt()
-                .name("climber").message("Selecciona un escalador:");
-
-        for (var climber : climbers) {
-            listPrompt.newItem(String.valueOf(climber.getId())).text(climber.getNickname()).add();
-        }
-        listPrompt.addPrompt();
-
-        try {
-            var result = prompter.prompt(Collections.emptyList(), builder.build());
-            var id = Long.parseLong(result.get("climber").getDisplayResult());
-            return climbers.stream().filter(s -> s.getId() == id).findFirst();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        return selectEntityFromList(
+                climbers,
+                "Selecciona un escalador:",
+                "Ninguna escalador para seleccionar.",
+                Climber::getNickname,
+                Climber::getId
+        );
     }
 
     public void showRoutesWarning(List<Route> routes) {
@@ -137,13 +84,7 @@ public class ClimbersView {
     }
 
     public boolean askDeleteConfirmation(boolean hasRoutes) {
-        var formUtils = new FormUtils(terminal);
         var msg = "Estás seguro de querer eliminar este escalador" + (hasRoutes ? " y sus vías creadas?" : "?");
-        return formUtils.askYesNo(msg);
-    }
-
-    public void showFormCancelledMessage() {
-        var formUtils = new FormUtils(terminal);
-        formUtils.showMessage("Formulario cancelado.");
+        return askDeleteConfirmation(msg);
     }
 }
