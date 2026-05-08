@@ -1,11 +1,7 @@
 package cat.sapalomera.controller;
 
 import cat.sapalomera.config.AppContext;
-import cat.sapalomera.model.enums.RouteStatus;
-import cat.sapalomera.util.FormUtils;
 import cat.sapalomera.view.*;
-
-import java.util.List;
 
 public class SearchController {
     private final AppContext context;
@@ -66,8 +62,7 @@ public class SearchController {
 
     // Caso extra 3
     private void searchRoutesByStatus() {
-        var statuses = List.of(RouteStatus.values());
-        var status = FormUtils.askListOptions(context.getTerminal(), "Estado de la via:", statuses);
+        var status = view.askRouteStatus();
 
         var results = context.routeDao.findAllByStatus(status);
         new RoutesView(context.getTerminal()).listRoutes(results);

@@ -6,7 +6,6 @@ import cat.sapalomera.model.enums.RouteType;
 import cat.sapalomera.util.ConsoleTable;
 import cat.sapalomera.util.FormUtils;
 import org.jline.prompt.PrompterFactory;
-import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
 
 import java.util.Collections;
@@ -60,14 +59,14 @@ public class ClimbersView {
     }
 
     public Climber showCreateClimberForm() {
-        var reader = LineReaderBuilder.builder().terminal(terminal).build();
+        var formUtils = new FormUtils(terminal);
 
-        var fullName = FormUtils.askStringRequired(reader, "Nombre completo: ");
-        var nickname = FormUtils.askStringRequired(reader, "Nombre de usuario: ");
-        var birthDate = FormUtils.askDate(reader, "Fecha de nacimiento (YYYY-MM-DD): ");
+        var fullName = formUtils.askStringRequired("Nombre completo: ");
+        var nickname = formUtils.askStringRequired("Nombre de usuario: ");
+        var birthDate = formUtils.askDate("Fecha de nacimiento (YYYY-MM-DD): ");
 
         var routeTypes = List.of(RouteType.SPORT, RouteType.TRAD, RouteType.ICE);
-        var preferredStyle = FormUtils.askListOptions(terminal, "Estilo favorito: ", routeTypes);
+        var preferredStyle = formUtils.askListOptions("Estilo favorito: ", routeTypes);
 
         return new Climber(0, fullName, nickname, birthDate, preferredStyle);
     }
@@ -138,7 +137,13 @@ public class ClimbersView {
     }
 
     public boolean askDeleteConfirmation(boolean hasRoutes) {
+        var formUtils = new FormUtils(terminal);
         var msg = "Estás seguro de querer eliminar este escalador" + (hasRoutes ? " y sus vías creadas?" : "?");
-        return FormUtils.askYesNo(terminal, msg);
+        return formUtils.askYesNo(msg);
+    }
+
+    public void showFormCancelledMessage() {
+        var formUtils = new FormUtils(terminal);
+        formUtils.showMessage("Formulario cancelado.");
     }
 }

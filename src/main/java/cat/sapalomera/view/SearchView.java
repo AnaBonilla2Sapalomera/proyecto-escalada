@@ -1,12 +1,13 @@
 package cat.sapalomera.view;
 
+import cat.sapalomera.model.enums.RouteStatus;
 import cat.sapalomera.util.FormUtils;
 import org.jline.prompt.PrompterFactory;
-import org.jline.reader.LineReaderBuilder;
 import org.jline.reader.UserInterruptException;
 import org.jline.terminal.Terminal;
 
 import java.util.Collections;
+import java.util.List;
 import java.util.Optional;
 
 public class SearchView {
@@ -14,18 +15,6 @@ public class SearchView {
 
     public SearchView(Terminal terminal) {
         this.terminal = terminal;
-    }
-
-    public Optional<String> getSearchQuery(String message) {
-        try {
-            var reader = LineReaderBuilder.builder().terminal(terminal).build();
-
-            var result = FormUtils.askString(reader, message);
-            return Optional.of(result);
-
-        } catch (UserInterruptException e) {
-            return Optional.empty();
-        }
     }
 
     public String showSearchMenu() {
@@ -48,5 +37,22 @@ public class SearchView {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public Optional<String> getSearchQuery(String message) {
+        try {
+            var formUtils = new FormUtils(terminal);
+            var result = formUtils.askString(message);
+            return Optional.of(result);
+
+        } catch (UserInterruptException e) {
+            return Optional.empty();
+        }
+    }
+
+    public RouteStatus askRouteStatus() {
+        var formUtils = new FormUtils(terminal);
+        var statuses = List.of(RouteStatus.values());
+        return formUtils.askListOptions("Estado de la via:", statuses);
     }
 }

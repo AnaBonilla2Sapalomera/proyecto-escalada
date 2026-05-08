@@ -1,7 +1,6 @@
 package cat.sapalomera.controller;
 
 import cat.sapalomera.config.AppContext;
-import cat.sapalomera.util.FormUtils;
 import cat.sapalomera.view.ClimbersView;
 import org.jline.reader.UserInterruptException;
 
@@ -25,7 +24,7 @@ public class ClimbersController {
                         var climber = view.showCreateClimberForm();
                         context.climberDao.save(climber);
                     } catch (UserInterruptException e) {
-                        FormUtils.showMessage(context.getTerminal(), "Formulario cancelado.");
+                        view.showFormCancelledMessage();
                     }
                 }
                 case "select" -> {

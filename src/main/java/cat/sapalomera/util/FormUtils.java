@@ -5,6 +5,7 @@ import org.jline.prompt.ConfirmResult;
 import org.jline.prompt.ListResult;
 import org.jline.prompt.PrompterFactory;
 import org.jline.reader.LineReader;
+import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
 import org.jline.utils.AttributedStringBuilder;
 import org.jline.utils.AttributedStyle;
@@ -27,7 +28,15 @@ public class FormUtils {
             .append("✘")
             .toAnsi();
 
-    public static String askString(LineReader reader, String message) {
+    private final Terminal terminal;
+    private final LineReader reader;
+
+    public FormUtils(Terminal terminal) {
+        this.terminal = terminal;
+        this.reader = LineReaderBuilder.builder().terminal(terminal).build();
+    }
+
+    public String askString(String message) {
         var msgPrompt = new AttributedStringBuilder()
                 .style(AttributedStyle.DEFAULT.bold())
                 .append(message)
@@ -36,9 +45,9 @@ public class FormUtils {
         return reader.readLine(QUESTION_MARK + ' ' + msgPrompt);
     }
 
-    public static String askStringRequired(LineReader reader, String message) {
+    public String askStringRequired(String message) {
         while (true) {
-            var str = askString(reader, message);
+            var str = askString(message);
             if (str.isBlank()) {
                 reader.printAbove(CROSS_MARK + " Este campo es obligatorio.");
             } else {
@@ -47,10 +56,10 @@ public class FormUtils {
         }
     }
 
-    public static LocalDate askDate(LineReader reader, String message) {
+    public LocalDate askDate(String message) {
         while (true) {
             try {
-                var result = askString(reader, message);
+                var result = askString(message);
                 return LocalDate.parse(result);
             } catch (DateTimeException e) {
                 reader.printAbove(
@@ -60,10 +69,10 @@ public class FormUtils {
         }
     }
 
-    public static int askPositiveInt(LineReader reader, String message) {
+    public int askPositiveInt(String message) {
         while (true) {
             try {
-                var input = askString(reader, message);
+                var input = askString(message);
                 var result = Integer.parseInt(input);
 
                 if (result <= 0) {
@@ -82,8 +91,7 @@ public class FormUtils {
         }
     }
 
-    public static double askDouble(
-            LineReader reader,
+    public double askDouble(
             String message,
             @Nullable Double minInclusive,
             @Nullable Double maxInclusive) {
@@ -97,7 +105,7 @@ public class FormUtils {
 
         while (true) {
             try {
-                var input = askString(reader, message);
+                var input = askString(message);
                 var value = format.parse(input).doubleValue();
 
                 if (minInclusive != null && value < minInclusive) {
@@ -123,13 +131,13 @@ public class FormUtils {
         }
     }
 
-    public static double askDouble(LineReader reader, String message) {
-        return askDouble(reader, message, null, null);
+    public double askDouble(String message) {
+        return askDouble(message, null, null);
     }
 
-    public static String askWithValidator(LineReader reader, InputValidator validator, String message) {
+    public String askWithValidator(InputValidator validator, String message) {
         while (true) {
-            var result = askString(reader, message);
+            var result = askString(message);
             if (validator.isValid(result)) {
                 return result;
             }
@@ -140,16 +148,16 @@ public class FormUtils {
         }
     }
 
-    public static <T> T askListOptions(Terminal terminal, String message, List<T> options) {
+    public <T> T askListOptions(String message, List<T> options) {
         var optionMap = new LinkedHashMap<T, String>();
         for (var opt : options) {
             optionMap.put(opt, opt.toString());
         }
 
-        return askOptions(terminal, message, optionMap);
+        return askOptions(message, optionMap);
     }
 
-    public static <T> T askOptions(Terminal terminal, String message, Map<T, String> options) {
+    public <T> T askOptions(String message, Map<T, String> options) {
         var prompter = PrompterFactory.create(terminal);
         var builder = prompter.newBuilder();
 
@@ -182,7 +190,7 @@ public class FormUtils {
         }
     }
 
-    public static boolean askYesNo(Terminal terminal, String message) {
+    public boolean askYesNo(String message) {
         var prompter = PrompterFactory.create(terminal);
         var builder = prompter.newBuilder();
 
@@ -206,7 +214,7 @@ public class FormUtils {
         }
     }
 
-    public static void showMessage(Terminal terminal, String message) {
+    public void showMessage(String message) {
         var msgPrompt = new AttributedStringBuilder()
                 .style(AttributedStyle.DEFAULT.foreground(AttributedStyle.BLUE).bold())
                 .append(message)

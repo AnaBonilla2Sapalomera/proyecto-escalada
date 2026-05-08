@@ -2,7 +2,6 @@ package cat.sapalomera.controller;
 
 import cat.sapalomera.config.AppContext;
 import cat.sapalomera.model.entity.School;
-import cat.sapalomera.util.FormUtils;
 import cat.sapalomera.view.SectorsView;
 import org.jline.reader.UserInterruptException;
 
@@ -28,7 +27,7 @@ public class SectorsController {
                         var sector = view.showCreateSectorForm(school.getId());
                         context.sectorDao.save(sector);
                     } catch (UserInterruptException e) {
-                        FormUtils.showMessage(context.getTerminal(), "Formulario cancelado.");
+                        view.showFormCancelledMessage();
                     }
                 }
                 case "select" -> {

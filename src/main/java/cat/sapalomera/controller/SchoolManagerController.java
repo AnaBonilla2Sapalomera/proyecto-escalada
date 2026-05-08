@@ -3,7 +3,6 @@ package cat.sapalomera.controller;
 import cat.sapalomera.config.AppContext;
 import cat.sapalomera.model.entity.School;
 import cat.sapalomera.model.enums.RouteStatus;
-import cat.sapalomera.util.FormUtils;
 import cat.sapalomera.view.RoutesView;
 import cat.sapalomera.view.SchoolsView;
 
@@ -42,8 +41,7 @@ public class SchoolManagerController {
                 }
                 case "modify" -> System.out.println("No implementado aaaun!");
                 case "delete" -> {
-                    var confirmation = FormUtils.askYesNo(context.getTerminal(),
-                            "Estás seguro de querer eliminar esta escuela?");
+                    var confirmation = view.askDeleteConfirmation();
                     if (!confirmation) {
                         break;
                     }

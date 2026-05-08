@@ -7,7 +7,6 @@ import cat.sapalomera.model.enums.TerrainType;
 import cat.sapalomera.util.FormUtils;
 import cat.sapalomera.util.ConsoleTable;
 import org.jline.prompt.PrompterFactory;
-import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
 
 import java.util.*;
@@ -106,20 +105,20 @@ public class SectorsView {
      * @return returns a new sector object with the data from the form
      */
     public Sector showCreateSectorForm(long schoolId) {
-        var reader = LineReaderBuilder.builder().terminal(terminal).build();
+        var formUtils = new FormUtils(terminal);
 
-        var name = FormUtils.askStringRequired(reader, "Nombre del sector: ");
+        var name = formUtils.askStringRequired("Nombre del sector: ");
 
-        var latitude = FormUtils.askDouble(reader, "Latitud del sector: ");
-        var longitude = FormUtils.askDouble(reader, "Longitud del sector: ");
+        var latitude = formUtils.askDouble("Latitud del sector: ");
+        var longitude = formUtils.askDouble("Longitud del sector: ");
 
-        var accessInstructions = FormUtils.askStringRequired(reader, "Instrucciones de acceso: ");
+        var accessInstructions = formUtils.askStringRequired("Instrucciones de acceso: ");
 
         var rankPopularity = List.of(Popularity.HIGH, Popularity.MEDIUM, Popularity.LOW);
-        var popularity = FormUtils.askListOptions(terminal, "Popularidad: ", rankPopularity);
+        var popularity = formUtils.askListOptions("Popularidad: ", rankPopularity);
 
         var terrainTypes = List.of(TerrainType.ROCK, TerrainType.ICE);
-        var terrainType = FormUtils.askListOptions(terminal, "Tipo de terreno: ", terrainTypes);
+        var terrainType = formUtils.askListOptions("Tipo de terreno: ", terrainTypes);
 
         return new Sector(0, name, latitude, longitude, accessInstructions, popularity, terrainType, schoolId);
     }
@@ -154,5 +153,16 @@ public class SectorsView {
                 Sector::getPopularity,
                 Sector::getTerrainType
         );
+    }
+
+    public boolean askDeleteConfirmation() {
+        var formUtils = new FormUtils(terminal);
+        var msg = "Estás seguro de querer eliminar este sector?";
+        return formUtils.askYesNo(msg);
+    }
+
+    public void showFormCancelledMessage() {
+        var formUtils = new FormUtils(terminal);
+        formUtils.showMessage("Formulario cancelado.");
     }
 }

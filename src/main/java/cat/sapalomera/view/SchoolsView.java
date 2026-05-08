@@ -1,11 +1,10 @@
 package cat.sapalomera.view;
 
-import cat.sapalomera.model.enums.Popularity;
 import cat.sapalomera.model.entity.School;
-import cat.sapalomera.util.FormUtils;
+import cat.sapalomera.model.enums.Popularity;
 import cat.sapalomera.util.ConsoleTable;
+import cat.sapalomera.util.FormUtils;
 import org.jline.prompt.PrompterFactory;
-import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
 
 import java.util.Collections;
@@ -61,15 +60,15 @@ public class SchoolsView {
     }
 
     public School showCreateSchoolForm() {
-        var reader = LineReaderBuilder.builder().terminal(terminal).build();
+        var formUtils = new FormUtils(terminal);
 
-        var name = FormUtils.askStringRequired(reader, "Nombre de la escuela: ");
+        var name = formUtils.askStringRequired("Nombre de la escuela: ");
 
-        var location = FormUtils.askStringRequired(reader, "Localización de la escuela: ");
-        var accessInstructions = FormUtils.askStringRequired(reader, "Instrucciones de acceso: ");
+        var location = formUtils.askStringRequired("Localización de la escuela: ");
+        var accessInstructions = formUtils.askStringRequired("Instrucciones de acceso: ");
 
         var rankPopularity = List.of(Popularity.HIGH, Popularity.MEDIUM, Popularity.LOW);
-        var popularity = FormUtils.askListOptions(terminal, "Introduce la popularidad: ", rankPopularity);
+        var popularity = formUtils.askListOptions("Introduce la popularidad: ", rankPopularity);
 
         return new School(
                 0,
@@ -134,5 +133,16 @@ public class SchoolsView {
                 School::getAccessInstructions,
                 School::getPopularity
         );
+    }
+
+    public boolean askDeleteConfirmation() {
+        var formUtils = new FormUtils(terminal);
+        var msg ="Estás seguro de querer eliminar esta escuela?";
+        return formUtils.askYesNo(msg);
+    }
+
+    public void showFormCancelledMessage() {
+        var formUtils = new FormUtils(terminal);
+        formUtils.showMessage("Formulario cancelado.");
     }
 }

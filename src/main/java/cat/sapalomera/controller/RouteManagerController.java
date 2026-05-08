@@ -2,7 +2,6 @@ package cat.sapalomera.controller;
 
 import cat.sapalomera.config.AppContext;
 import cat.sapalomera.model.entity.Route;
-import cat.sapalomera.util.FormUtils;
 import cat.sapalomera.view.RoutesView;
 
 public class RouteManagerController {
@@ -24,8 +23,7 @@ public class RouteManagerController {
             switch (option) {
                 case "modify" -> System.out.println("No implementado aaaun!");
                 case "delete" -> {
-                    var confirmation = FormUtils.askYesNo(context.getTerminal(),
-                            "Estás seguro de querer eliminar esta vía?");
+                    var confirmation = view.askDeleteConfirmation();
                     if (!confirmation) {
                         break;
                     }

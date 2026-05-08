@@ -1,15 +1,23 @@
 package cat.sapalomera.view;
 
-import cat.sapalomera.model.entity.*;
-import cat.sapalomera.model.enums.*;
+import cat.sapalomera.model.entity.Climber;
+import cat.sapalomera.model.entity.Route;
+import cat.sapalomera.model.entity.RoutePitch;
+import cat.sapalomera.model.entity.Sector;
+import cat.sapalomera.model.enums.CardinalDirection;
+import cat.sapalomera.model.enums.RouteStatus;
+import cat.sapalomera.model.enums.RouteType;
+import cat.sapalomera.model.enums.TerrainType;
+import cat.sapalomera.util.ConsoleTable;
 import cat.sapalomera.util.FormUtils;
 import cat.sapalomera.util.RouteDifficultyInputValidator;
-import cat.sapalomera.util.ConsoleTable;
 import org.jline.prompt.PrompterFactory;
-import org.jline.reader.LineReaderBuilder;
 import org.jline.terminal.Terminal;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class RoutesView {
@@ -86,37 +94,43 @@ public class RoutesView {
         }
     }
 
-    public Route showCreateRouteForm(Sector sector, List<Climber> climbers) {
-        var reader = LineReaderBuilder.builder().terminal(terminal).build();
+    public void noClimbersRegisteredToSetCreator() {
+        var formUtils = new FormUtils(terminal);
+        formUtils.showMessage("No hay escaladores registrados. "
+                + "Debería crearlos para poder establecerse el creador de la vía.");
+    }
 
-        var name = FormUtils.askStringRequired(reader, "Nombre de la vía: ");
+    public Route showCreateRouteForm(Sector sector, List<Climber> climbers) {
+        var formUtils = new FormUtils(terminal);
+
+        var name = formUtils.askStringRequired("Nombre de la vía: ");
 
         // ya que los sectores de hielo solo pueden ser de hielo, solo se preguntará cuando pueda ser deportiva o clásica
         var routeTypes = List.of(RouteType.SPORT, RouteType.TRAD);
         var routeType = sector.getTerrainType() == TerrainType.ROCK
-                ? FormUtils.askListOptions(terminal, "Tipo de vía: ", routeTypes)
+                ? formUtils.askListOptions("Tipo de vía: ", routeTypes)
                 : RouteType.ICE;
 
         var difficultyValidator = new RouteDifficultyInputValidator(routeType);
-        var difficulty = FormUtils.askWithValidator(reader, difficultyValidator, "Dificultad: ");
+        var difficulty = formUtils.askWithValidator(difficultyValidator, "Dificultad: ");
 
         var statusTypes = List.of(RouteStatus.SUITABLE, RouteStatus.CONSTRUCTION, RouteStatus.ENCLOSED);
-        var status = FormUtils.askListOptions(terminal, "Estado: ", statusTypes);
+        var status = formUtils.askListOptions("Estado: ", statusTypes);
 
         var reopeningDate = Optional.of(status)
                 .filter(s -> s != RouteStatus.SUITABLE)
-                .map(s -> FormUtils.askDate(reader, "Fecha de reapertura: "))
+                .map(s -> formUtils.askDate("Fecha de reapertura: "))
                 .orElse(null);
 
         var creatorMap = climbers.stream().collect(Collectors.toMap(
                 Climber::getId,
                 Climber::getNickname
         ));
-        var creatorId = FormUtils.askOptions(terminal, "Creador: ", creatorMap);
+        var creatorId = formUtils.askOptions("Creador: ", creatorMap);
 
         var numberOfPitches = routeType == RouteType.SPORT
                 ? 1
-                : FormUtils.askPositiveInt(reader, "Número de largos: ");
+                : formUtils.askPositiveInt("Número de largos: ");
 
         var routePitches = showRoutePitchesForm(numberOfPitches, routeType);
 
@@ -133,7 +147,7 @@ public class RoutesView {
     }
 
     private List<RoutePitch> showRoutePitchesForm(int quantity, RouteType routeType) {
-        var reader = LineReaderBuilder.builder().terminal(terminal).build();
+        var formUtils = new FormUtils(terminal);
 
         var anchors = getAnchorsForRoute(routeType);
         var rockTypes = List.of("Conglomerado", "Granito", "Caliza", "Arenisca", "Otros");
@@ -153,12 +167,12 @@ public class RoutesView {
         var list = new ArrayList<RoutePitch>(quantity);
 
         for (var i = 0; i < quantity; i++) {
-            FormUtils.showMessage(terminal, "Creación del largo " + (i + 1) + ":");
+            formUtils.showMessage("Creación del largo " + (i + 1) + ":");
 
-            var length = FormUtils.askDouble(reader, "Longitud del largo (m): ", minLength, 30.0);
-            var orientation = FormUtils.askListOptions(terminal, "Selecciona la orientación: ", orientations);
-            var anchor = FormUtils.askListOptions(terminal, "Selecciona el anclaje: ", anchors);
-            var rockType = FormUtils.askListOptions(terminal, "Selecciona tipo de roca: ", rockTypes);
+            var length = formUtils.askDouble("Longitud del largo (m): ", minLength, 30.0);
+            var orientation = formUtils.askListOptions("Selecciona la orientación: ", orientations);
+            var anchor = formUtils.askListOptions("Selecciona el anclaje: ", anchors);
+            var rockType = formUtils.askListOptions("Selecciona tipo de roca: ", rockTypes);
 
             list.add(new RoutePitch(
                     0,
@@ -204,5 +218,16 @@ public class RoutesView {
                 Route::getReopeningDate,
                 Route::getCreatorId
         );
+    }
+
+    public boolean askDeleteConfirmation() {
+        var formUtils = new FormUtils(terminal);
+        var msg = "Estás seguro de querer eliminar esta vía?";
+        return formUtils.askYesNo(msg);
+    }
+
+    public void showFormCancelledMessage() {
+        var formUtils = new FormUtils(terminal);
+        formUtils.showMessage("Formulario cancelado.");
     }
 }
