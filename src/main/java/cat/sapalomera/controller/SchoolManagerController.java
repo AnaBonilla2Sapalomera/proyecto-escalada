@@ -27,12 +27,12 @@ public class SchoolManagerController {
             switch (option) {
                 case "manage_sectors" -> new SectorsController(context, school).showSubMenu();
                 case "show_future_routes" -> {
-                    var sectors = context.sectorDao.findAllBySchool(school);
+                    var sectors = context.sectorDao.findAllBySchool(school.getId());
 
                     // todo: moverlo al dao XD
                     var now = LocalDate.now();
                     var routes = sectors.stream()
-                            .flatMap(sector -> context.routeDao.findAllBySector(sector).stream())
+                            .flatMap(sector -> context.routeDao.findAllBySector(sector.getId()).stream())
                             .filter(r -> r.getStatus() != RouteStatus.SUITABLE)
                             .filter(r -> r.getReopeningDate() != null && r.getReopeningDate().isAfter(now))
                             .toList();

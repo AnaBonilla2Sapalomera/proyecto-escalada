@@ -84,8 +84,8 @@ public class SectorsView extends AbstractView {
         );
     }
 
-    public Sector showCreateSectorForm(long schoolId) {
-        return new SectorForm(formUtils).show(schoolId);
+    public Sector showCreateSectorForm(School school) {
+        return new SectorForm(formUtils).show(school);
     }
 
     public Restriction showCreateRestrictionForm(Sector sector) {

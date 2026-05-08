@@ -1,8 +1,6 @@
 package cat.sapalomera.persistence.h2;
 
 import cat.sapalomera.model.entity.Restriction;
-import cat.sapalomera.model.entity.Route;
-import cat.sapalomera.model.entity.Sector;
 import cat.sapalomera.persistence.dao.RestrictionDAO;
 import org.jdbi.v3.core.Jdbi;
 
@@ -99,28 +97,28 @@ public class RestrictionDAOH2 implements RestrictionDAO {
     }
 
     @Override
-    public List<Restriction> findAllBySector(Sector sector) {
+    public List<Restriction> findAllBySector(Long sectorId) {
         return jdbi.withHandle(handle ->
             handle.createQuery("""
                 select *
                 from RESTRICTIONS
                 where SECTOR_ID = :sectorId
             """)
-            .bind("sectorId", sector.getId())
+            .bind("sectorId", sectorId)
             .mapToBean(Restriction.class)
             .list()
         );
     }
 
     @Override
-    public List<Restriction> findAllByRoute(Route route) {
+    public List<Restriction> findAllByRoute(Long routeId) {
         return jdbi.withHandle(handle ->
             handle.createQuery("""
                 select *
                 from RESTRICTIONS
                 where ROUTE_ID = :routeId
             """)
-            .bind("routeId", route.getId())
+            .bind("routeId", routeId)
             .mapToBean(Restriction.class)
             .list()
         );

@@ -1,8 +1,6 @@
 package cat.sapalomera.persistence.h2;
 
-import cat.sapalomera.model.entity.Climber;
 import cat.sapalomera.model.entity.Route;
-import cat.sapalomera.model.entity.Sector;
 import cat.sapalomera.model.enums.RouteStatus;
 import cat.sapalomera.persistence.dao.RouteDAO;
 import org.jdbi.v3.core.Jdbi;
@@ -134,28 +132,28 @@ public class RouteDAOH2 implements RouteDAO {
     }
 
     @Override
-    public List<Route> findAllBySector(Sector sector) {
+    public List<Route> findAllBySector(Long sectorId) {
         return jdbi.withHandle(handle ->
             handle.createQuery("""
                 select *
                 from ROUTES
                 where SECTOR_ID = :sectorId
             """)
-            .bind("sectorId", sector.getId())
+            .bind("sectorId", sectorId)
             .mapToBean(Route.class)
             .list()
         );
     }
 
     @Override
-    public List<Route> findAllByCreator(Climber climber) {
+    public List<Route> findAllByCreator(Long climberId) {
         return jdbi.withHandle(handle ->
             handle.createQuery("""
                 select *
                 from ROUTES
                 where CREATOR_ID = :creatorId
             """)
-            .bind("creatorId", climber.getId())
+            .bind("creatorId", climberId)
             .mapToBean(Route.class)
             .list()
         );

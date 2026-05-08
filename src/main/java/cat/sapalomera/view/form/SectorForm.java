@@ -1,5 +1,6 @@
 package cat.sapalomera.view.form;
 
+import cat.sapalomera.model.entity.School;
 import cat.sapalomera.model.entity.Sector;
 import cat.sapalomera.model.enums.Popularity;
 import cat.sapalomera.model.enums.TerrainType;
@@ -14,7 +15,7 @@ public class SectorForm {
         this.formUtils = formUtils;
     }
 
-    public Sector show(long schoolId) {
+    public Sector show(School school) {
         var name = formUtils.askStringRequired("Nombre del sector: ");
 
         var latitude = formUtils.askDouble("Latitud del sector: ");
@@ -28,6 +29,6 @@ public class SectorForm {
         var terrainTypes = List.of(TerrainType.ROCK, TerrainType.ICE);
         var terrainType = formUtils.askListOptions("Tipo de terreno: ", terrainTypes);
 
-        return new Sector(0, name, latitude, longitude, accessInstructions, popularity, terrainType, schoolId);
+        return new Sector(0, name, latitude, longitude, accessInstructions, popularity, terrainType, school.getId());
     }
 }

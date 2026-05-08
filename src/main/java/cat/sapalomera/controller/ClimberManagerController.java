@@ -23,7 +23,7 @@ public class ClimberManagerController {
             switch (option) {
                 case "modify" -> System.out.println("No implementado aaaun!");
                 case "delete" -> {
-                    var routes = context.routeDao.findAllByCreator(climber);
+                    var routes = context.routeDao.findAllByCreator(climber.getId());
                     var hasRoutes = !routes.isEmpty();
 
                     if (hasRoutes) {

@@ -24,7 +24,7 @@ public class SectorManagerController {
             switch (option) {
                 case "manage_routes" -> new RoutesController(context, sector).showSubMenu();
                 case "view_restrictions" -> {
-                    var restrictions = context.restrictionDao.findAllBySector(sector);
+                    var restrictions = context.restrictionDao.findAllBySector(sector.getId());
                     view.listRestrictions(restrictions);
                 }
                 case "add_restriction" -> {
@@ -36,7 +36,7 @@ public class SectorManagerController {
                     }
                 }
                 case "delete_restriction" -> {
-                    var restrictions = context.restrictionDao.findAllBySector(sector);
+                    var restrictions = context.restrictionDao.findAllBySector(sector.getId());
                     var restriction = view.selectRestriction(restrictions);
                     if (restriction.isPresent() && view.askDeleteRestrictionConfirmation()) {
                         context.restrictionDao.delete(restriction.get());

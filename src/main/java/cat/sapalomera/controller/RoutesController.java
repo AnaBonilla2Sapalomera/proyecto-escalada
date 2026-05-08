@@ -44,13 +44,13 @@ public class RoutesController {
                     }
                 }
                 case "select" -> {
-                    var routes = context.routeDao.findAllBySector(sector);
+                    var routes = context.routeDao.findAllBySector(sector.getId());
                     view.selectRoute(routes)
                             .ifPresent(route -> new RouteManagerController(context, route).showSubMenu());
 
                 }
                 case "list" -> {
-                    var routes = context.routeDao.findAllBySector(sector);
+                    var routes = context.routeDao.findAllBySector(sector.getId());
                     view.listRoutes(routes);
                 }
                 case "back" -> exit = true;

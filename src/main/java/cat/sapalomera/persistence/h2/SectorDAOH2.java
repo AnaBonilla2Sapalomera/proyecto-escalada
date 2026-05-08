@@ -1,6 +1,5 @@
 package cat.sapalomera.persistence.h2;
 
-import cat.sapalomera.model.entity.School;
 import cat.sapalomera.model.entity.Sector;
 import cat.sapalomera.persistence.dao.SectorDAO;
 import org.jdbi.v3.core.Jdbi;
@@ -92,26 +91,26 @@ public class SectorDAOH2 implements SectorDAO {
     }
 
     @Override
-    public List<Sector> findAllBySchool(School school) {
-        return jdbi.withHandle(handle ->
-                handle.createQuery("""
-                select *
-                from SECTORS
-                where SCHOOL_ID = :schoolId
-            """)
-            .bind("schoolId", school.getId())
-            .mapToBean(Sector.class)
-            .list()
-        );
-    }
-
-    @Override
     public List<Sector> findAll() {
         return jdbi.withHandle(handle ->
             handle.createQuery("""
                 select *
                 from SECTORS
             """)
+            .mapToBean(Sector.class)
+            .list()
+        );
+    }
+
+    @Override
+    public List<Sector> findAllBySchool(Long schoolId) {
+        return jdbi.withHandle(handle ->
+            handle.createQuery("""
+                select *
+                from SECTORS
+                where SCHOOL_ID = :schoolId
+            """)
+            .bind("schoolId", schoolId)
             .mapToBean(Sector.class)
             .list()
         );
