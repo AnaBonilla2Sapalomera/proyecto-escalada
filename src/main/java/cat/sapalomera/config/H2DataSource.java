@@ -31,6 +31,11 @@ public class H2DataSource {
         jdbi.useHandle(handle -> handle.execute(initSql));
     }
 
+    public static void seedDb() {
+        var seedSql = ClasspathSqlLocator.create().getResource("seed-db.sql");
+        jdbi.useHandle(handle -> handle.execute(seedSql));
+    }
+
     public static Jdbi getJdbi() {
         return jdbi;
     }
