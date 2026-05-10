@@ -45,6 +45,61 @@ public class FormUtils {
         return reader.readLine(QUESTION_MARK + ' ' + msgPrompt);
     }
 
+    public String askStringOrDefault(String message, String defaultValue) {
+        var str = askString(message + " [" + defaultValue + "] ");
+        return str.isBlank() ? defaultValue : str;
+    }
+
+
+    public double askDoubleOrDefault(String message, double defaultValue) {
+        var dbl = askDouble(message + " [" + defaultValue + "] ", true);
+
+        return dbl == 0.0 ? defaultValue : dbl;
+    }
+
+    public String askWithValidatorOrDefault(InputValidator validator, String message, String defaultValue) {
+        while (true) {
+            var result = askString(message + " [" + defaultValue + "] ");
+
+            if (result.isBlank()) {
+                return defaultValue;
+            }
+
+            if (validator.isValid(result)) {
+                return result;
+            }
+
+
+            reader.printAbove(
+                    CROSS_MARK + " " + validator.getNotValidMessage()
+            );
+        }
+    }
+
+    public LocalDate askDateOrdefault(String message, LocalDate defaultValue) {
+        while (true) {
+            try {
+                var result = askString(message + " [" + defaultValue + "] ");
+
+                if (result.isBlank()) {
+                    return defaultValue;
+                }
+
+                return LocalDate.parse(result);
+            } catch (DateTimeException e) {
+                reader.printAbove(
+                        CROSS_MARK + " Fecha inválida. Inténtalo de nuevo (formato: YYYY-MM-DD)."
+                );
+            }
+        }
+    }
+
+    public int askPositiveIntOrDefault(String message, int defaultValue) {
+        var value = askPositiveInt(message + " [" + defaultValue + "] ", true);
+
+        return value == 0 ? defaultValue : value;
+    }
+
     public String askStringRequired(String message) {
         while (true) {
             var str = askString(message);
@@ -70,9 +125,16 @@ public class FormUtils {
     }
 
     public int askPositiveInt(String message) {
+        return askPositiveInt(message, false);
+    }
+    public int askPositiveInt(String message, boolean allowEmpty) {
         while (true) {
             try {
                 var input = askString(message);
+                if (allowEmpty && input.isBlank()) {
+                    return 0;
+                }
+
                 var result = Integer.parseInt(input);
 
                 if (result <= 0) {
@@ -91,7 +153,31 @@ public class FormUtils {
         }
     }
 
-    public double askDouble(
+    public double askDouble(String message) {
+        return askDouble(message, false);
+    }
+
+    public double askDouble(String message, boolean allowEmpty) {
+        var format = NumberFormat.getInstance(Locale.getDefault());
+
+        while (true) {
+            try {
+                var input = askString(message);
+
+                if (input.isBlank() && allowEmpty) {
+                    return 0.0;
+                }
+
+                return format.parse(input).doubleValue();
+            } catch (ParseException e) {
+                reader.printAbove(
+                        CROSS_MARK + " Número inválido. Inténtalo de nuevo."
+                );
+            }
+        }
+    }
+
+    public double askDoubleWithRange(
             String message,
             @Nullable Double minInclusive,
             @Nullable Double maxInclusive) {
@@ -131,9 +217,6 @@ public class FormUtils {
         }
     }
 
-    public double askDouble(String message) {
-        return askDouble(message, null, null);
-    }
 
     public String askWithValidator(InputValidator validator, String message) {
         while (true) {

@@ -5,6 +5,7 @@ import cat.sapalomera.model.entity.School;
 import cat.sapalomera.model.enums.RouteStatus;
 import cat.sapalomera.view.RoutesView;
 import cat.sapalomera.view.SchoolsView;
+import cat.sapalomera.view.form.SchoolForm;
 
 import java.time.LocalDate;
 
@@ -39,7 +40,11 @@ public class SchoolManagerController {
 
                     new RoutesView(context.getTerminal()).listRoutes(routes);
                 }
-                case "modify" -> System.out.println("No implementado aaaun!");
+                case "modify" -> {
+                    var schoolModified = view.showModifySchoolForm(school);
+                    context.schoolDao.update(schoolModified);
+
+                }
                 case "delete" -> {
                     var confirmation = view.askDeleteConfirmation();
                     if (!confirmation) {

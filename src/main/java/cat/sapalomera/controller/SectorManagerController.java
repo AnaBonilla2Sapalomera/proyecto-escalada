@@ -22,7 +22,10 @@ public class SectorManagerController {
 
             switch (option) {
                 case "manage_routes" -> new RoutesController(context, sector).showSubMenu();
-                case "modify" -> System.out.println("No implementado aaaun!");
+                case "modify" -> {
+                    var sectorModified = view.showModifySectorForm(sector.getSchoolId(), sector);
+                    context.sectorDao.update(sectorModified);
+                }
                 case "delete" -> {
                     var confirmation = view.askDeleteConfirmation();
                     if (!confirmation) {

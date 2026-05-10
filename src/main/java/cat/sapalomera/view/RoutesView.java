@@ -52,6 +52,10 @@ public class RoutesView extends AbstractView {
         return new RouteForm(formUtils).show(sector, climbers);
     }
 
+    public Route showModifyRouteForm(Sector sector, Route route, List<Climber> climbers) {
+        return new RouteForm(formUtils).modify(sector, route, climbers);
+    }
+
     public void listRoutes(List<Route> routes) {
         if (routes.isEmpty()) {
             terminal.writer().println("No hay vías registradas.");

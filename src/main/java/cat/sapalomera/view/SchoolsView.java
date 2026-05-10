@@ -37,6 +37,10 @@ public class SchoolsView extends AbstractView {
         return new SchoolForm(formUtils).show();
     }
 
+    public School showModifySchoolForm(School school){
+        return new SchoolForm(formUtils).modify(school);
+    }
+
     public Optional<School> selectSchool(List<School> schools) {
         return selectEntityFromList(
                 schools,

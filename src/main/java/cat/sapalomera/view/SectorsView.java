@@ -44,7 +44,11 @@ public class SectorsView extends AbstractView {
     }
 
     public Sector showCreateSectorForm(long schoolId) {
-        return new SectorForm(formUtils).show(schoolId);
+        return new SectorForm(formUtils).create(schoolId);
+    }
+
+    public Sector showModifySectorForm(long schoolId, Sector sector) {
+        return new SectorForm(formUtils).modify(schoolId, sector);
     }
 
     public void listSectors(List<Sector> sectors) {
