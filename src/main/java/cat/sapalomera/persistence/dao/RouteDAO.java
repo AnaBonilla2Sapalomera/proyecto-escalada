@@ -21,4 +21,6 @@ public interface RouteDAO extends DAO<Route, Long> {
     List<RouteDifficultyRangeResult> findByDifficultyRange(int minDifficulty, int maxDifficulty);
 
     List<Route> findRecentlySuitable(LocalDate since);
+
+    List<Route> findAllFutureRoutes();
 }
