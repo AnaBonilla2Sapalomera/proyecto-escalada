@@ -1,6 +1,5 @@
 package cat.sapalomera.persistence.dao;
 
-import cat.sapalomera.model.entity.Climber;
 import cat.sapalomera.model.entity.Route;
 import cat.sapalomera.model.entity.RouteDifficultyRangeResult;
 import cat.sapalomera.model.enums.RouteStatus;
