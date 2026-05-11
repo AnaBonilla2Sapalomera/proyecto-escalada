@@ -111,19 +111,11 @@ public class FormUtils {
     }
 
     public double askDouble(String message) {
-        return askDouble(message, false);
-    }
-
-    public double askDouble(String message, boolean allowEmpty) {
         var format = NumberFormat.getInstance(Locale.getDefault());
 
         while (true) {
             try {
                 var input = askString(message);
-
-                if (input.isBlank() && allowEmpty) {
-                    return 0.0;
-                }
 
                 return format.parse(input).doubleValue();
             } catch (ParseException e) {
