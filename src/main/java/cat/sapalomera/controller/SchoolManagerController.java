@@ -42,26 +42,25 @@ public class SchoolManagerController {
                 case "modify" -> System.out.println("No implementado aaaun!");
                 case "delete" -> {
                     var sectors = context.sectorDao.findAllBySchool(school.getId());
+                    var routes = sectors.stream()
+                            .flatMap(s -> context.routeDao.findAllBySector(s.getId()).stream())
+                            .toList();
+                    var hasRoute = !routes.isEmpty();
                     var hasSectors = !sectors.isEmpty();
 
-//                  TODO: Pueden ser varias rutas
-                    var route = context.routeDao.findAllBySector(sectors.getFirst().getId());
-                    var hasRoute = !route.isEmpty();
+                    if (!sectors.isEmpty() || !routes.isEmpty()) {
+                        if (!sectors.isEmpty() && !routes.isEmpty()) view.showSectorRouteWarning(sectors, routes);
+                        else if (!sectors.isEmpty()) view.showSectorWarning(sectors);
+                        else view.showRouteWarning(routes);
+                    }
 
-                    if (hasSectors && hasRoute) {
-                        view.showSectorRouteWarning(sectors, route);
-                    }else{
-                        if (hasSectors) view.showSectorWarning(sectors);
-                        else if (hasRoute) view.showRouteWarning(route);
-                        }
-
-
-                    var confirmation = view.askDeleteConfirmation(hasSectors);
-                    if (!confirmation) {
+                    if (!view.askDeleteConfirmation(!sectors.isEmpty())) {
                         break;
                     }
-                    sectors.forEach(context.sectorDao::delete);
-                    route.forEach(context.routeDao::delete);
+
+                    if (hasRoute) routes.forEach(context.routeDao::delete);
+                    if (hasSectors) sectors.forEach(context.sectorDao::delete);
+
                     context.schoolDao.delete(school);
 
                     exit = true;

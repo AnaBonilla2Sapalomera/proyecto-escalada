@@ -78,8 +78,18 @@ public class SchoolsView extends AbstractView {
     }
 
     public void showSectorRouteWarning(List<Sector> sectors, List<Route> routes) {
-        showSectorWarning(sectors);
-        showRouteWarning(routes);
+        var writer = terminal.writer();
+        writer.println("La escuela esta asociada a los siguientes rutas y sectores, hay que eliminarlos antes de eliminarla:");
+        writer.println("Sectores: ");
+        for (var sector : sectors) {
+            writer.printf("- %s%n", sector.getName());
+        }
+
+        writer.println("Rutas: ");
+        for (var route : routes) {
+            writer.printf("- %s%n", route.getName());
+        }
+        writer.flush();
     }
     public void showSectorWarning(List<Sector> sectors) {
         var writer = terminal.writer();
@@ -101,9 +111,6 @@ public class SchoolsView extends AbstractView {
 
     }
 
-    public boolean askDeleteConfirmation() {
-        return askDeleteConfirmation("Estás seguro de querer eliminar esta escuela?");
-    }
 
     public boolean askDeleteConfirmation(boolean hasSectors) {
         var msg = "Estás seguro de querer eliminar esta escuela" + (hasSectors ? " y sus sectores relacioandos?" : "?");
