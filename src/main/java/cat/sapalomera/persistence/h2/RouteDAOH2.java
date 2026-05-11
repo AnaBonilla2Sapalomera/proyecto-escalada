@@ -176,4 +176,18 @@ public class RouteDAOH2 implements RouteDAO {
                 .mapToBean(Route.class)
                 .list());
     }
+
+    @Override
+    public List<Route> findAllFutureRoutes() {
+        return jdbi.withHandle(handle ->
+                handle.createQuery("""
+                select r.* 
+                from ROUTES r 
+                join SECTORS s on s.ID = r.SECTOR_ID 
+                where r.STATUS != 'suitable' and r.REOPENING_DATE > CURRENT_DATE
+                """)
+                        .mapToBean(Route.class)
+                        .list()
+        );
+    }
 }
