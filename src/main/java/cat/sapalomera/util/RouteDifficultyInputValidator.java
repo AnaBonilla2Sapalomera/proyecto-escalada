@@ -1,19 +1,14 @@
 package cat.sapalomera.util;
 
-import cat.sapalomera.model.enums.RouteType;
-
-import java.util.regex.Pattern;
-
 public class RouteDifficultyInputValidator implements InputValidator {
-    private final Pattern pattern = Pattern.compile("^(\\d)([abc]?)(\\+?)$");
-    private final RouteType routeType;
+    private final boolean isIceRoute;
 
-    public RouteDifficultyInputValidator(RouteType routeType) {
-        this.routeType = routeType;
+    public RouteDifficultyInputValidator(boolean isIceRoute) {
+        this.isIceRoute = isIceRoute;
     }
 
     public boolean isValid(String value) {
-        var matcher = pattern.matcher(value);
+        var matcher = RouteUtils.difficultyPattern.matcher(value);
         if (!matcher.matches()) {
             return false;
         }
@@ -25,16 +20,14 @@ public class RouteDifficultyInputValidator implements InputValidator {
             return false;
         }
 
-        var isIce = routeType == RouteType.ICE;
-
         // máximos según tipo
-        var maxGrade = isIce ? 8 : 9;
+        var maxGrade = isIceRoute ? 8 : 9;
         if (grade > maxGrade) {
             return false;
         }
 
         // reglas específicas para hielo: el grado máximo es 8b
-        if (isIce && grade == 8) {
+        if (isIceRoute && grade == 8) {
             // bloquear 8c y 8c+
             var subgrade = matcher.group(2);
             if (subgrade.equals("c")) {
