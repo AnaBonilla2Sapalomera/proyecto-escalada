@@ -2,6 +2,7 @@ package cat.sapalomera.controller;
 
 import cat.sapalomera.config.AppContext;
 import cat.sapalomera.model.entity.Climber;
+import cat.sapalomera.util.RouteUtils;
 import cat.sapalomera.view.ClimbersView;
 import org.jline.reader.UserInterruptException;
 
@@ -25,6 +26,26 @@ public class ClimberManagerController {
 
             switch (option) {
                 case "show_data" -> view.listClimbers(List.of(climber));
+                case "set_max_route" -> {
+                    var allRoutes = context.routeDao.findAll();
+                    view.selectRoute(allRoutes).ifPresent(route -> {
+                        climber.setMaxRouteId(route.getId());
+                        context.climberDao.update(climber);
+                    });
+                }
+                case "find_peers" -> {
+                    if (climber.getMaxRouteId() == null) {
+                        view.notMaxRouteDefined();
+                        break;
+                    }
+
+                    var maxRoute = context.routeDao.findById(climber.getMaxRouteId()).orElseThrow();
+
+                    var difficultyVal = RouteUtils.difficultyNumericValue(maxRoute.getDifficulty());
+                    var peers = context.climberDao.findClimbersByMaxDifficulty(difficultyVal);
+
+                    view.listClimbers(peers);
+                }
                 case "modify" -> {
                     try {
                         climber = view.showModifyClimberForm(climber);

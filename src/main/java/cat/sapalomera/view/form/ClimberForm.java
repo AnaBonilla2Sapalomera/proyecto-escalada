@@ -21,7 +21,7 @@ public class ClimberForm {
         var routeTypes = List.of(RouteType.values());
         var preferredStyle = formUtils.askListOptions("Estilo favorito: ", routeTypes);
 
-        return new Climber(0, fullName, nickname, birthDate, preferredStyle);
+        return new Climber(0, fullName, nickname, birthDate, preferredStyle, null);
     }
 
     // permite editar apodo y estilo favorito
@@ -31,6 +31,7 @@ public class ClimberForm {
         var routeTypes = List.of(RouteType.values());
         var preferredStyle = formUtils.askListOptions("Estilo favorito: " + climber.getPreferredStyle(), routeTypes);
 
-        return new Climber(climber.getId(), climber.getFullName(), nickname, climber.getBirthDate(), preferredStyle);
+        return new Climber(climber.getId(), climber.getFullName(), nickname, climber.getBirthDate(), preferredStyle,
+                climber.getMaxRouteId());
     }
 }

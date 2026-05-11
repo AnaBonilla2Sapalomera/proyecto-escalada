@@ -7,6 +7,8 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 
+import org.jetbrains.annotations.Nullable;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -16,4 +18,6 @@ public class Climber {
     private String nickname;
     private LocalDate birthDate;
     private RouteType preferredStyle;
+    @Nullable
+    private Long maxRouteId;
 }

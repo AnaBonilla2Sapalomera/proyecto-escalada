@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS climbers
     nickname        VARCHAR(255) NOT NULL,
     birth_date      DATE         NOT NULL,
     preferred_style route_type   NOT NULL,
+    max_route_id    BIGINT,
 
     CONSTRAINT climber_nickname_unique UNIQUE (nickname)
 );
@@ -44,7 +45,6 @@ CREATE TABLE IF NOT EXISTS sectors
     terrain_type        terrain_type NOT NULL,
     school_id           BIGINT       NOT NULL,
 
-    FOREIGN KEY (school_id) REFERENCES schools (id) ON DELETE CASCADE,
     CONSTRAINT sector_name_unique UNIQUE (name, school_id)
 );
 
@@ -73,8 +73,6 @@ CREATE TABLE IF NOT EXISTS routes
             END
         ),
 
-    FOREIGN KEY (sector_id) REFERENCES sectors (id) ON DELETE CASCADE,
-    FOREIGN KEY (creator_id) REFERENCES climbers (id),
     CONSTRAINT route_name_unique UNIQUE (name, sector_id),
     CHECK (difficulty REGEXP '^\d[abc]?\+?$')
 );
@@ -89,7 +87,6 @@ CREATE TABLE IF NOT EXISTS route_pitch
     rock_type   VARCHAR(100)       NOT NULL,
     route_id    BIGINT             NOT NULL,
 
-    FOREIGN KEY (route_id) REFERENCES routes (id) ON DELETE CASCADE,
     CONSTRAINT route_pitch_index_unique UNIQUE (pitch_index, route_id)
 );
 
@@ -102,8 +99,25 @@ CREATE TABLE IF NOT EXISTS restrictions
     sector_id   BIGINT,
     route_id    BIGINT,
 
-    FOREIGN KEY (sector_id) REFERENCES sectors (id) ON DELETE CASCADE,
-    FOREIGN KEY (route_id) REFERENCES routes (id) ON DELETE CASCADE,
     CHECK (start_date <= end_date),
     CHECK (sector_id IS NOT NULL OR route_id IS NOT NULL)
 );
+
+ALTER TABLE climbers
+    ADD FOREIGN KEY (max_route_id) REFERENCES routes (id) ON DELETE SET NULL;
+
+ALTER TABLE sectors
+    ADD FOREIGN KEY (school_id) REFERENCES schools (id) ON DELETE CASCADE;
+
+ALTER TABLE routes
+    ADD FOREIGN KEY (sector_id) REFERENCES sectors (id) ON DELETE CASCADE;
+ALTER TABLE routes
+    ADD FOREIGN KEY (creator_id) REFERENCES climbers (id);
+
+ALTER TABLE route_pitch
+    ADD FOREIGN KEY (route_id) REFERENCES routes (id) ON DELETE CASCADE;
+
+ALTER TABLE restrictions
+    ADD FOREIGN KEY (route_id) REFERENCES routes (id) ON DELETE CASCADE;
+ALTER TABLE restrictions
+    ADD FOREIGN KEY (sector_id) REFERENCES sectors (id) ON DELETE CASCADE;

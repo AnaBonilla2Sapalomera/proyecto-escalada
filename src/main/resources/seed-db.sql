@@ -1,12 +1,12 @@
 -- 1. Escaladores
-INSERT INTO climbers (full_name, nickname, birth_date, preferred_style)
-VALUES ('Alex Honnold', 'Free Soloist', '1985-08-17', 'trad'),
-       ('Adam Ondra', 'Silence Master', '1993-02-05', 'sport'),
-       ('Janja Garnbret', 'The GOAT', '1999-03-12', 'sport'),
-       ('Conrad Anker', 'Alpine Legend', '1962-11-27', 'ice'),
-       ('Lynn Hill', 'The Trailblazer', '1961-01-03', 'trad'),
-       ('Wolfgang Güllich', 'Action Directe', '1960-10-24', 'sport'),
-       ('Sasha DiGiulian', 'The Boulder', '1992-10-23', 'sport');
+INSERT INTO climbers (full_name, nickname, birth_date, preferred_style, max_route_id)
+VALUES ('Alex Honnold', 'Free Soloist', '1985-08-17', 'trad', 3),
+       ('Adam Ondra', 'Silence Master', '1993-02-05', 'sport', 1),
+       ('Janja Garnbret', 'The GOAT', '1999-03-12', 'sport', NULL),
+       ('Conrad Anker', 'Alpine Legend', '1962-11-27', 'ice', 3),
+       ('Lynn Hill', 'The Trailblazer', '1961-01-03', 'trad', NULL),
+       ('Wolfgang Güllich', 'Action Directe', '1960-10-24', 'sport', 1),
+       ('Sasha DiGiulian', 'The Boulder', '1992-10-23', 'sport', 5);
 
 -- 2. Escuelas
 INSERT INTO schools (name, location, access_instructions, popularity)

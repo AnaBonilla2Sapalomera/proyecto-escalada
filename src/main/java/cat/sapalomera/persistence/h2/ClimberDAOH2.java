@@ -44,7 +44,8 @@ public class ClimberDAOH2 implements ClimberDAO {
                         FULL_NAME = :fullName,
                         NICKNAME = :nickname,
                         BIRTH_DATE = :birthDate,
-                        PREFERRED_STYLE = :preferredStyle
+                        PREFERRED_STYLE = :preferredStyle,
+                        MAX_ROUTE_ID = :maxRouteId
                     where ID = :id
                 """)
                 .bindBean(climber)
@@ -92,6 +93,18 @@ public class ClimberDAOH2 implements ClimberDAO {
                        or NICKNAME LIKE :query
                 """)
                 .bind("query", "%" + query + "%")
+                .mapToBean(Climber.class)
+                .list());
+    }
+
+    public List<Climber> findClimbersByMaxDifficulty(int difficultyValue) {
+        return jdbi.withHandle(handle -> handle.createQuery("""
+                    select c.*
+                    from CLIMBERS c
+                    join ROUTES r on c.MAX_ROUTE_ID = r.ID
+                    where r.DIFFICULTY_VALUE = :difficultyValue
+                """)
+                .bind("difficultyValue", difficultyValue)
                 .mapToBean(Climber.class)
                 .list());
     }

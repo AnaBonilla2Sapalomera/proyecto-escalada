@@ -26,9 +26,20 @@ public class ClimbersView extends AbstractView {
     public String showClimberSubMenu(Climber climber) {
         return showMenu("Opciones para " + climber.getNickname() + ":", List.of(
                 new MenuItem("show_data", "Mostrar datos del escalador"),
+                new MenuItem("set_max_route", "Establecer vía máxima"),
+                new MenuItem("find_peers", "Ver escaladores con mismo nivel máximo"),
                 new MenuItem("modify", "Modificar datos del escalador"),
                 new MenuItem("delete", "Eliminar este escalador"),
                 new MenuItem("back", "Volver")));
+    }
+
+    public Optional<Route> selectRoute(List<Route> routes) {
+        return selectEntityFromList(
+                routes,
+                "Selecciona una vía:",
+                "No hay vías disponibles.",
+                r -> "%s (%s)".formatted(r.getName(), r.getDifficulty()),
+                Route::getId);
     }
 
     public Climber showCreateClimberForm() {
@@ -53,6 +64,7 @@ public class ClimbersView extends AbstractView {
                 "Nombre de usuario",
                 "Fecha de nacimiento",
                 "Estilo favorito",
+                "Vía máxima ID"
         };
 
         table.printTable(
@@ -62,7 +74,8 @@ public class ClimbersView extends AbstractView {
                 Climber::getFullName,
                 Climber::getNickname,
                 Climber::getBirthDate,
-                Climber::getPreferredStyle);
+                Climber::getPreferredStyle,
+                Climber::getMaxRouteId);
     }
 
     public Optional<Climber> selectClimber(List<Climber> climbers) {
@@ -88,5 +101,7 @@ public class ClimbersView extends AbstractView {
         return askDeleteConfirmation(msg);
     }
 
-
+    public void notMaxRouteDefined() {
+        formUtils.showMessage("El escalador no ha superado ninguna vía.");
+    }
 }

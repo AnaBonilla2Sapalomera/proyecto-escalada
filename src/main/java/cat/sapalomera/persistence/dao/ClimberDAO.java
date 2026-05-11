@@ -6,4 +6,6 @@ import java.util.List;
 
 public interface ClimberDAO extends DAO<Climber, Long> {
     List<Climber> search(String query);
+
+    List<Climber> findClimbersByMaxDifficulty(int difficultyValue);
 }
