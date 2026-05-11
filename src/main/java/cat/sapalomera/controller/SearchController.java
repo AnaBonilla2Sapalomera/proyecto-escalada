@@ -23,6 +23,7 @@ public class SearchController {
                 case "search_sectors" -> searchSectors();
                 case "search_routes" -> searchRoutes();
                 case "search_routes_by_status" -> searchRoutesByStatus();
+                case "search_schools_with_restrictions" -> searchSchoolsWithRestrictions();
                 case "back" -> exit = true;
             }
         }
@@ -66,5 +67,10 @@ public class SearchController {
 
         var results = context.routeDao.findAllByStatus(status);
         new RoutesView(context.getTerminal()).listRoutes(results);
+    }
+
+    private void searchSchoolsWithRestrictions() {
+        var results = context.schoolDao.findAllWithActiveRestrictions();
+        new SchoolsView(context.getTerminal()).listSchools(results);
     }
 }
