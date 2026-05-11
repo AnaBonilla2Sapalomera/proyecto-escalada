@@ -111,7 +111,6 @@ public class SchoolsView extends AbstractView {
 
     }
 
-
     public boolean askDeleteConfirmation(boolean hasSectors) {
         var msg = "Estás seguro de querer eliminar esta escuela" + (hasSectors ? " y sus sectores relacioandos?" : "?");
         return askDeleteConfirmation(msg);
