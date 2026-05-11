@@ -94,7 +94,7 @@ public class SearchController {
         }
 
         var results = context.routeDao.findByDifficultyRange(min, max);
-        view.listRouteSearchResults(results);
+        new RoutesView(context.getTerminal()).listRoutes(results);
     }
 
     // Caso extra 3

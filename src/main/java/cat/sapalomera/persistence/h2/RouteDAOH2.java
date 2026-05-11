@@ -1,7 +1,6 @@
 package cat.sapalomera.persistence.h2;
 
 import cat.sapalomera.model.entity.Route;
-import cat.sapalomera.model.entity.RouteDifficultyRangeResult;
 import cat.sapalomera.model.entity.RouteLengthResult;
 import cat.sapalomera.model.enums.RouteStatus;
 import cat.sapalomera.persistence.dao.RouteDAO;
@@ -145,21 +144,15 @@ public class RouteDAOH2 implements RouteDAO {
     }
 
     @Override
-    public List<RouteDifficultyRangeResult> findByDifficultyRange(int minDifficulty, int maxDifficulty) {
+    public List<Route> findByDifficultyRange(int minDifficulty, int maxDifficulty) {
         return jdbi.withHandle(handle -> handle.createQuery("""
-                    select
-                        r.NAME as route_name,
-                        r.DIFFICULTY as difficulty,
-                        s.NAME as sector_name,
-                        sch.NAME as school_name
-                    from ROUTES r
-                    join SECTORS s on r.SECTOR_ID = s.ID
-                    join SCHOOLS sch on s.SCHOOL_ID = sch.ID
-                    where r.DIFFICULTY_VALUE >= :minDifficultyValue and r.DIFFICULTY_VALUE <= :maxDifficultyValue
+                    select *
+                    from ROUTES
+                    where DIFFICULTY_VALUE >= :minDifficultyValue and DIFFICULTY_VALUE <= :maxDifficultyValue
                 """)
                 .bind("minDifficultyValue", minDifficulty)
                 .bind("maxDifficultyValue", maxDifficulty)
-                .mapToBean(RouteDifficultyRangeResult.class)
+                .mapToBean(Route.class)
                 .list());
     }
 

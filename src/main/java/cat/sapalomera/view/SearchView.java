@@ -1,6 +1,5 @@
 package cat.sapalomera.view;
 
-import cat.sapalomera.model.entity.RouteDifficultyRangeResult;
 import cat.sapalomera.model.entity.SchoolRestrictionResult;
 import cat.sapalomera.model.enums.RouteStatus;
 import cat.sapalomera.util.ConsoleTable;
@@ -62,24 +61,6 @@ public class SearchView extends AbstractView {
 
     public void showInvalidMinMaxDifficulty() {
         formUtils.showMessage("La dificultad mínima no puede superar a la máxima.");
-    }
-
-    public void listRouteSearchResults(List<RouteDifficultyRangeResult> results) {
-        if (results.isEmpty()) {
-            formUtils.showMessage("No se encontraron vías en este rango de dificultad.");
-            return;
-        }
-
-        var table = new ConsoleTable(terminal);
-        var headers = new String[] { "Vía", "Dificultad", "Sector", "Escuela" };
-
-        table.printTable(
-                headers,
-                results,
-                RouteDifficultyRangeResult::getRouteName,
-                RouteDifficultyRangeResult::getDifficulty,
-                RouteDifficultyRangeResult::getSectorName,
-                RouteDifficultyRangeResult::getSchoolName);
     }
 
     public void listSchoolRestrictions(List<SchoolRestrictionResult> results) {
