@@ -4,6 +4,7 @@ import cat.sapalomera.config.AppContext;
 import cat.sapalomera.model.entity.School;
 import cat.sapalomera.view.RoutesView;
 import cat.sapalomera.view.SchoolsView;
+import org.jline.reader.UserInterruptException;
 
 public class SchoolManagerController {
     private final AppContext context;
@@ -28,8 +29,12 @@ public class SchoolManagerController {
                     new RoutesView(context.getTerminal()).listRoutes(routes);
                 }
                 case "modify" -> {
-                    var schoolModified = view.showModifySchoolForm(school);
-                    context.schoolDao.update(schoolModified);
+                    try {
+                        var schoolModified = view.showModifySchoolForm(school);
+                        context.schoolDao.update(schoolModified);
+                    } catch (UserInterruptException e) {
+                        view.showFormCancelledMessage();
+                    }
                 }
                 case "delete" -> {
                     var confirmation = view.askDeleteConfirmation();
