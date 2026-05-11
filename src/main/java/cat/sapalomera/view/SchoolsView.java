@@ -109,12 +109,13 @@ public class SchoolsView extends AbstractView {
         }
 
         var table = new ConsoleTable(terminal);
-        var headers = new String[] { "Vía", "Longitud Total" };
+        var headers = new String[] { "Vía", "Longitud Total", "Sector" };
 
         table.printTable(
                 headers,
                 results,
                 RouteLengthResult::getRouteName,
-                r -> String.format("%.2f m", r.getTotalLength()));
+                r -> String.format("%.2f m", r.getTotalLength()),
+                RouteLengthResult::getSectorName);
     }
 }

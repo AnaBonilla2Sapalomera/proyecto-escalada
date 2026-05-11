@@ -168,12 +168,13 @@ public class RouteDAOH2 implements RouteDAO {
         return jdbi.withHandle(handle -> handle.createQuery("""
                     select
                         r.NAME as route_name,
-                        SUM(rp.LENGTH) as total_length
+                        SUM(rp.LENGTH) as total_length,
+                        s.NAME as sector_name
                     from ROUTES r
                     join ROUTE_PITCH rp on r.ID = rp.ROUTE_ID
                     join SECTORS s on r.SECTOR_ID = s.ID
                     where s.SCHOOL_ID = :schoolId
-                    group by r.ID, r.NAME
+                    group by r.ID, r.NAME, s.NAME
                     order by total_length desc
                 """)
                 .bind("schoolId", schoolId)
