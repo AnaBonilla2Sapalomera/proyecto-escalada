@@ -26,7 +26,6 @@ public class SchoolForm {
                 name,
                 location,
                 accessInstructions,
-                popularity
-        );
+                popularity);
     }
 }

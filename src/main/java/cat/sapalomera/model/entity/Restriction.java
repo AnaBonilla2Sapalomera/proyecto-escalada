@@ -20,11 +20,11 @@ public class Restriction {
     }
 
     public Restriction(long id,
-                       @NotNull String description,
-                       @NotNull LocalDate startDate,
-                       @NotNull LocalDate endDate,
-                       @Nullable Long sectorId,
-                       @Nullable Long routeId) {
+            @NotNull String description,
+            @NotNull LocalDate startDate,
+            @NotNull LocalDate endDate,
+            @Nullable Long sectorId,
+            @Nullable Long routeId) {
         this.id = id;
         this.description = description;
         this.startDate = startDate;

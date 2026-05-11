@@ -31,7 +31,7 @@ public class RouteForm {
                 ? formUtils.askListOptions("Tipo de vía: ", routeTypes)
                 : RouteType.ICE;
 
-        var difficultyValidator = new RouteDifficultyInputValidator(routeType);
+        var difficultyValidator = new RouteDifficultyInputValidator(routeType == RouteType.ICE);
         var difficulty = formUtils.askWithValidator(difficultyValidator, "Dificultad: ");
 
         var statusTypes = List.of(RouteStatus.values());
@@ -44,17 +44,17 @@ public class RouteForm {
 
         var creatorMap = climbers.stream().collect(Collectors.toMap(
                 Climber::getId,
-                Climber::getNickname
-        ));
+                Climber::getNickname));
         var creatorId = formUtils.askOptions("Creador: ", creatorMap);
 
         var numberOfPitches = routeType == RouteType.SPORT
                 ? 1
-                : formUtils.askPositiveInt("Número de largos: ");
+                : formUtils.askInteger("Número de largos: ", 1);
 
         var routePitches = showRoutePitchesForm(numberOfPitches, routeType);
 
-        return new Route(0, name, routeType, difficulty, status, reopeningDate, sector.getId(), creatorId, routePitches);
+        return new Route(0, name, routeType, difficulty, status, reopeningDate, sector.getId(), creatorId,
+                routePitches);
     }
 
     private List<RoutePitch> showRoutePitchesForm(int quantity, RouteType routeType) {
@@ -80,8 +80,7 @@ public class RouteForm {
                     orientation,
                     anchor,
                     rockType,
-                    0
-            ));
+                    0));
         }
         return list;
     }
@@ -90,7 +89,8 @@ public class RouteForm {
         return switch (routeType) {
             case SPORT -> List.of("Spits", "Parabolts", "Químicos");
             case TRAD ->
-                    List.of("Friends", "Tascones", "Bagas", "Pitones", "Tricams", "Big Bros", "Spits", "Parabolts", "Químicos");
+                List.of("Friends", "Tascones", "Bagas", "Pitones", "Tricams", "Big Bros", "Spits", "Parabolts",
+                        "Químicos");
             case ICE -> List.of("Friends", "Tascones", "Bagas", "Pitones", "Tricams", "Big Bros");
         };
     }
