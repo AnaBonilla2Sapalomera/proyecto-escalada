@@ -32,7 +32,6 @@ public class RouteManagerController {
                     try {
                         var restriction = view.showCreateRestrictionForm(route);
                         context.restrictionDao.save(restriction);
-
                     } catch (UserInterruptException e) {
                         view.showFormCancelledMessage();
                     }

@@ -43,8 +43,12 @@ public class SectorManagerController {
                     }
                 }
                 case "modify" -> {
-                    var sectorModified = view.showModifySectorForm(sector.getSchoolId(), sector);
-                    context.sectorDao.update(sectorModified);
+                    try {
+                        var sectorModified = view.showModifySectorForm(sector.getSchoolId(), sector);
+                        context.sectorDao.update(sectorModified);
+                    } catch (UserInterruptException e) {
+                        view.showFormCancelledMessage();
+                    }
                 }
                 case "delete" -> {
                     var confirmation = view.askDeleteConfirmation();

@@ -35,7 +35,6 @@ public class SearchView extends AbstractView {
         try {
             var result = formUtils.askString(message);
             return Optional.of(result);
-
         } catch (UserInterruptException e) {
             return Optional.empty();
         }
