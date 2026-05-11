@@ -25,6 +25,10 @@ public class RouteManagerController {
 
             switch (option) {
                 case "show_data" -> view.listRoutes(List.of(route));
+                case "show_pitches" -> {
+                    var pitches = context.routePitchDao.findAllByRoute(route.getId());
+                    view.listPitches(pitches);
+                }
                 case "view_restrictions" -> {
                     var routeRestrictions = context.restrictionDao.findAllByRoute(route.getId());
                     var sectorRestrictions = context.restrictionDao.findAllBySector(route.getSectorId());

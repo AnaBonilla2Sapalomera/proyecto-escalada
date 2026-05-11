@@ -30,12 +30,39 @@ public class RoutesView extends AbstractView {
     public String showRouteSubMenu(Route route) {
         return showMenu("Opciones para " + route.getName() + ":", List.of(
                 new MenuItem("show_data", "Mostrar datos de la vía"),
+                new MenuItem("show_pitches", "Ver largos de la vía"),
                 new MenuItem("view_restrictions", "Ver restricciones vigentes"),
                 new MenuItem("add_restriction", "Añadir restricción temporal"),
                 new MenuItem("delete_restriction", "Eliminar restricción"),
                 new MenuItem("modify", "Modificar datos de la vía"),
                 new MenuItem("delete", "Eliminar esta vía"),
                 new MenuItem("back", "Volver")));
+    }
+
+    public void listPitches(List<cat.sapalomera.model.entity.RoutePitch> pitches) {
+        if (pitches.isEmpty()) {
+            formUtils.showMessage("No se han encontrado largos para esta vía.");
+            return;
+        }
+
+        var table = new ConsoleTable(terminal);
+
+        var headers = new String[] {
+                "Índice",
+                "Longitud",
+                "Orientación",
+                "Anclaje",
+                "Tipo de roca"
+        };
+
+        table.printTable(
+                headers,
+                pitches,
+                cat.sapalomera.model.entity.RoutePitch::getPitchIndex,
+                p -> String.format("%.2f m", p.getLength()),
+                cat.sapalomera.model.entity.RoutePitch::getOrientation,
+                cat.sapalomera.model.entity.RoutePitch::getAnchor,
+                cat.sapalomera.model.entity.RoutePitch::getRockType);
     }
 
     public Optional<Restriction> selectRestriction(List<Restriction> restrictions) {

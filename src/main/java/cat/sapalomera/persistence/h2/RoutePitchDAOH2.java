@@ -88,4 +88,17 @@ public class RoutePitchDAOH2 implements RoutePitchDAO {
                 .mapToBean(RoutePitch.class)
                 .list());
     }
+
+    @Override
+    public List<RoutePitch> findAllByRoute(long routeId) {
+        return jdbi.withHandle(handle -> handle.createQuery("""
+                    select *
+                    from ROUTE_PITCH
+                    where ROUTE_ID = :routeId
+                    order by PITCH_INDEX
+                """)
+                .bind("routeId", routeId)
+                .mapToBean(RoutePitch.class)
+                .list());
+    }
 }
