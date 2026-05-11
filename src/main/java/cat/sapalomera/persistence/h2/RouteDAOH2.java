@@ -1,5 +1,6 @@
 package cat.sapalomera.persistence.h2;
 
+import cat.sapalomera.model.entity.Climber;
 import cat.sapalomera.model.entity.Route;
 import cat.sapalomera.model.entity.RouteDifficultyRangeResult;
 import cat.sapalomera.model.enums.RouteStatus;
@@ -175,5 +176,19 @@ public class RouteDAOH2 implements RouteDAO {
                 .bind("since", since)
                 .mapToBean(Route.class)
                 .list());
+    }
+
+    @Override
+    public List<Route> findAllFutureRoutes() {
+        return jdbi.withHandle(handle ->
+                handle.createQuery("""
+                select r.* 
+                from ROUTES r 
+                join SECTORS s on s.ID = r.SECTOR_ID 
+                where r.STATUS != 'suitable' and r.REOPENING_DATE > CURRENT_DATE
+                """)
+                        .mapToBean(Route.class)
+                        .list()
+        );
     }
 }

@@ -1,5 +1,6 @@
 package cat.sapalomera.persistence.dao;
 
+import cat.sapalomera.model.entity.Climber;
 import cat.sapalomera.model.entity.Route;
 import cat.sapalomera.model.entity.RouteDifficultyRangeResult;
 import cat.sapalomera.model.enums.RouteStatus;
@@ -19,4 +20,6 @@ public interface RouteDAO extends DAO<Route, Long> {
     List<RouteDifficultyRangeResult> findByDifficultyRange(int minDifficulty, int maxDifficulty);
 
     List<Route> findRecentlySuitable(LocalDate since);
+
+    List<Route> findAllFutureRoutes();
 }
