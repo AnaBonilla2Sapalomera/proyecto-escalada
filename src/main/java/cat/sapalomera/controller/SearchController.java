@@ -1,6 +1,7 @@
 package cat.sapalomera.controller;
 
 import cat.sapalomera.config.AppContext;
+import cat.sapalomera.model.entity.Route;
 import cat.sapalomera.view.*;
 
 import java.time.LocalDate;
@@ -94,7 +95,9 @@ public class SearchController {
         }
 
         var results = context.routeDao.findByDifficultyRange(min, max);
-        new RoutesView(context.getTerminal()).listRoutes(results);
+
+        view.selectRoute(results, r -> "%s (%s)".formatted(r.getName(), r.getDifficulty()))
+                .ifPresent(route -> new RouteManagerController(context, route).showSubMenu());
     }
 
     // Caso extra 3
@@ -102,7 +105,9 @@ public class SearchController {
         var status = view.askRouteStatus();
 
         var results = context.routeDao.findAllByStatus(status);
-        new RoutesView(context.getTerminal()).listRoutes(results);
+
+        view.selectRoute(results, Route::getName)
+                .ifPresent(route -> new RouteManagerController(context, route).showSubMenu());
     }
 
     // Caso extra 4

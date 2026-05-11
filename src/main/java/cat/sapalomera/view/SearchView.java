@@ -1,5 +1,6 @@
 package cat.sapalomera.view;
 
+import cat.sapalomera.model.entity.Route;
 import cat.sapalomera.model.entity.SchoolRestrictionResult;
 import cat.sapalomera.model.enums.RouteStatus;
 import cat.sapalomera.util.ConsoleTable;
@@ -10,6 +11,7 @@ import org.jline.terminal.Terminal;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Function;
 
 public class SearchView extends AbstractView {
 
@@ -38,6 +40,15 @@ public class SearchView extends AbstractView {
         } catch (UserInterruptException e) {
             return Optional.empty();
         }
+    }
+
+    public Optional<Route> selectRoute(List<Route> routes, Function<Route, String> routeNameFunction) {
+        return selectEntityFromList(
+                routes,
+                "Selecciona una vía:",
+                "Ninguna vía para seleccionar.",
+                routeNameFunction,
+                Route::getId);
     }
 
     public RouteStatus askRouteStatus() {
@@ -71,7 +82,7 @@ public class SearchView extends AbstractView {
 
         var table = new ConsoleTable(terminal);
 
-        var headers = new String[] {
+        var headers = new String[]{
                 "Escuela",
                 "Restricción",
                 "Inicio",
