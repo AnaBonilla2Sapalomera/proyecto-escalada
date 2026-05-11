@@ -20,6 +20,7 @@ public class SearchView extends AbstractView {
                 new MenuItem("search_sectors", "Buscar sectores"),
                 new MenuItem("search_routes", "Buscar vías"),
                 new MenuItem("search_routes_by_status", "Buscar vías por estado"),
+                new MenuItem("search_sectors_by_min_routes", "Buscar sectores por mínimo de vías disponibles"),
                 new MenuItem("back", "Volver")
         ));
     }
@@ -37,5 +38,9 @@ public class SearchView extends AbstractView {
     public RouteStatus askRouteStatus() {
         var statuses = List.of(RouteStatus.values());
         return formUtils.askListOptions("Estado de la via:", statuses);
+    }
+
+    public int askMinRoutes() {
+        return formUtils.askInteger("Número mínimo de vías: ", 0);
     }
 }

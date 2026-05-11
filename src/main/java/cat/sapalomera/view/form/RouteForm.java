@@ -50,7 +50,7 @@ public class RouteForm {
 
         var numberOfPitches = routeType == RouteType.SPORT
                 ? 1
-                : formUtils.askPositiveInt("Número de largos: ");
+                : formUtils.askInteger("Número de largos: ", 1);
 
         var routePitches = showRoutePitchesForm(numberOfPitches, routeType);
 

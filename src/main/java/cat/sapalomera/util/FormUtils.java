@@ -69,20 +69,20 @@ public class FormUtils {
         }
     }
 
-    public int askPositiveInt(String message) {
+    public int askInteger(String message, @Nullable Integer minInclusive) {
         while (true) {
             try {
                 var input = askString(message);
-                var result = Integer.parseInt(input);
+                var value = Integer.parseInt(input);
 
-                if (result <= 0) {
+                if (minInclusive != null && value < minInclusive) {
                     reader.printAbove(
-                            CROSS_MARK + " El valor debe ser positivo."
+                            CROSS_MARK + " El número debe ser mayor o igual a " + minInclusive
                     );
                     continue;
                 }
 
-                return result;
+                return value;
             } catch (NumberFormatException e) {
                 reader.printAbove(
                         CROSS_MARK + " Número inválido. Inténtalo de nuevo."

@@ -23,6 +23,7 @@ public class SearchController {
                 case "search_sectors" -> searchSectors();
                 case "search_routes" -> searchRoutes();
                 case "search_routes_by_status" -> searchRoutesByStatus();
+                case "search_sectors_by_min_routes" -> searchSectorsByMinRoutes();
                 case "back" -> exit = true;
             }
         }
@@ -66,5 +67,11 @@ public class SearchController {
 
         var results = context.routeDao.findAllByStatus(status);
         new RoutesView(context.getTerminal()).listRoutes(results);
+    }
+
+    private void searchSectorsByMinRoutes() {
+        var minRoutes = view.askMinRoutes();
+        var results = context.sectorDao.findWithMinAvailableRoutes(minRoutes);
+        new SectorsView(context.getTerminal()).listSectors(results);
     }
 }
