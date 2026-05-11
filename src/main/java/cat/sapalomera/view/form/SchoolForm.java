@@ -13,7 +13,7 @@ public class SchoolForm {
         this.formUtils = formUtils;
     }
 
-    public School show() {
+    public School create() {
         var name = formUtils.askStringRequired("Nombre de la escuela: ");
         var location = formUtils.askStringRequired("Localización de la escuela: ");
         var accessInstructions = formUtils.askStringRequired("Instrucciones de acceso: ");

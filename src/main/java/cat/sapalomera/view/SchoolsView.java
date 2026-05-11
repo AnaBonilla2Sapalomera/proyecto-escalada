@@ -32,7 +32,7 @@ public class SchoolsView extends AbstractView {
     }
 
     public School showCreateSchoolForm() {
-        return new SchoolForm(formUtils).show();
+        return new SchoolForm(formUtils).create();
     }
 
     public School showModifySchoolForm(School school){
