@@ -20,6 +20,7 @@ public class SearchView extends AbstractView {
                 new MenuItem("search_sectors", "Buscar sectores"),
                 new MenuItem("search_routes", "Buscar vías"),
                 new MenuItem("search_routes_by_status", "Buscar vías por estado"),
+                new MenuItem("search_recently_suitable", "Vías que han pasado a apta recientemente"),
                 new MenuItem("back", "Volver")
         ));
     }

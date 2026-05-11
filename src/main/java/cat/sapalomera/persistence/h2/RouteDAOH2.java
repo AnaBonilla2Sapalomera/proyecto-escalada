@@ -5,6 +5,7 @@ import cat.sapalomera.model.enums.RouteStatus;
 import cat.sapalomera.persistence.dao.RouteDAO;
 import org.jdbi.v3.core.Jdbi;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -154,6 +155,21 @@ public class RouteDAOH2 implements RouteDAO {
                 where CREATOR_ID = :creatorId
             """)
             .bind("creatorId", climberId)
+            .mapToBean(Route.class)
+            .list()
+        );
+    }
+
+    @Override
+    public List<Route> findRecentlySuitable(LocalDate since) {
+        return jdbi.withHandle(handle ->
+            handle.createQuery("""
+                select distinct r.*
+                from ROUTES r
+                where r.STATUS = 'suitable'
+                    and r.REOPENING_DATE between :since and CURRENT_DATE
+            """)
+            .bind("since", since)
             .mapToBean(Route.class)
             .list()
         );

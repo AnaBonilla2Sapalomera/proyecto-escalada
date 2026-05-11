@@ -3,6 +3,7 @@ package cat.sapalomera.persistence.dao;
 import cat.sapalomera.model.entity.Route;
 import cat.sapalomera.model.enums.RouteStatus;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface RouteDAO extends DAO<Route, Long> {
@@ -13,4 +14,6 @@ public interface RouteDAO extends DAO<Route, Long> {
     List<Route> findAllBySector(Long sectorId);
 
     List<Route> findAllByCreator(Long climberId);
+
+    List<Route> findRecentlySuitable(LocalDate since);
 }

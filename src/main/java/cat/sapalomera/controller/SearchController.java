@@ -3,6 +3,8 @@ package cat.sapalomera.controller;
 import cat.sapalomera.config.AppContext;
 import cat.sapalomera.view.*;
 
+import java.time.LocalDate;
+
 public class SearchController {
     private final AppContext context;
     private final SearchView view;
@@ -23,6 +25,7 @@ public class SearchController {
                 case "search_sectors" -> searchSectors();
                 case "search_routes" -> searchRoutes();
                 case "search_routes_by_status" -> searchRoutesByStatus();
+                case "search_recently_suitable" -> searchRecentlySuitable();
                 case "back" -> exit = true;
             }
         }
@@ -65,6 +68,12 @@ public class SearchController {
         var status = view.askRouteStatus();
 
         var results = context.routeDao.findAllByStatus(status);
+        new RoutesView(context.getTerminal()).listRoutes(results);
+    }
+
+    private void searchRecentlySuitable() {
+        var since = LocalDate.now().minusDays(7);
+        var results = context.routeDao.findRecentlySuitable(since);
         new RoutesView(context.getTerminal()).listRoutes(results);
     }
 }
