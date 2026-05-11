@@ -45,8 +45,7 @@ public class RouteManagerController {
                 }
                 case "modify" -> {
                     try {
-                        var sector = context.sectorDao.findById(route.getSectorId()).orElseThrow();
-                        var routeModified = view.showModifyRouteForm(route, sector);
+                        var routeModified = view.showModifyRouteForm(route, route.getSectorId());
                         context.routeDao.update(routeModified);
                     } catch (UserInterruptException e) {
                         view.showFormCancelledMessage();

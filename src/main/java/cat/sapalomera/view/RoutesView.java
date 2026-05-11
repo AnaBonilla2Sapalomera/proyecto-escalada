@@ -100,8 +100,8 @@ public class RoutesView extends AbstractView {
         return new RouteForm(formUtils).create(sector, climbers);
     }
 
-    public Route showModifyRouteForm(Route route, Sector sector) {
-        return new RouteForm(formUtils).modify(route, sector);
+    public Route showModifyRouteForm(Route route, long sectorId) {
+        return new RouteForm(formUtils).modify(route, sectorId);
     }
 
     public Restriction showCreateRestrictionForm(Route route) {

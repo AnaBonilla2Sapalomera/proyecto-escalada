@@ -58,7 +58,7 @@ public class RouteForm {
     }
 
     // permite editar el nombre, dificultad, estado y fecha de reapertura
-    public Route modify(Route route, Sector sector) {
+    public Route modify(Route route, long sectorId) {
         var name = formUtils.askStringOrDefault("Nombre de la vía: ", route.getName());
 
         var difficultyValidator = new RouteDifficultyInputValidator(route.getRouteType() == RouteType.ICE);
@@ -73,7 +73,7 @@ public class RouteForm {
                 .map(s -> formUtils.askDate("Fecha de reapertura: [" + route.getReopeningDate() + "]"))
                 .orElse(null);
 
-        return new Route(route.getId(), name, route.getRouteType(), difficulty, status, reopeningDate, sector.getId(),
+        return new Route(route.getId(), name, route.getRouteType(), difficulty, status, reopeningDate, sectorId,
                 route.getCreatorId(), route.getRoutePitches());
     }
 
