@@ -5,6 +5,8 @@ import cat.sapalomera.model.entity.Route;
 import cat.sapalomera.view.RoutesView;
 import org.jline.reader.UserInterruptException;
 
+import java.util.List;
+
 public class RouteManagerController {
     private final AppContext context;
     private final RoutesView view;
@@ -22,6 +24,7 @@ public class RouteManagerController {
             var option = view.showRouteSubMenu(route);
 
             switch (option) {
+                case "show_data" -> view.listRoutes(List.of(route));
                 case "view_restrictions" -> {
                     var routeRestrictions = context.restrictionDao.findAllByRoute(route.getId());
                     var sectorRestrictions = context.restrictionDao.findAllBySector(route.getSectorId());

@@ -5,6 +5,8 @@ import cat.sapalomera.model.entity.Climber;
 import cat.sapalomera.view.ClimbersView;
 import org.jline.reader.UserInterruptException;
 
+import java.util.List;
+
 public class ClimberManagerController {
     private final AppContext context;
     private final ClimbersView view;
@@ -22,6 +24,7 @@ public class ClimberManagerController {
             var option = view.showClimberSubMenu(climber);
 
             switch (option) {
+                case "show_data" -> view.listClimbers(List.of(climber));
                 case "modify" -> {
                     try {
                         var climberModified = view.showModifyClimberForm(climber);

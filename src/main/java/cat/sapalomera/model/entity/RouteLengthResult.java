@@ -10,4 +10,5 @@ import lombok.NoArgsConstructor;
 public class RouteLengthResult {
     private String routeName;
     private double totalLength;
+    private String sectorName;
 }

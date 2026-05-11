@@ -25,6 +25,7 @@ public class ClimbersView extends AbstractView {
 
     public String showClimberSubMenu(Climber climber) {
         return showMenu("Opciones para " + climber.getNickname() + ":", List.of(
+                new MenuItem("show_data", "Mostrar datos del escalador"),
                 new MenuItem("modify", "Modificar datos del escalador"),
                 new MenuItem("delete", "Eliminar este escalador"),
                 new MenuItem("back", "Volver")));

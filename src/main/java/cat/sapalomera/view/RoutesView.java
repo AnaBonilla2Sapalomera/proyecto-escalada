@@ -29,6 +29,7 @@ public class RoutesView extends AbstractView {
 
     public String showRouteSubMenu(Route route) {
         return showMenu("Opciones para " + route.getName() + ":", List.of(
+                new MenuItem("show_data", "Mostrar datos de la vía"),
                 new MenuItem("view_restrictions", "Ver restricciones vigentes"),
                 new MenuItem("add_restriction", "Añadir restricción temporal"),
                 new MenuItem("delete_restriction", "Eliminar restricción"),

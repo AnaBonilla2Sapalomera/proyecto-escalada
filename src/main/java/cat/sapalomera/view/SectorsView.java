@@ -28,6 +28,7 @@ public class SectorsView extends AbstractView {
 
     public String showSectorSubMenu(Sector sector) {
         return showMenu("Opciones para " + sector.getName() + ":", List.of(
+                new MenuItem("show_data", "Mostrar datos del sector"),
                 new MenuItem("manage_routes", "Gestionar vías"),
                 new MenuItem("view_restrictions", "Ver restricciones vigentes"),
                 new MenuItem("add_restriction", "Añadir restricción temporal"),

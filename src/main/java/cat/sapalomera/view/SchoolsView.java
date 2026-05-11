@@ -27,6 +27,7 @@ public class SchoolsView extends AbstractView {
 
     public String showSchoolSubMenu(School school) {
         return showMenu("Opciones para " + school.getName() + ":", List.of(
+                new MenuItem("show_data", "Mostrar datos de la escuela"),
                 new MenuItem("manage_sectors", "Gestionar sectores"),
                 new MenuItem("show_future_routes", "Ver próximas aperturas de vías"),
                 new MenuItem("search_longest_routes", "Ver vías más largas"),

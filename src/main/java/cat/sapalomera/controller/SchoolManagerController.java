@@ -6,6 +6,8 @@ import cat.sapalomera.view.RoutesView;
 import cat.sapalomera.view.SchoolsView;
 import org.jline.reader.UserInterruptException;
 
+import java.util.List;
+
 public class SchoolManagerController {
     private final AppContext context;
     private final SchoolsView view;
@@ -23,6 +25,7 @@ public class SchoolManagerController {
             var option = view.showSchoolSubMenu(school);
 
             switch (option) {
+                case "show_data" -> view.listSchools(List.of(school));
                 case "manage_sectors" -> new SectorsController(context, school).showSubMenu();
                 case "show_future_routes" -> {
                     var routes = context.routeDao.findAllFutureRoutes();

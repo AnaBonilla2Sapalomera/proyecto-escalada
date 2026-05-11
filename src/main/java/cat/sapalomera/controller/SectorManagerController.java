@@ -5,6 +5,8 @@ import cat.sapalomera.model.entity.Sector;
 import cat.sapalomera.view.SectorsView;
 import org.jline.reader.UserInterruptException;
 
+import java.util.List;
+
 public class SectorManagerController {
     private final AppContext context;
     private final SectorsView view;
@@ -22,6 +24,7 @@ public class SectorManagerController {
             var option = view.showSectorSubMenu(sector);
 
             switch (option) {
+                case "show_data" -> view.listSectors(List.of(sector));
                 case "manage_routes" -> new RoutesController(context, sector).showSubMenu();
                 case "view_restrictions" -> {
                     var restrictions = context.restrictionDao.findAllBySector(sector.getId());
