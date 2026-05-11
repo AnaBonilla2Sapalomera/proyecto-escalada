@@ -31,7 +31,7 @@ public class RouteForm {
                 ? formUtils.askListOptions("Tipo de vía: ", routeTypes)
                 : RouteType.ICE;
 
-        var difficultyValidator = new RouteDifficultyInputValidator(routeType);
+        var difficultyValidator = new RouteDifficultyInputValidator(routeType == RouteType.ICE);
         var difficulty = formUtils.askWithValidator(difficultyValidator, "Dificultad: ");
 
         var statusTypes = List.of(RouteStatus.values());

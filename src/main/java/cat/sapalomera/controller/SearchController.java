@@ -22,7 +22,9 @@ public class SearchController {
                 case "search_schools" -> searchSchools();
                 case "search_sectors" -> searchSectors();
                 case "search_routes" -> searchRoutes();
+                case "search_routes_by_difficulty" -> searchRoutesByDifficulty();
                 case "search_routes_by_status" -> searchRoutesByStatus();
+                case "search_schools_with_restrictions" -> searchSchoolsWithRestrictions();
                 case "search_sectors_by_min_routes" -> searchSectorsByMinRoutes();
                 case "back" -> exit = true;
             }
@@ -31,7 +33,8 @@ public class SearchController {
 
     private void searchClimbers() {
         var query = view.getSearchQuery("Buscar escalador: ");
-        if (query.isEmpty()) return;
+        if (query.isEmpty())
+            return;
 
         var results = context.climberDao.search(query.get());
         new ClimbersView(context.getTerminal()).listClimbers(results);
@@ -39,7 +42,8 @@ public class SearchController {
 
     private void searchSchools() {
         var query = view.getSearchQuery("Buscar escuela: ");
-        if (query.isEmpty()) return;
+        if (query.isEmpty())
+            return;
 
         var results = context.schoolDao.search(query.get());
         new SchoolsView(context.getTerminal()).listSchools(results);
@@ -47,7 +51,8 @@ public class SearchController {
 
     private void searchSectors() {
         var query = view.getSearchQuery("Buscar sector: ");
-        if (query.isEmpty()) return;
+        if (query.isEmpty())
+            return;
 
         var results = context.sectorDao.search(query.get());
         new SectorsView(context.getTerminal()).listSectors(results);
@@ -55,7 +60,8 @@ public class SearchController {
 
     private void searchRoutes() {
         var query = view.getSearchQuery("Buscar vía: ");
-        if (query.isEmpty()) return;
+        if (query.isEmpty())
+            return;
 
         var results = context.routeDao.search(query.get());
         new RoutesView(context.getTerminal()).listRoutes(results);
@@ -67,6 +73,25 @@ public class SearchController {
 
         var results = context.routeDao.findAllByStatus(status);
         new RoutesView(context.getTerminal()).listRoutes(results);
+    }
+
+    private void searchRoutesByDifficulty() {
+        var min = view.askMinDifficulty();
+        var max = view.askMaxDifficulty();
+
+        while (min > max) {
+            view.showInvalidMinMaxDifficulty();
+            min = view.askMinDifficulty();
+            max = view.askMaxDifficulty();
+        }
+
+        var results = context.routeDao.findByDifficultyRange(min, max);
+        view.listRouteSearchResults(results);
+    }
+
+    private void searchSchoolsWithRestrictions() {
+        var results = context.schoolDao.findAllWithActiveRestrictions();
+        new SchoolsView(context.getTerminal()).listSchools(results);
     }
 
     private void searchSectorsByMinRoutes() {
