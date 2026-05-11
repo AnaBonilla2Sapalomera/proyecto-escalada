@@ -1,0 +1,31 @@
+package cat.sapalomera.view.form;
+
+import cat.sapalomera.model.entity.School;
+import cat.sapalomera.model.enums.Popularity;
+import cat.sapalomera.util.FormUtils;
+
+import java.util.List;
+
+public class SchoolForm {
+    private final FormUtils formUtils;
+
+    public SchoolForm(FormUtils formUtils) {
+        this.formUtils = formUtils;
+    }
+
+    public School show() {
+        var name = formUtils.askStringRequired("Nombre de la escuela: ");
+        var location = formUtils.askStringRequired("Localización de la escuela: ");
+        var accessInstructions = formUtils.askStringRequired("Instrucciones de acceso: ");
+
+        var rankPopularity = List.of(Popularity.HIGH, Popularity.MEDIUM, Popularity.LOW);
+        var popularity = formUtils.askListOptions("Introduce la popularidad: ", rankPopularity);
+
+        return new School(
+                0,
+                name,
+                location,
+                accessInstructions,
+                popularity);
+    }
+}

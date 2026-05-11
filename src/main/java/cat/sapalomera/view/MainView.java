@@ -1,34 +1,20 @@
 package cat.sapalomera.view;
 
-import org.jline.prompt.PrompterFactory;
 import org.jline.terminal.Terminal;
 
-import java.util.Collections;
+import java.util.List;
 
-public class MainView {
-    private final Terminal terminal;
+public class MainView extends AbstractView {
 
     public MainView(Terminal terminal) {
-        this.terminal = terminal;
+        super(terminal);
     }
 
     public String showMainMenu() {
-        var prompter = PrompterFactory.create(terminal);
-        var builder = prompter.newBuilder();
-
-        builder.createListPrompt()
-                .name("option").message("Selecciona una opción:")
-                .newItem("manage_schools").text("Gestión de escuelas").add()
-                .newItem("manage_climbers").text("Gestión de escaladores").add()
-                .newItem("search_menu").text("Búsqueda").add()
-                .newItem("exit").text("Salir").add()
-                .addPrompt();
-
-        try {
-            var result = prompter.prompt(Collections.emptyList(), builder.build());
-            return result.get("option").getDisplayResult();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        return showMenu("Selecciona una opción:", List.of(
+                new MenuItem("manage_schools", "Gestión de escuelas"),
+                new MenuItem("manage_climbers", "Gestión de escaladores"),
+                new MenuItem("search_menu", "Búsqueda global"),
+                new MenuItem("exit", "Salir")));
     }
 }

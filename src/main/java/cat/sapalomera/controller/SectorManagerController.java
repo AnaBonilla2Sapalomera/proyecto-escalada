@@ -1,0 +1,59 @@
+package cat.sapalomera.controller;
+
+import cat.sapalomera.config.AppContext;
+import cat.sapalomera.model.entity.Sector;
+import cat.sapalomera.view.SectorsView;
+import org.jline.reader.UserInterruptException;
+
+public class SectorManagerController {
+    private final AppContext context;
+    private final SectorsView view;
+    private final Sector sector;
+
+    public SectorManagerController(AppContext context, Sector sector) {
+        this.context = context;
+        this.view = new SectorsView(context.getTerminal());
+        this.sector = sector;
+    }
+
+    public void showSubMenu() {
+        var exit = false;
+        while (!exit) {
+            var option = view.showSectorSubMenu(sector);
+
+            switch (option) {
+                case "manage_routes" -> new RoutesController(context, sector).showSubMenu();
+                case "view_restrictions" -> {
+                    var restrictions = context.restrictionDao.findAllBySector(sector.getId());
+                    view.listRestrictions(restrictions);
+                }
+                case "add_restriction" -> {
+                    try {
+                        var restriction = view.showCreateRestrictionForm(sector);
+                        context.restrictionDao.save(restriction);
+                    } catch (UserInterruptException e) {
+                        view.showFormCancelledMessage();
+                    }
+                }
+                case "delete_restriction" -> {
+                    var restrictions = context.restrictionDao.findAllBySector(sector.getId());
+                    var restriction = view.selectRestriction(restrictions);
+                    if (restriction.isPresent() && view.askDeleteRestrictionConfirmation()) {
+                        context.restrictionDao.delete(restriction.get());
+                    }
+                }
+                case "modify" -> System.out.println("No implementado aaaun!");
+                case "delete" -> {
+                    var confirmation = view.askDeleteConfirmation();
+                    if (!confirmation) {
+                        break;
+                    }
+
+                    context.sectorDao.delete(sector);
+                    exit = true;
+                }
+                case "back" -> exit = true;
+            }
+        }
+    }
+}

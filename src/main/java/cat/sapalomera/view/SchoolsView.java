@@ -1,92 +1,47 @@
 package cat.sapalomera.view;
 
-import cat.sapalomera.models.School;
-import cat.sapalomera.utils.FormUtils;
-import cat.sapalomera.utils.ConsoleTable;
-import org.jline.prompt.PrompterFactory;
-import org.jline.reader.LineReaderBuilder;
+import cat.sapalomera.model.entity.School;
+import cat.sapalomera.util.ConsoleTable;
+import cat.sapalomera.view.form.SchoolForm;
 import org.jline.terminal.Terminal;
 
-import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
-public class SchoolsView {
-    private final Terminal terminal;
+public class SchoolsView extends AbstractView {
 
     public SchoolsView(Terminal terminal) {
-        this.terminal = terminal;
+        super(terminal);
     }
 
     public String showSubMenu() {
-        var prompter = PrompterFactory.create(terminal);
-        var builder = prompter.newBuilder();
+        return showMenu("Gestión de escuelas:", List.of(
+                new MenuItem("create", "Añadir nueva escuela"),
+                new MenuItem("select", "Gestionar una escuela"),
+                new MenuItem("list", "Listar escuelas registradas"),
+                new MenuItem("back", "Volver")));
+    }
 
-        builder.createListPrompt()
-                .name("option").message("Selecciona una opción:")
-                .newItem("create").text("Crear").add()
-                .newItem("manage_sectors").text("Gestionar Sectores").add()
-                .newItem("modify").text("Modificar").add()
-                .newItem("delete").text("Eliminar").add()
-                .newItem("list").text("Listar").add()
-                .newItem("back").text("Volver").add()
-                .addPrompt();
-
-        try {
-            var result = prompter.prompt(Collections.emptyList(), builder.build());
-            return result.get("option").getDisplayResult();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+    public String showSchoolSubMenu(School school) {
+        return showMenu("Opciones para " + school.getName() + ":", List.of(
+                new MenuItem("manage_sectors", "Gestionar sectores"),
+                new MenuItem("show_future_routes", "Ver próximas aperturas de vías"),
+                new MenuItem("modify", "Modificar datos de la escuela"),
+                new MenuItem("delete", "Eliminar esta escuela"),
+                new MenuItem("back", "Volver")));
     }
 
     public School showCreateSchoolForm() {
-        var reader = LineReaderBuilder.builder().terminal(terminal).build();
-
-        var name = FormUtils.askStringRequired(reader, "Nombre de la escuela: ");
-
-        var location = FormUtils.askStringRequired(reader, "Localizacion de la escuela: ");
-        var accessInstructions = FormUtils.askStringRequired(reader, "Instrucciones de acceso: ");
-
-        var rankPopularity = Map.of("3", "Alta", "2", "Media", "1", "Baja");
-        var popularity = FormUtils.askOptions(terminal, "Introduce la popularidad: ", rankPopularity);
-
-            return new School(
-                    0,
-                    name,
-                    location,
-                    accessInstructions,
-                    Integer.parseUnsignedInt(popularity)
-            );
+        return new SchoolForm(formUtils).show();
     }
 
-
     public Optional<School> selectSchool(List<School> schools) {
-        if (schools.isEmpty()) {
-            terminal.writer().println("Ninguna escuela para seleccionar.");
-            terminal.flush();
-            return Optional.empty();
-        }
-
-        var prompter = PrompterFactory.create(terminal);
-        var builder = prompter.newBuilder();
-
-        var listPrompt = builder.createListPrompt()
-                .name("school").message("Selecciona una escuela:");
-
-        for (var school : schools) {
-            listPrompt.newItem(String.valueOf(school.getId())).text(school.getName()).add();
-        }
-        listPrompt.addPrompt();
-
-        try {
-            var result = prompter.prompt(Collections.emptyList(), builder.build());
-            var id = Long.parseLong(result.get("school").getDisplayResult());
-            return schools.stream().filter(s -> s.getId() == id).findFirst();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        return selectEntityFromList(
+                schools,
+                "Selecciona una escuela:",
+                "Ninguna escuela para seleccionar.",
+                School::getName,
+                School::getId);
     }
 
     public void listSchools(List<School> schools) {
@@ -98,7 +53,7 @@ public class SchoolsView {
 
         var table = new ConsoleTable(terminal);
 
-        var headers = new String[]{
+        var headers = new String[] {
                 "ID",
                 "Nombre",
                 "Localización",
@@ -113,7 +68,10 @@ public class SchoolsView {
                 School::getName,
                 School::getLocation,
                 School::getAccessInstructions,
-                School::getPopularity
-        );
+                School::getPopularity);
+    }
+
+    public boolean askDeleteConfirmation() {
+        return askDeleteConfirmation("Estás seguro de querer eliminar esta escuela?");
     }
 }

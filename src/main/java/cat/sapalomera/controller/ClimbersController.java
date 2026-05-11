@@ -1,20 +1,16 @@
 package cat.sapalomera.controller;
 
-import cat.sapalomera.AppContext;
+import cat.sapalomera.config.AppContext;
 import cat.sapalomera.view.ClimbersView;
-import cat.sapalomera.utils.FormUtils;
 import org.jline.reader.UserInterruptException;
-import org.jline.terminal.Terminal;
 
 public class ClimbersController {
     private final AppContext context;
-    private final Terminal terminal;
     private final ClimbersView view;
 
-    public ClimbersController(AppContext context, Terminal terminal) {
+    public ClimbersController(AppContext context) {
         this.context = context;
-        this.terminal = terminal;
-        this.view = new ClimbersView(terminal);
+        this.view = new ClimbersView(context.getTerminal());
     }
 
     public void showSubMenu() {
@@ -28,10 +24,15 @@ public class ClimbersController {
                         var climber = view.showCreateClimberForm();
                         context.climberDao.save(climber);
                     } catch (UserInterruptException e) {
-                        FormUtils.showMessage(terminal, "Formulario cancelado.");
+                        view.showFormCancelledMessage();
                     }
                 }
-                case "modify", "delete" -> System.out.println("No implementado aaaun!");
+                case "select" -> {
+                    var climbers = context.climberDao.findAll();
+                    view.selectClimber(climbers)
+                            .ifPresent(
+                                    climber -> new ClimberManagerController(context, climber).showSubMenu());
+                }
                 case "list" -> {
                     var climbers = context.climberDao.findAll();
                     view.listClimbers(climbers);

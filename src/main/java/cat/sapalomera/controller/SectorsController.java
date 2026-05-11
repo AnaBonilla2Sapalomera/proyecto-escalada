@@ -1,47 +1,43 @@
 package cat.sapalomera.controller;
 
-import cat.sapalomera.AppContext;
-import cat.sapalomera.models.School;
-import cat.sapalomera.utils.FormUtils;
+import cat.sapalomera.config.AppContext;
+import cat.sapalomera.model.entity.School;
 import cat.sapalomera.view.SectorsView;
 import org.jline.reader.UserInterruptException;
-import org.jline.terminal.Terminal;
 
 public class SectorsController {
     private final AppContext context;
-    private final Terminal terminal;
     private final SectorsView view;
     private final School school;
 
-    public SectorsController(AppContext context, Terminal terminal, School school) {
+    public SectorsController(AppContext context, School school) {
         this.context = context;
-        this.terminal = terminal;
-        this.view = new SectorsView(terminal);
+        this.view = new SectorsView(context.getTerminal());
         this.school = school;
     }
 
     public void showSubMenu() {
         var exit = false;
         while (!exit) {
-            var option = view.showSubMenu(school.getName());
+            var option = view.showSubMenu(school);
 
             switch (option) {
                 case "create" -> {
                     try {
-                        var sector = view.showCreateSectorForm(school.getId());
+                        var sector = view.showCreateSectorForm(school);
                         context.sectorDao.save(sector);
                     } catch (UserInterruptException e) {
-                        FormUtils.showMessage(terminal, "Formulario cancelado.");
+                        view.showFormCancelledMessage();
                     }
                 }
-                case "manage_routes" -> {
-                    var sectors = context.sectorDao.findAllBySchool(school);
+                case "select" -> {
+                    var sectors = context.sectorDao.findAllBySchool(school.getId());
                     view.selectSector(sectors)
-                            .ifPresent(sector -> new RoutesController(context, terminal, sector).showSubMenu());
+                            .ifPresent(sector -> new SectorManagerController(context, sector)
+                                    .showSubMenu());
                 }
-                case "modify", "delete" -> System.out.println("No implementado aaaun!");
                 case "list" -> {
-                    var sectors = context.sectorDao.findAll();
+                    var sectors = context.sectorDao.findAllBySchool(school.getId());
                     view.listSectors(sectors);
                 }
                 case "back" -> exit = true;

@@ -1,20 +1,16 @@
 package cat.sapalomera.controller;
 
-import cat.sapalomera.AppContext;
-import cat.sapalomera.utils.FormUtils;
+import cat.sapalomera.config.AppContext;
 import cat.sapalomera.view.SchoolsView;
 import org.jline.reader.UserInterruptException;
-import org.jline.terminal.Terminal;
 
 public class SchoolsController {
     private final AppContext context;
-    private final Terminal terminal;
     private final SchoolsView view;
 
-    public SchoolsController(AppContext context, Terminal terminal) {
+    public SchoolsController(AppContext context) {
         this.context = context;
-        this.terminal = terminal;
-        this.view = new SchoolsView(terminal);
+        this.view = new SchoolsView(context.getTerminal());
     }
 
     public void showSubMenu() {
@@ -28,15 +24,14 @@ public class SchoolsController {
                         var school = view.showCreateSchoolForm();
                         context.schoolDao.save(school);
                     } catch (UserInterruptException e) {
-                        FormUtils.showMessage(terminal, "Formulario cancelado.");
+                        view.showFormCancelledMessage();
                     }
                 }
-                case "manage_sectors" -> {
+                case "select" -> {
                     var schools = context.schoolDao.findAll();
                     view.selectSchool(schools)
-                            .ifPresent(school -> new SectorsController(context, terminal, school).showSubMenu());
+                            .ifPresent(school -> new SchoolManagerController(context, school).showSubMenu());
                 }
-                case "modify", "delete" -> System.out.println("No implementado aaaun!");
                 case "list" -> {
                     var schools = context.schoolDao.findAll();
                     view.listSchools(schools);

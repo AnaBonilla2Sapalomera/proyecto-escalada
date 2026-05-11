@@ -1,153 +1,125 @@
 package cat.sapalomera.view;
 
-import cat.sapalomera.models.Climber;
-import cat.sapalomera.models.Route;
-import cat.sapalomera.models.RoutePitch;
-import cat.sapalomera.models.Sector;
-import cat.sapalomera.utils.FormUtils;
-import cat.sapalomera.utils.RegexInputValidator;
-import cat.sapalomera.utils.ConsoleTable;
-import org.jline.prompt.PrompterFactory;
-import org.jline.reader.LineReaderBuilder;
+import cat.sapalomera.model.entity.Climber;
+import cat.sapalomera.model.entity.Restriction;
+import cat.sapalomera.model.entity.Route;
+import cat.sapalomera.model.entity.Sector;
+import cat.sapalomera.util.ConsoleTable;
+import cat.sapalomera.view.form.RestrictionForm;
+import cat.sapalomera.view.form.RouteForm;
 import org.jline.terminal.Terminal;
 
-import java.util.*;
-import java.util.regex.Pattern;
-import java.util.stream.Collectors;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
-public class RoutesView {
-    private final Terminal terminal;
+public class RoutesView extends AbstractView {
 
     public RoutesView(Terminal terminal) {
-        this.terminal = terminal;
+        super(terminal);
     }
 
-    public String showSubMenu(String sectorName) {
-        var prompter = PrompterFactory.create(terminal);
-        var builder = prompter.newBuilder();
+    public String showSubMenu(Sector sector) {
+        return showMenu("Vías de " + sector.getName() + ":", List.of(
+                new MenuItem("create", "Añadir nueva vía"),
+                new MenuItem("select", "Gestionar una vía"),
+                new MenuItem("list", "Listar vías registradas"),
+                new MenuItem("back", "Volver")));
+    }
 
-        builder.createListPrompt()
-                .name("option").message("Vías de " + sectorName + ". Selecciona una opción:")
-                .newItem("create").text("Crear").add()
-                .newItem("modify").text("Modificar").add()
-                .newItem("delete").text("Eliminar").add()
-                .newItem("list").text("Listar").add()
-                .newItem("back").text("Volver").add()
-                .addPrompt();
+    public String showRouteSubMenu(Route route) {
+        return showMenu("Opciones para " + route.getName() + ":", List.of(
+                new MenuItem("view_restrictions", "Ver restricciones vigentes"),
+                new MenuItem("add_restriction", "Añadir restricción temporal"),
+                new MenuItem("delete_restriction", "Eliminar restricción"),
+                new MenuItem("modify", "Modificar datos de la vía"),
+                new MenuItem("delete", "Eliminar esta vía"),
+                new MenuItem("back", "Volver")));
+    }
 
-        try {
-            var result = prompter.prompt(Collections.emptyList(), builder.build());
-            return result.get("option").getDisplayResult();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+    public Optional<Restriction> selectRestriction(List<Restriction> restrictions) {
+        return selectEntityFromList(
+                restrictions,
+                "Selecciona una restricción:",
+                "No hay restricciones para seleccionar.",
+                Restriction::getDescription,
+                Restriction::getId);
+    }
+
+    public void listRestrictions(List<Restriction> routeRestrictions,
+            List<Restriction> sectorRestrictions) {
+        if (routeRestrictions.isEmpty() && sectorRestrictions.isEmpty()) {
+            terminal.writer().println("No hay restricciones registradas para esta vía ni para su sector.");
+            terminal.flush();
+            return;
         }
+
+        var table = new ConsoleTable(terminal);
+        var headers = new String[] {
+                "Dónde",
+                "ID",
+                "Descripción",
+                "Fecha inicio",
+                "Fecha fin"
+        };
+
+        var allRows = new ArrayList<RestrictionRow>();
+
+        for (var r : sectorRestrictions) {
+            allRows.add(new RestrictionRow("Sector", r));
+        }
+        for (var r : routeRestrictions) {
+            allRows.add(new RestrictionRow("Vía", r));
+        }
+
+        table.printTable(
+                headers,
+                allRows,
+                RestrictionRow::type,
+                r -> r.restriction().getId(),
+                r -> r.restriction().getDescription(),
+                r -> r.restriction().getStartDate(),
+                r -> r.restriction().getEndDate());
+    }
+
+    public Optional<Route> selectRoute(List<Route> routes) {
+        return selectEntityFromList(
+                routes,
+                "Selecciona una vía:",
+                "Ninguna vía para seleccionar.",
+                Route::getName,
+                Route::getId);
+    }
+
+    public void noClimbersRegisteredToSetCreator() {
+        formUtils.showMessage("No hay escaladores registrados. "
+                + "Debería crearlos para poder establecerse el creador de la vía.");
     }
 
     public Route showCreateRouteForm(Sector sector, List<Climber> climbers) {
-        var reader = LineReaderBuilder.builder().terminal(terminal).build();
-
-        var name = FormUtils.askStringRequired(reader, "Nombre de la vía: ");
-
-        // ya que los sectores de hielo solo pueden ser de hielo, solo se preguntará cuando pueda ser deportiva o clásica
-        var routeTypes = Map.of("sport", "Deportiva", "trad", "Clásica");
-        var routeType = sector.getTerrainType().equals("rock")
-                ? FormUtils.askOptions(terminal, "Tipo de vía: ", routeTypes)
-                : "ice";
-
-        var difficultyValidator = new RegexInputValidator(
-                Pattern.compile("^\\d[abc]?\\+?$"),
-                "La dificultad no coincide con un formato valido (ej. 5c+, 6a, 6a+, 6b, 6b+)."
-        );
-        var difficulty = FormUtils.askWithValidator(reader, difficultyValidator, "Dificultad: ");
-
-        var statusTypes = Map.of("suitable", "Apta", "construction", "Construccion", "closed", "Cerrada");
-        var status = FormUtils.askOptions(terminal, "Estado: ", statusTypes);
-
-        var reopeningDate = Optional.of(status)
-                .filter(s -> !s.equals("suitable"))
-                .map(s -> FormUtils.askDate(reader, "Fecha de reabertura: "));
-
-        var creatorMap = climbers.stream().collect(Collectors.toMap(
-                c -> String.valueOf(c.getId()),
-                Climber::getNickname
-        ));
-        var creatorId = Long.parseUnsignedLong(FormUtils.askOptions(terminal, "Creador: ", creatorMap));
-
-        var numberOfPitches = routeType.equals("sport")
-                ? 1
-                : FormUtils.askUnsignedInt(reader, "Número de vías: ", 1);
-
-        var routePitches = showRoutePitchesForm(numberOfPitches, routeType);
-
-        return new Route(0, name, routeType, difficulty, status, reopeningDate, sector.getId(), creatorId, routePitches);
+        return new RouteForm(formUtils).show(sector, climbers);
     }
 
-    private List<String> getAnchorsForRoute(String routeType) {
-        return switch (routeType) {
-            case "sport" -> List.of("Spits", "Parabolts", "Químicos");
-            case "trad" ->
-                    List.of("Friends", "Tascones", "Bagas", "Pitones", "Tricams", "Big Bros", "Spits", "Parabolts", "Químicos");
-            case "ice" -> List.of("Friends", "Tascones", "Bagas", "Pitones", "Tricams", "Big Bros");
-            default -> throw new IllegalStateException("Unexpected value: " + routeType);
-        };
-    }
-
-    private List<RoutePitch> showRoutePitchesForm(int quantity, String routeType) {
-        var reader = LineReaderBuilder.builder().terminal(terminal).build();
-
-        var anchors = getAnchorsForRoute(routeType);
-        var rockTypes = List.of("Conglomerado", "Granito", "Caliza", "Arenisca", "Otros");
-        var orientations = Map.of(
-                "N", "Norte",
-                "NE", "Noreste",
-                "NO", "Noroeste",
-                "SE", "Sureste",
-                "SO", "Suroeste",
-                "E", "Este",
-                "O", "Oeste",
-                "S", "Sur"
-        );
-
-        var list = new ArrayList<RoutePitch>(quantity);
-
-        for (var i = 0; i < quantity; i++) {
-            FormUtils.showMessage(terminal, "Creación del largo " + (i + 1) + ":");
-
-            var length = FormUtils.askDouble(reader, "Longitud del largo (Km): ");
-            var orientation = FormUtils.askOptions(terminal, "Selecciona la orientación: ", orientations);
-            var anchor = FormUtils.askListOptions(terminal, "Selecciona el anclaje: ", anchors);
-            var rockType = FormUtils.askListOptions(terminal, "Selecciona tipo de roca: ", rockTypes);
-
-            list.add(new RoutePitch(
-                    0,
-                    i + 1,
-                    length,
-                    orientation,
-                    anchor,
-                    rockType,
-                    0
-            ));
-        }
-
-        return list;
+    public Restriction showCreateRestrictionForm(Route route) {
+        return new RestrictionForm(formUtils).show(null, route.getId());
     }
 
     public void listRoutes(List<Route> routes) {
         if (routes.isEmpty()) {
-            terminal.writer().println("No hay vias registradas.");
+            terminal.writer().println("No hay vías registradas.");
             terminal.flush();
             return;
         }
 
         var table = new ConsoleTable(terminal);
 
-        var headers = new String[]{
+        var headers = new String[] {
                 "ID",
                 "Nombre",
                 "Tipo de ruta",
                 "Dificultad",
                 "Estado",
-                "Fecha de reabertura",
+                "Fecha de reapertura",
                 "ID del creador"
         };
 
@@ -160,8 +132,18 @@ public class RoutesView {
                 Route::getDifficulty,
                 Route::getStatus,
                 Route::getReopeningDate,
-                Route::getCreatorId
-        );
+                Route::getCreatorId);
+    }
+
+    public boolean askDeleteConfirmation() {
+        return askDeleteConfirmation("Estás seguro de querer eliminar esta vía?");
+    }
+
+    public boolean askDeleteRestrictionConfirmation() {
+        return askDeleteConfirmation("¿Estás seguro de querer eliminar esta restricción?");
+    }
+
+    private record RestrictionRow(String type, Restriction restriction) {
     }
 
     public Optional<Route> selectRoute(List<Route> routes) {
