@@ -94,6 +94,30 @@ public class SchoolDAOH2 implements SchoolDAO {
     }
 
     @Override
+    public List<School> findAllWithActiveRestrictions() {
+        return jdbi.withHandle(handle ->
+            handle.createQuery("""
+                select distinct s.*
+                from SCHOOLS s
+                where EXISTS (
+                    select 1 from SECTORS sec
+                    join RESTRICTIONS res on res.SECTOR_ID = sec.ID
+                    where sec.SCHOOL_ID = s.ID
+                      and CURRENT_DATE between res.START_DATE and res.END_DATE
+                ) or EXISTS (
+                    select 1 from SECTORS sec
+                    join ROUTES r on r.SECTOR_ID = sec.ID
+                    join RESTRICTIONS res on res.ROUTE_ID = r.ID
+                    where sec.SCHOOL_ID = s.ID
+                      and CURRENT_DATE between res.START_DATE and res.END_DATE
+                )
+            """)
+            .mapToBean(School.class)
+            .list()
+        );
+    }
+
+    @Override
     public List<School> search(String query) {
         return jdbi.withHandle(handle ->
             handle.createQuery("""

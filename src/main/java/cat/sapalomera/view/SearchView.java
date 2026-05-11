@@ -23,8 +23,9 @@ public class SearchView extends AbstractView {
                 new MenuItem("search_schools", "Buscar escuelas"),
                 new MenuItem("search_sectors", "Buscar sectores"),
                 new MenuItem("search_routes", "Buscar vías"),
-                new MenuItem("search_routes_by_status", "Buscar vías por estado"),
                 new MenuItem("search_routes_by_difficulty", "Buscar vías por rango de dificultad"),
+                new MenuItem("search_routes_by_status", "Buscar vías por estado"),
+                new MenuItem("search_schools_with_restrictions", "Buscar escuelas con restricciones activas"),
                 new MenuItem("back", "Volver")
         ));
     }
