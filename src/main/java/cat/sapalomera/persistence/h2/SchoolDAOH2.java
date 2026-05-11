@@ -1,6 +1,7 @@
 package cat.sapalomera.persistence.h2;
 
 import cat.sapalomera.model.entity.School;
+import cat.sapalomera.model.entity.SchoolRestrictionResult;
 import cat.sapalomera.persistence.dao.SchoolDAO;
 import org.jdbi.v3.core.Jdbi;
 
@@ -84,24 +85,26 @@ public class SchoolDAOH2 implements SchoolDAO {
     }
 
     @Override
-    public List<School> findAllWithActiveRestrictions() {
+    public List<SchoolRestrictionResult> findAllWithActiveRestrictions() {
         return jdbi.withHandle(handle -> handle.createQuery("""
-                    select distinct s.*
+                    select s.NAME as schoolName,
+                           res.DESCRIPTION as restrictionDescription,
+                           res.START_DATE as startDate, res.END_DATE as endDate
                     from SCHOOLS s
-                    where EXISTS (
-                        select 1 from SECTORS sec
-                        join RESTRICTIONS res on res.SECTOR_ID = sec.ID
-                        where sec.SCHOOL_ID = s.ID
-                          and CURRENT_DATE between res.START_DATE and res.END_DATE
-                    ) or EXISTS (
-                        select 1 from SECTORS sec
-                        join ROUTES r on r.SECTOR_ID = sec.ID
-                        join RESTRICTIONS res on res.ROUTE_ID = r.ID
-                        where sec.SCHOOL_ID = s.ID
-                          and CURRENT_DATE between res.START_DATE and res.END_DATE
-                    )
+                    join SECTORS sec on sec.SCHOOL_ID = s.ID
+                    left join RESTRICTIONS res on res.SECTOR_ID = sec.ID
+                    where CURRENT_DATE between res.START_DATE and res.END_DATE
+                    union
+                    select s.NAME as schoolName,
+                           res.DESCRIPTION as restrictionDescription,
+                           res.START_DATE as startDate, res.END_DATE as endDate
+                    from SCHOOLS s
+                    join SECTORS sec on sec.SCHOOL_ID = s.ID
+                    join ROUTES r on r.SECTOR_ID = sec.ID
+                    join RESTRICTIONS res on res.ROUTE_ID = r.ID
+                    where CURRENT_DATE between res.START_DATE and res.END_DATE
                 """)
-                .mapToBean(School.class)
+                .mapToBean(SchoolRestrictionResult.class)
                 .list());
     }
 

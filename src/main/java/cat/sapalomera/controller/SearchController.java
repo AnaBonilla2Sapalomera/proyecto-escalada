@@ -108,7 +108,7 @@ public class SearchController {
     // Caso extra 4
     private void searchSchoolsWithRestrictions() {
         var results = context.schoolDao.findAllWithActiveRestrictions();
-        new SchoolsView(context.getTerminal()).listSchools(results);
+        view.listSchoolRestrictions(results);
     }
 
     // Caso extra 5

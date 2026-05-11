@@ -1,6 +1,7 @@
 package cat.sapalomera.view;
 
 import cat.sapalomera.model.entity.RouteDifficultyRangeResult;
+import cat.sapalomera.model.entity.SchoolRestrictionResult;
 import cat.sapalomera.model.enums.RouteStatus;
 import cat.sapalomera.util.ConsoleTable;
 import cat.sapalomera.util.RouteDifficultyInputValidator;
@@ -79,6 +80,30 @@ public class SearchView extends AbstractView {
                 RouteDifficultyRangeResult::getDifficulty,
                 RouteDifficultyRangeResult::getSectorName,
                 RouteDifficultyRangeResult::getSchoolName);
+    }
+
+    public void listSchoolRestrictions(List<SchoolRestrictionResult> results) {
+        if (results.isEmpty()) {
+            formUtils.showMessage("No se han encontrado escuelas con restricciones activas.");
+            return;
+        }
+
+        var table = new ConsoleTable(terminal);
+
+        var headers = new String[] {
+                "Escuela",
+                "Restricción",
+                "Inicio",
+                "Fin"
+        };
+
+        table.printTable(
+                headers,
+                results,
+                SchoolRestrictionResult::getSchoolName,
+                SchoolRestrictionResult::getRestrictionDescription,
+                SchoolRestrictionResult::getStartDate,
+                SchoolRestrictionResult::getEndDate);
     }
 
     public int askMinRoutes() {
