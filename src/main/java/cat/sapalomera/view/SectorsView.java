@@ -49,8 +49,7 @@ public class SectorsView extends AbstractView {
 
     public void listRestrictions(List<Restriction> restrictions) {
         if (restrictions.isEmpty()) {
-            terminal.writer().println("No hay restricciones registradas para este sector.");
-            terminal.flush();
+            formUtils.showMessage("No se han encontrado restricciones para este sector.");
             return;
         }
 
@@ -95,8 +94,7 @@ public class SectorsView extends AbstractView {
 
     public void listSectors(List<Sector> sectors) {
         if (sectors.isEmpty()) {
-            terminal.writer().println("No hay sectores registrados.");
-            terminal.flush();
+            formUtils.showMessage("No se han encontrado sectores.");
             return;
         }
 

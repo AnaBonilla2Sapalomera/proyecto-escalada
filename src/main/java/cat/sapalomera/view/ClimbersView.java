@@ -40,8 +40,7 @@ public class ClimbersView extends AbstractView {
 
     public void listClimbers(List<Climber> climbers) {
         if (climbers.isEmpty()) {
-            terminal.writer().println("No hay escaladores registrados.");
-            terminal.flush();
+            formUtils.showMessage("No se han encontrado escaladores.");
             return;
         }
 

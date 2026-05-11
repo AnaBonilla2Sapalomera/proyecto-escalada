@@ -52,8 +52,7 @@ public class SchoolsView extends AbstractView {
 
     public void listSchools(List<School> schools) {
         if (schools.isEmpty()) {
-            terminal.writer().println("No hay escuelas registradas.");
-            terminal.flush();
+            formUtils.showMessage("No se han encontrado escuelas.");
             return;
         }
 

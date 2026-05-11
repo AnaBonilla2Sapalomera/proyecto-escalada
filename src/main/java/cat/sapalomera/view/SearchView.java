@@ -65,8 +65,7 @@ public class SearchView extends AbstractView {
 
     public void listRouteSearchResults(List<RouteDifficultyRangeResult> results) {
         if (results.isEmpty()) {
-            terminal.writer().println("No se encontraron vías en este rango de dificultad.");
-            terminal.flush();
+            formUtils.showMessage("No se encontraron vías en este rango de dificultad.");
             return;
         }
 

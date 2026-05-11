@@ -49,8 +49,7 @@ public class RoutesView extends AbstractView {
     public void listRestrictions(List<Restriction> routeRestrictions,
             List<Restriction> sectorRestrictions) {
         if (routeRestrictions.isEmpty() && sectorRestrictions.isEmpty()) {
-            terminal.writer().println("No hay restricciones registradas para esta vía ni para su sector.");
-            terminal.flush();
+            formUtils.showMessage("No hay restricciones registradas para esta vía ni para su sector.");
             return;
         }
 
@@ -110,8 +109,7 @@ public class RoutesView extends AbstractView {
 
     public void listRoutes(List<Route> routes) {
         if (routes.isEmpty()) {
-            terminal.writer().println("No hay vías registradas.");
-            terminal.flush();
+            formUtils.showMessage("No se han encontrado vías.");
             return;
         }
 
