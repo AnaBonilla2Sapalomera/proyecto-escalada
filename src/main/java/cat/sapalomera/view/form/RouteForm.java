@@ -88,7 +88,7 @@ public class RouteForm {
         for (var i = 0; i < quantity; i++) {
             formUtils.showMessage("Creación del largo " + (i + 1) + ":");
 
-            var length = formUtils.askDoubleWithRange("Longitud del largo (m): ", minLength, 30.0);
+            var length = formUtils.askDouble("Longitud del largo (m): ", minLength, 30.0);
             var orientation = formUtils.askListOptions("Selecciona la orientación: ", orientations);
             var anchor = formUtils.askListOptions("Selecciona el anclaje: ", anchors);
             var rockType = formUtils.askListOptions("Selecciona tipo de roca: ", rockTypes);

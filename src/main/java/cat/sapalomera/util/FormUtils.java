@@ -110,22 +110,7 @@ public class FormUtils {
         }
     }
 
-    public double askDouble(String message) {
-        var format = NumberFormat.getInstance(Locale.getDefault());
-
-        while (true) {
-            try {
-                var input = askString(message);
-
-                return format.parse(input).doubleValue();
-            } catch (ParseException e) {
-                reader.printAbove(
-                        CROSS_MARK + " Número inválido. Inténtalo de nuevo.");
-            }
-        }
-    }
-
-    public double askDoubleWithRange(
+    public double askDouble(
             String message,
             @Nullable Double minInclusive,
             @Nullable Double maxInclusive) {
@@ -159,6 +144,10 @@ public class FormUtils {
                         CROSS_MARK + " Número inválido. Inténtalo de nuevo.");
             }
         }
+    }
+
+    public double askDouble(String message) {
+        return askDouble(message, null, null);
     }
 
     public String askWithValidator(InputValidator validator, String message) {
