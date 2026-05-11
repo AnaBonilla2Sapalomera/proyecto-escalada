@@ -11,7 +11,7 @@ import java.util.List;
 public class SchoolManagerController {
     private final AppContext context;
     private final SchoolsView view;
-    private final School school;
+    private School school;
 
     public SchoolManagerController(AppContext context, School school) {
         this.context = context;
@@ -37,8 +37,8 @@ public class SchoolManagerController {
                 }
                 case "modify" -> {
                     try {
-                        var schoolModified = view.showModifySchoolForm(school);
-                        context.schoolDao.update(schoolModified);
+                        school = view.showModifySchoolForm(school);
+                        context.schoolDao.update(school);
                     } catch (UserInterruptException e) {
                         view.showFormCancelledMessage();
                     }

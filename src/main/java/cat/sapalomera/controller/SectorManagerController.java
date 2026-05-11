@@ -10,7 +10,7 @@ import java.util.List;
 public class SectorManagerController {
     private final AppContext context;
     private final SectorsView view;
-    private final Sector sector;
+    private Sector sector;
 
     public SectorManagerController(AppContext context, Sector sector) {
         this.context = context;
@@ -47,8 +47,8 @@ public class SectorManagerController {
                 }
                 case "modify" -> {
                     try {
-                        var sectorModified = view.showModifySectorForm(sector.getSchoolId(), sector);
-                        context.sectorDao.update(sectorModified);
+                        sector = view.showModifySectorForm(sector.getSchoolId(), sector);
+                        context.sectorDao.update(sector);
                     } catch (UserInterruptException e) {
                         view.showFormCancelledMessage();
                     }

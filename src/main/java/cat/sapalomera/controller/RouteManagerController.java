@@ -10,7 +10,7 @@ import java.util.List;
 public class RouteManagerController {
     private final AppContext context;
     private final RoutesView view;
-    private final Route route;
+    private Route route;
 
     public RouteManagerController(AppContext context, Route route) {
         this.context = context;
@@ -52,8 +52,8 @@ public class RouteManagerController {
                 }
                 case "modify" -> {
                     try {
-                        var routeModified = view.showModifyRouteForm(route, route.getSectorId());
-                        context.routeDao.update(routeModified);
+                        route = view.showModifyRouteForm(route, route.getSectorId());
+                        context.routeDao.update(route);
                     } catch (UserInterruptException e) {
                         view.showFormCancelledMessage();
                     }

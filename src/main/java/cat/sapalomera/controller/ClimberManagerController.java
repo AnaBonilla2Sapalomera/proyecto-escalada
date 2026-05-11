@@ -10,7 +10,7 @@ import java.util.List;
 public class ClimberManagerController {
     private final AppContext context;
     private final ClimbersView view;
-    private final Climber climber;
+    private Climber climber;
 
     public ClimberManagerController(AppContext context, Climber climber) {
         this.context = context;
@@ -27,8 +27,8 @@ public class ClimberManagerController {
                 case "show_data" -> view.listClimbers(List.of(climber));
                 case "modify" -> {
                     try {
-                        var climberModified = view.showModifyClimberForm(climber);
-                        context.climberDao.update(climberModified);
+                        climber = view.showModifyClimberForm(climber);
+                        context.climberDao.update(climber);
                     } catch (UserInterruptException e) {
                         view.showFormCancelledMessage();
                     }
