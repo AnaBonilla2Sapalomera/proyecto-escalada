@@ -12,7 +12,7 @@
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <jline.version>4.0.12</jline.version>
+        <jline.version>4.1.0</jline.version>
         <lombok.version>1.18.46</lombok.version>
     </properties>
 
@@ -74,14 +74,12 @@
             <groupId>org.jline</groupId>
             <artifactId>jline</artifactId>
             <version>${jline.version}</version>
-            <scope>compile</scope>
         </dependency>
         <!-- Source: https://mvnrepository.com/artifact/org.jline/jline-prompt -->
         <dependency>
             <groupId>org.jline</groupId>
             <artifactId>jline-prompt</artifactId>
             <version>${jline.version}</version>
-            <scope>compile</scope>
         </dependency>
         <!-- Source: https://mvnrepository.com/artifact/org.slf4j/slf4j-simple -->
         <dependency>
@@ -96,14 +94,12 @@
             <groupId>com.zaxxer</groupId>
             <artifactId>HikariCP</artifactId>
             <version>7.0.2</version>
-            <scope>compile</scope>
         </dependency>
         <!-- Source: https://mvnrepository.com/artifact/org.jdbi/jdbi3-core -->
         <dependency>
             <groupId>org.jdbi</groupId>
             <artifactId>jdbi3-core</artifactId>
-            <version>3.52.1</version>
-            <scope>compile</scope>
+            <version>3.53.0</version>
         </dependency>
         <!-- Source: https://mvnrepository.com/artifact/com.h2database/h2 -->
         <dependency>
@@ -125,7 +121,6 @@
             <groupId>org.jetbrains</groupId>
             <artifactId>annotations</artifactId>
             <version>26.1.0</version>
-            <scope>compile</scope>
         </dependency>
     </dependencies>
 </project>
