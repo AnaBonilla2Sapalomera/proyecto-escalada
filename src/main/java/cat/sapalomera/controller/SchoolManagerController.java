@@ -28,6 +28,10 @@ public class SchoolManagerController {
                     var routes = context.routeDao.findAllFutureRoutes();
                     new RoutesView(context.getTerminal()).listRoutes(routes);
                 }
+                case "search_longest_routes" -> {
+                    var results = context.routeDao.findLongestOfSchool(school.getId());
+                    view.listRouteLengthSearchResults(results);
+                }
                 case "modify" -> {
                     try {
                         var schoolModified = view.showModifySchoolForm(school);

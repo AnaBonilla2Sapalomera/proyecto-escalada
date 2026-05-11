@@ -2,6 +2,7 @@ package cat.sapalomera.persistence.h2;
 
 import cat.sapalomera.model.entity.Route;
 import cat.sapalomera.model.entity.RouteDifficultyRangeResult;
+import cat.sapalomera.model.entity.RouteLengthResult;
 import cat.sapalomera.model.enums.RouteStatus;
 import cat.sapalomera.persistence.dao.RouteDAO;
 import org.jdbi.v3.core.Jdbi;
@@ -159,6 +160,24 @@ public class RouteDAOH2 implements RouteDAO {
                 .bind("minDifficultyValue", minDifficulty)
                 .bind("maxDifficultyValue", maxDifficulty)
                 .mapToBean(RouteDifficultyRangeResult.class)
+                .list());
+    }
+
+    @Override
+    public List<RouteLengthResult> findLongestOfSchool(Long schoolId) {
+        return jdbi.withHandle(handle -> handle.createQuery("""
+                    select
+                        r.NAME as route_name,
+                        SUM(rp.LENGTH) as total_length
+                    from ROUTES r
+                    join ROUTE_PITCH rp on r.ID = rp.ROUTE_ID
+                    join SECTORS s on r.SECTOR_ID = s.ID
+                    where s.SCHOOL_ID = :schoolId
+                    group by r.ID, r.NAME
+                    order by total_length desc
+                """)
+                .bind("schoolId", schoolId)
+                .mapToBean(RouteLengthResult.class)
                 .list());
     }
 

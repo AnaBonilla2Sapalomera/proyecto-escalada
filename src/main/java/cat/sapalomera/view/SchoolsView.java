@@ -1,6 +1,7 @@
 package cat.sapalomera.view;
 
 import cat.sapalomera.model.entity.Route;
+import cat.sapalomera.model.entity.RouteLengthResult;
 import cat.sapalomera.model.entity.School;
 import cat.sapalomera.model.entity.Sector;
 import cat.sapalomera.util.ConsoleTable;
@@ -28,6 +29,7 @@ public class SchoolsView extends AbstractView {
         return showMenu("Opciones para " + school.getName() + ":", List.of(
                 new MenuItem("manage_sectors", "Gestionar sectores"),
                 new MenuItem("show_future_routes", "Ver próximas aperturas de vías"),
+                new MenuItem("search_longest_routes", "Ver vías más largas"),
                 new MenuItem("modify", "Modificar datos de la escuela"),
                 new MenuItem("delete", "Eliminar esta escuela"),
                 new MenuItem("back", "Volver")));
@@ -98,5 +100,21 @@ public class SchoolsView extends AbstractView {
     public boolean askDeleteConfirmation(boolean hasDependencies) {
         var msg = "¿Estás seguro de querer eliminar esta escuela" + (hasDependencies ? " y TODO lo listado anteriormente?" : "?");
         return askDeleteConfirmation(msg);
+    }
+
+    public void listRouteLengthSearchResults(List<RouteLengthResult> results) {
+        if (results.isEmpty()) {
+            formUtils.showMessage("No se encontraron vías para esta escuela.");
+            return;
+        }
+
+        var table = new ConsoleTable(terminal);
+        var headers = new String[] { "Vía", "Longitud Total" };
+
+        table.printTable(
+                headers,
+                results,
+                RouteLengthResult::getRouteName,
+                r -> String.format("%.2f m", r.getTotalLength()));
     }
 }
