@@ -1,6 +1,8 @@
 package cat.sapalomera.view;
 
+import cat.sapalomera.model.entity.Route;
 import cat.sapalomera.model.entity.School;
+import cat.sapalomera.model.entity.Sector;
 import cat.sapalomera.util.ConsoleTable;
 import cat.sapalomera.view.form.SchoolForm;
 import org.jline.terminal.Terminal;
@@ -75,7 +77,27 @@ public class SchoolsView extends AbstractView {
                 School::getPopularity);
     }
 
-    public boolean askDeleteConfirmation() {
-        return askDeleteConfirmation("Estás seguro de querer eliminar esta escuela?");
+    public void showDeletionImpact(List<Sector> sectors, List<Route> routes) {
+        var writer = terminal.writer();
+        writer.println("[!] ATENCIÓN: Se van a eliminar los siguientes elementos asociados:");
+
+        writer.println("\nSectores que se eliminarán:");
+        for (var sector : sectors) {
+            writer.printf("  - %s%n", sector.getName());
+        }
+
+        if (!routes.isEmpty()) {
+            writer.println("\nVías que se eliminarán:");
+            for (var route : routes) {
+                writer.printf("  - %s%n", route.getName());
+            }
+        }
+        writer.println();
+        writer.flush();
+    }
+
+    public boolean askDeleteConfirmation(boolean hasDependencies) {
+        var msg = "¿Estás seguro de querer eliminar esta escuela" + (hasDependencies ? " y TODO lo listado anteriormente?" : "?");
+        return askDeleteConfirmation(msg);
     }
 }

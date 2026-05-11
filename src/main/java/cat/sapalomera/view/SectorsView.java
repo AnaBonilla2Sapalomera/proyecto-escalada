@@ -1,6 +1,7 @@
 package cat.sapalomera.view;
 
 import cat.sapalomera.model.entity.Restriction;
+import cat.sapalomera.model.entity.Route;
 import cat.sapalomera.model.entity.School;
 import cat.sapalomera.model.entity.Sector;
 import cat.sapalomera.util.ConsoleTable;
@@ -123,8 +124,23 @@ public class SectorsView extends AbstractView {
                 Sector::getTerrainType);
     }
 
-    public boolean askDeleteConfirmation() {
-        return askDeleteConfirmation("Estás seguro de querer eliminar este sector?");
+    public void showDeletionImpact(List<Route> routes) {
+        var writer = terminal.writer();
+        writer.println("[!] ATENCIÓN: Se van a eliminar los siguientes elementos asociados:");
+
+        if (!routes.isEmpty()) {
+            writer.println("\nVías que se eliminarán:");
+            for (var route : routes) {
+                writer.printf("  - %s%n", route.getName());
+            }
+        }
+        writer.println();
+        writer.flush();
+    }
+
+    public boolean askDeleteConfirmation(boolean hasDependencies) {
+        var msg = "¿Estás seguro de querer eliminar este sector" + (hasDependencies ? " y TODAS sus vías?" : "?");
+        return askDeleteConfirmation(msg);
     }
 
     public boolean askDeleteRestrictionConfirmation() {

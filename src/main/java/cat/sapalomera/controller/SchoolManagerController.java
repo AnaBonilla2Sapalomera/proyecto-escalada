@@ -37,8 +37,17 @@ public class SchoolManagerController {
                     }
                 }
                 case "delete" -> {
-                    var confirmation = view.askDeleteConfirmation();
-                    if (!confirmation) {
+                    var sectors = context.sectorDao.findAllBySchool(school.getId());
+                    var routes = sectors.stream()
+                            .flatMap(s -> context.routeDao.findAllBySector(s.getId()).stream())
+                            .toList();
+
+                    var hasDependencies = !sectors.isEmpty() || !routes.isEmpty();
+                    if (hasDependencies) {
+                        view.showDeletionImpact(sectors, routes);
+                    }
+
+                    if (!view.askDeleteConfirmation(hasDependencies)) {
                         break;
                     }
 

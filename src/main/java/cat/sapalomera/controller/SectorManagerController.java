@@ -51,12 +51,19 @@ public class SectorManagerController {
                     }
                 }
                 case "delete" -> {
-                    var confirmation = view.askDeleteConfirmation();
-                    if (!confirmation) {
+                    var routes = context.routeDao.findAllBySector(sector.getId());
+                    var hasRoutes = !routes.isEmpty();
+
+                    if (hasRoutes) {
+                        view.showDeletionImpact(routes);
+                    }
+
+                    if (!view.askDeleteConfirmation(hasRoutes)) {
                         break;
                     }
 
                     context.sectorDao.delete(sector);
+
                     exit = true;
                 }
                 case "back" -> exit = true;
