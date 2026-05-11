@@ -40,7 +40,10 @@ public class SearchController {
             return;
 
         var results = context.climberDao.search(query.get());
-        new ClimbersView(context.getTerminal()).listClimbers(results);
+
+        new ClimbersView(context.getTerminal())
+                .selectClimber(results)
+                .ifPresent(climber -> new ClimberManagerController(context, climber).showSubMenu());
     }
 
     private void searchSchools() {
@@ -49,7 +52,10 @@ public class SearchController {
             return;
 
         var results = context.schoolDao.search(query.get());
-        new SchoolsView(context.getTerminal()).listSchools(results);
+
+        new SchoolsView(context.getTerminal())
+                .selectSchool(results)
+                .ifPresent(school -> new SchoolManagerController(context, school).showSubMenu());
     }
 
     private void searchSectors() {
@@ -58,7 +64,10 @@ public class SearchController {
             return;
 
         var results = context.sectorDao.search(query.get());
-        new SectorsView(context.getTerminal()).listSectors(results);
+
+        new SectorsView(context.getTerminal())
+                .selectSector(results)
+                .ifPresent(sector -> new SectorManagerController(context, sector).showSubMenu());
     }
 
     private void searchRoutes() {
@@ -67,7 +76,10 @@ public class SearchController {
             return;
 
         var results = context.routeDao.search(query.get());
-        new RoutesView(context.getTerminal()).listRoutes(results);
+
+        new RoutesView(context.getTerminal())
+                .selectRoute(results)
+                .ifPresent(route -> new RouteManagerController(context, route).showSubMenu());
     }
 
     // Caso extra 2
