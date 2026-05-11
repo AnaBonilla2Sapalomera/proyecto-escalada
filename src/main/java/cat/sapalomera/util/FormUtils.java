@@ -50,13 +50,6 @@ public class FormUtils {
         return str.isBlank() ? defaultValue : str;
     }
 
-
-    public double askDoubleOrDefault(String message, double defaultValue) {
-        var dbl = askDouble(message + " [" + defaultValue + "] ", true);
-
-        return dbl == 0.0 ? defaultValue : dbl;
-    }
-
     public String askWithValidatorOrDefault(InputValidator validator, String message, String defaultValue) {
         while (true) {
             var result = askString(message + " [" + defaultValue + "] ");
@@ -69,47 +62,9 @@ public class FormUtils {
                 return result;
             }
 
-
             reader.printAbove(
-                    CROSS_MARK + " " + validator.getNotValidMessage()
-            );
+                    CROSS_MARK + " " + validator.getNotValidMessage());
         }
-    }
-
-    public LocalDate askDateOrDefault(String message, LocalDate defaultValue) {
-        return askDateOrDefault(message, defaultValue, false);
-    }
-
-    public LocalDate askDateOrDefault(String message, LocalDate defaultValue, boolean allowEmpty) {
-        while (true) {
-            try {
-
-                String defaultStr = (defaultValue == null) ? "No asignada" : defaultValue.toString();
-                String m = message + " [" + defaultStr + "] ";
-
-                String result = askString(m);
-
-                if (result.isBlank()) {
-                    if (allowEmpty) {
-                        return defaultValue;
-                    }
-                    reader.printAbove(CROSS_MARK + " La fecha no puede estar vacía. (formato: YYYY-MM-DD)");
-                    continue;
-                }
-
-                return LocalDate.parse(result);
-            } catch (DateTimeException e) {
-                reader.printAbove(
-                        CROSS_MARK + " Fecha inválida. Inténtalo de nuevo (formato: YYYY-MM-DD)."
-                );
-            }
-        }
-    }
-
-    public int askPositiveIntOrDefault(String message, int defaultValue) {
-        var value = askPositiveInt(message + " [" + defaultValue + "] ", true);
-
-        return value == 0 ? defaultValue : value;
     }
 
     public String askStringRequired(String message) {
@@ -130,37 +85,27 @@ public class FormUtils {
                 return LocalDate.parse(result);
             } catch (DateTimeException e) {
                 reader.printAbove(
-                        CROSS_MARK + " Fecha inválida. Inténtalo de nuevo (formato: YYYY-MM-DD)."
-                );
+                        CROSS_MARK + " Fecha inválida. Inténtalo de nuevo (formato: YYYY-MM-DD).");
             }
         }
     }
 
-    public int askPositiveInt(String message) {
-        return askPositiveInt(message, false);
-    }
-    public int askPositiveInt(String message, boolean allowEmpty) {
+    public int askInteger(String message, @Nullable Integer minInclusive) {
         while (true) {
             try {
                 var input = askString(message);
-                if (allowEmpty && input.isBlank()) {
-                    return 0;
-                }
+                var value = Integer.parseInt(input);
 
-                var result = Integer.parseInt(input);
-
-                if (result <= 0) {
+                if (minInclusive != null && value < minInclusive) {
                     reader.printAbove(
-                            CROSS_MARK + " El valor debe ser positivo."
-                    );
+                            CROSS_MARK + " El número debe ser mayor o igual a " + minInclusive);
                     continue;
                 }
 
-                return result;
+                return value;
             } catch (NumberFormatException e) {
                 reader.printAbove(
-                        CROSS_MARK + " Número inválido. Inténtalo de nuevo."
-                );
+                        CROSS_MARK + " Número inválido. Inténtalo de nuevo.");
             }
         }
     }
@@ -183,8 +128,7 @@ public class FormUtils {
                 return format.parse(input).doubleValue();
             } catch (ParseException e) {
                 reader.printAbove(
-                        CROSS_MARK + " Número inválido. Inténtalo de nuevo."
-                );
+                        CROSS_MARK + " Número inválido. Inténtalo de nuevo.");
             }
         }
     }
@@ -195,8 +139,7 @@ public class FormUtils {
             @Nullable Double maxInclusive) {
         if (minInclusive != null && maxInclusive != null && minInclusive > maxInclusive) {
             throw new IllegalArgumentException(
-                    "minInclusive no puede ser mayor que maxInclusive"
-            );
+                    "minInclusive no puede ser mayor que maxInclusive");
         }
 
         var format = NumberFormat.getInstance(Locale.getDefault());
@@ -208,27 +151,23 @@ public class FormUtils {
 
                 if (minInclusive != null && value < minInclusive) {
                     reader.printAbove(
-                            CROSS_MARK + " El número debe ser mayor o igual a " + minInclusive
-                    );
+                            CROSS_MARK + " El número debe ser mayor o igual a " + minInclusive);
                     continue;
                 }
 
                 if (maxInclusive != null && value > maxInclusive) {
                     reader.printAbove(
-                            CROSS_MARK + " El número debe ser menor o igual a " + maxInclusive
-                    );
+                            CROSS_MARK + " El número debe ser menor o igual a " + maxInclusive);
                     continue;
                 }
 
                 return value;
             } catch (ParseException e) {
                 reader.printAbove(
-                        CROSS_MARK + " Número inválido. Inténtalo de nuevo."
-                );
+                        CROSS_MARK + " Número inválido. Inténtalo de nuevo.");
             }
         }
     }
-
 
     public String askWithValidator(InputValidator validator, String message) {
         while (true) {
@@ -238,8 +177,7 @@ public class FormUtils {
             }
 
             reader.printAbove(
-                    CROSS_MARK + " " + validator.getNotValidMessage()
-            );
+                    CROSS_MARK + " " + validator.getNotValidMessage());
         }
     }
 

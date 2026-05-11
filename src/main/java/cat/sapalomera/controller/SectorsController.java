@@ -31,13 +31,13 @@ public class SectorsController {
                     }
                 }
                 case "select" -> {
-                    var sectors = context.sectorDao.findAllBySchool(school);
+                    var sectors = context.sectorDao.findAllBySchool(school.getId());
                     view.selectSector(sectors)
                             .ifPresent(sector -> new SectorManagerController(context, sector)
                                     .showSubMenu());
                 }
                 case "list" -> {
-                    var sectors = context.sectorDao.findAllBySchool(school);
+                    var sectors = context.sectorDao.findAllBySchool(school.getId());
                     view.listSectors(sectors);
                 }
                 case "back" -> exit = true;

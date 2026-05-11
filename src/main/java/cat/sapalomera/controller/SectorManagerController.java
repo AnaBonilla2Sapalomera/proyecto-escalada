@@ -3,6 +3,7 @@ package cat.sapalomera.controller;
 import cat.sapalomera.config.AppContext;
 import cat.sapalomera.model.entity.Sector;
 import cat.sapalomera.view.SectorsView;
+import org.jline.reader.UserInterruptException;
 
 public class SectorManagerController {
     private final AppContext context;
@@ -22,6 +23,25 @@ public class SectorManagerController {
 
             switch (option) {
                 case "manage_routes" -> new RoutesController(context, sector).showSubMenu();
+                case "view_restrictions" -> {
+                    var restrictions = context.restrictionDao.findAllBySector(sector.getId());
+                    view.listRestrictions(restrictions);
+                }
+                case "add_restriction" -> {
+                    try {
+                        var restriction = view.showCreateRestrictionForm(sector);
+                        context.restrictionDao.save(restriction);
+                    } catch (UserInterruptException e) {
+                        view.showFormCancelledMessage();
+                    }
+                }
+                case "delete_restriction" -> {
+                    var restrictions = context.restrictionDao.findAllBySector(sector.getId());
+                    var restriction = view.selectRestriction(restrictions);
+                    if (restriction.isPresent() && view.askDeleteRestrictionConfirmation()) {
+                        context.restrictionDao.delete(restriction.get());
+                    }
+                }
                 case "modify" -> {
                     var sectorModified = view.showModifySectorForm(sector.getSchoolId(), sector);
                     context.sectorDao.update(sectorModified);

@@ -48,28 +48,30 @@ CREATE TABLE IF NOT EXISTS sectors
     CONSTRAINT sector_name_unique UNIQUE (name, school_id)
 );
 
-CREATE TABLE IF NOT EXISTS sector_restrictions
-(
-    id          IDENTITY PRIMARY KEY,
-    description VARCHAR(500) NOT NULL,
-    start_date  DATE         NOT NULL,
-    end_date    DATE         NOT NULL,
-    sector_id   BIGINT       NOT NULL,
-
-    FOREIGN KEY (sector_id) REFERENCES sectors (id) ON DELETE CASCADE,
-    CHECK start_date <= end_date
-);
-
 CREATE TABLE IF NOT EXISTS routes
 (
-    id             IDENTITY PRIMARY KEY,
-    name           VARCHAR(255) NOT NULL,
-    route_type     route_type   NOT NULL,
-    difficulty     VARCHAR(3)   NOT NULL,
-    status         route_status NOT NULL,
-    reopening_date DATE,
-    sector_id      BIGINT       NOT NULL,
-    creator_id     BIGINT       NOT NULL,
+    id               IDENTITY PRIMARY KEY,
+    name             VARCHAR(255) NOT NULL,
+    route_type       route_type   NOT NULL,
+    difficulty       VARCHAR(3)   NOT NULL,
+    status           route_status NOT NULL,
+    reopening_date   DATE,
+    sector_id        BIGINT       NOT NULL,
+    creator_id       BIGINT       NOT NULL,
+
+    difficulty_value TINYINT GENERATED ALWAYS AS (
+        CAST(SUBSTRING(difficulty, 1, 1) AS TINYINT) * 10 +
+        CASE SUBSTRING(difficulty, 2, 1)
+            WHEN 'a' THEN 2
+            WHEN 'b' THEN 4
+            WHEN 'c' THEN 6
+            ELSE 0
+            END +
+        CASE SUBSTRING(difficulty, 3, 1)
+            WHEN '+' THEN 1
+            ELSE 0
+            END
+        ),
 
     FOREIGN KEY (sector_id) REFERENCES sectors (id),
     FOREIGN KEY (creator_id) REFERENCES climbers (id),
@@ -91,14 +93,17 @@ CREATE TABLE IF NOT EXISTS route_pitch
     CONSTRAINT route_pitch_index_unique UNIQUE (pitch_index, route_id)
 );
 
-CREATE TABLE IF NOT EXISTS route_restrictions
+CREATE TABLE IF NOT EXISTS restrictions
 (
     id          IDENTITY PRIMARY KEY,
     description VARCHAR(500) NOT NULL,
     start_date  DATE         NOT NULL,
     end_date    DATE         NOT NULL,
-    route_id    BIGINT       NOT NULL,
+    sector_id   BIGINT,
+    route_id    BIGINT,
 
+    FOREIGN KEY (sector_id) REFERENCES sectors (id) ON DELETE CASCADE,
     FOREIGN KEY (route_id) REFERENCES routes (id) ON DELETE CASCADE,
-    CHECK start_date <= end_date
+    CHECK (start_date <= end_date),
+    CHECK (sector_id IS NOT NULL OR route_id IS NOT NULL)
 );

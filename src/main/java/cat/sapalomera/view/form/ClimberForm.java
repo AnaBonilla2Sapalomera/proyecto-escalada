@@ -24,15 +24,13 @@ public class ClimberForm {
         return new Climber(0, fullName, nickname, birthDate, preferredStyle);
     }
 
+    // permite editar apodo y estilo favorito
     public Climber modify(Climber climber) {
-        var id = climber.getId();
-        var fullName = formUtils.askStringOrDefault("Nombre completo: ", climber.getFullName());
         var nickname = formUtils.askStringOrDefault("Nombre de usuario: ", climber.getNickname());
-        var birthDate = formUtils.askDateOrDefault("Fecha de nacimiento (YYYY-MM-DD): ", climber.getBirthDate(), true);
 
         var routeTypes = List.of(RouteType.values());
         var preferredStyle = formUtils.askListOptions("Estilo favorito: " + climber.getPreferredStyle(), routeTypes);
 
-        return new Climber(id, fullName, nickname, birthDate, preferredStyle);
+        return new Climber(climber.getId(), climber.getFullName(), nickname, climber.getBirthDate(), preferredStyle);
     }
 }

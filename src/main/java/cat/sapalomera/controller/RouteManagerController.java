@@ -25,17 +25,32 @@ public class RouteManagerController {
             var option = view.showRouteSubMenu(route);
 
             switch (option) {
+                case "view_restrictions" -> {
+                    var routeRestrictions = context.restrictionDao.findAllByRoute(route.getId());
+                    var sectorRestrictions = context.restrictionDao.findAllBySector(route.getSectorId());
+
+                    view.listRestrictions(routeRestrictions, sectorRestrictions);
+                }
+                case "add_restriction" -> {
+                    try {
+                        var restriction = view.showCreateRestrictionForm(route);
+                        context.restrictionDao.save(restriction);
+
+                    } catch (UserInterruptException e) {
+                        view.showFormCancelledMessage();
+                    }
+                }
+                case "delete_restriction" -> {
+                    var restrictions = context.restrictionDao.findAllByRoute(route.getId());
+                    var restriction = view.selectRestriction(restrictions);
+                    if (restriction.isPresent() && view.askDeleteRestrictionConfirmation()) {
+                        context.restrictionDao.delete(restriction.get());
+                    }
+                }
                 case "modify" -> {
                     try {
-                        var climbers = context.climberDao.findAll();
-                        if (climbers.isEmpty()) {
-                            view.noClimbersRegisteredToSetCreator();
-                            break;
-                        }
-
-                        var routeModified = view.showModifyRouteForm(sector, route, climbers);
+                        var routeModified = view.showModifyRouteForm(sector, route);
                         context.routeDao.update(routeModified);
-
                     } catch (UserInterruptException e) {
                         view.showFormCancelledMessage();
                     }

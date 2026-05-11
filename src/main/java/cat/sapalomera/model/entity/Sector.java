@@ -18,7 +18,7 @@ public class Sector {
     }
 
     public Sector(long id, String name, double latitude, double longitude, String accessInstructions,
-                  Popularity popularity, TerrainType terrainType, long schoolId) {
+            Popularity popularity, TerrainType terrainType, long schoolId) {
         this.id = id;
         this.name = name;
         this.latitude = latitude;

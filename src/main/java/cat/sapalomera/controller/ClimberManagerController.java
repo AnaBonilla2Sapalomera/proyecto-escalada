@@ -27,7 +27,7 @@ public class ClimberManagerController {
 
                 }
                 case "delete" -> {
-                    var routes = context.routeDao.findAllByCreator(climber);
+                    var routes = context.routeDao.findAllByCreator(climber.getId());
                     var hasRoutes = !routes.isEmpty();
 
                     if (hasRoutes) {

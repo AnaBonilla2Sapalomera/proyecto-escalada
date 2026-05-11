@@ -31,7 +31,7 @@ public class RouteForm {
                 ? formUtils.askListOptions("Tipo de vía: ", routeTypes)
                 : RouteType.ICE;
 
-        var difficultyValidator = new RouteDifficultyInputValidator(routeType);
+        var difficultyValidator = new RouteDifficultyInputValidator(routeType == RouteType.ICE);
         var difficulty = formUtils.askWithValidator(difficultyValidator, "Dificultad: ");
 
         var statusTypes = List.of(RouteStatus.values());
@@ -44,49 +44,37 @@ public class RouteForm {
 
         var creatorMap = climbers.stream().collect(Collectors.toMap(
                 Climber::getId,
-                Climber::getNickname
-        ));
+                Climber::getNickname));
         var creatorId = formUtils.askOptions("Creador: ", creatorMap);
 
         var numberOfPitches = routeType == RouteType.SPORT
                 ? 1
-                : formUtils.askPositiveInt("Número de largos: ");
+                : formUtils.askInteger("Número de largos: ", 1);
 
         var routePitches = showRoutePitchesForm(numberOfPitches, routeType);
 
-        return new Route(0, name, routeType, difficulty, status, reopeningDate, sector.getId(), creatorId, routePitches);
+        return new Route(0, name, routeType, difficulty, status, reopeningDate, sector.getId(), creatorId,
+                routePitches);
     }
 
-    public Route modify(Sector sector, Route route, List<Climber> climbers) {
-        var routeId = route.getId();
+    // permite editar el nombre, dificultad, estado y fecha de reapertura
+    public Route modify(Sector sector, Route route) {
         var name = formUtils.askStringOrDefault("Nombre de la vía: ", route.getName());
 
-        var routeTypes = List.of(RouteType.SPORT, RouteType.TRAD);
-        var routeType = sector.getTerrainType() == TerrainType.ROCK
-                ? formUtils.askListOptions("Tipo de vía: " + route.getRouteType(), routeTypes)
-                : RouteType.ICE;
-
-        var difficultyValidator = new RouteDifficultyInputValidator(routeType);
-        var difficulty = formUtils.askWithValidatorOrDefault(difficultyValidator, "Dificultad: ", route.getDifficulty());
+        var difficultyValidator = new RouteDifficultyInputValidator(route.getRouteType() == RouteType.ICE);
+        var difficulty = formUtils.askWithValidatorOrDefault(difficultyValidator, "Dificultad: ",
+                route.getDifficulty());
 
         var statusTypes = List.of(RouteStatus.values());
         var status = formUtils.askListOptions("Estado: [" + route.getStatus() + "] ", statusTypes);
 
         var reopeningDate = Optional.of(status)
                 .filter(s -> s != RouteStatus.SUITABLE)
-                .map(s -> formUtils.askDateOrDefault("Fecha de reapertura: ", route.getReopeningDate(), true))
+                .map(s -> formUtils.askDate("Fecha de reapertura: [" + route.getReopeningDate() + "]"))
                 .orElse(null);
 
-        var creatorMap = climbers.stream().collect(Collectors.toMap(
-                Climber::getId,
-                Climber::getNickname
-        ));
-        var creatorId = formUtils.askOptions("Creador: [" +
-                        (creatorMap.getOrDefault(route.getCreatorId(), "Desconocido")) + "] "
-                        , creatorMap);
-
-
-        return new Route(routeId, name, routeType, difficulty, status, reopeningDate, sector.getId(), creatorId, route.getRoutePitches());
+        return new Route(route.getId(), name, route.getRouteType(), difficulty, status, reopeningDate, sector.getId(),
+                route.getCreatorId(), route.getRoutePitches());
     }
 
     private List<RoutePitch> showRoutePitchesForm(int quantity, RouteType routeType) {
@@ -112,8 +100,7 @@ public class RouteForm {
                     orientation,
                     anchor,
                     rockType,
-                    0
-            ));
+                    0));
         }
         return list;
     }
@@ -122,7 +109,9 @@ public class RouteForm {
         return switch (routeType) {
             case SPORT -> List.of("Spits", "Parabolts", "Químicos");
             case TRAD ->
-                    List.of("Friends", "Tascones", "Bagas", "Pitones", "Tricams", "Big Bros", "Spits", "Parabolts", "Químicos");
+                List.of("Friends", "Tascones", "Bagas", "Pitones", "Tricams", "Big Bros", "Spits",
+                        "Parabolts",
+                        "Químicos");
             case ICE -> List.of("Friends", "Tascones", "Bagas", "Pitones", "Tricams", "Big Bros");
         };
     }

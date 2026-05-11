@@ -43,7 +43,8 @@ public class Climber {
     }
 
     public void setNickname(String nickname) {
-    this.nickname = nickname;}
+        this.nickname = nickname;
+    }
 
     public LocalDate getBirthDate() {
         return birthDate;

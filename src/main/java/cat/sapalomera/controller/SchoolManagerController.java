@@ -2,12 +2,8 @@ package cat.sapalomera.controller;
 
 import cat.sapalomera.config.AppContext;
 import cat.sapalomera.model.entity.School;
-import cat.sapalomera.model.enums.RouteStatus;
 import cat.sapalomera.view.RoutesView;
 import cat.sapalomera.view.SchoolsView;
-import cat.sapalomera.view.form.SchoolForm;
-
-import java.time.LocalDate;
 
 public class SchoolManagerController {
     private final AppContext context;
@@ -34,7 +30,6 @@ public class SchoolManagerController {
                 case "modify" -> {
                     var schoolModified = view.showModifySchoolForm(school);
                     context.schoolDao.update(schoolModified);
-
                 }
                 case "delete" -> {
                     var confirmation = view.askDeleteConfirmation();

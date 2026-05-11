@@ -44,8 +44,7 @@ public abstract class AbstractView {
             String message,
             String emptyMessage,
             Function<T, String> displayFunction,
-            Function<T, Long> idFunction
-    ) {
+            Function<T, Long> idFunction) {
         if (items.isEmpty()) {
             formUtils.showMessage(emptyMessage);
             return Optional.empty();
