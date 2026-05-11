@@ -145,31 +145,4 @@ public class RoutesView extends AbstractView {
 
     private record RestrictionRow(String type, Restriction restriction) {
     }
-
-    public Optional<Route> selectRoute(List<Route> routes) {
-        if (routes.isEmpty()) {
-            terminal.writer().println("Ninguna vía para seleccionar.");
-            terminal.flush();
-            return Optional.empty();
-        }
-
-        var prompter = PrompterFactory.create(terminal);
-        var builder = prompter.newBuilder();
-
-        var listPrompt = builder.createListPrompt()
-                .name("route").message("Selecciona una vía:");
-
-        for (var route : routes) {
-            listPrompt.newItem(String.valueOf(route.getId())).text(route.getName()).add();
-        }
-        listPrompt.addPrompt();
-
-        try {
-            var result = prompter.prompt(Collections.emptyList(), builder.build());
-            var id = Long.parseLong(result.get("route").getDisplayResult());
-            return routes.stream().filter(r -> r.getId() == id).findFirst();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
 }

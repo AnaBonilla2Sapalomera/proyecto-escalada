@@ -5,8 +5,6 @@ import cat.sapalomera.view.*;
 
 import java.time.LocalDate;
 
-import java.util.List;
-
 public class SearchController {
     private final AppContext context;
     private final SearchView view;
@@ -43,10 +41,9 @@ public class SearchController {
 
         var results = context.climberDao.search(query.get());
 
-        // todo: solo mostrar resultados porque aun no hay menú específico para un
-        // escalador
-        var view = new ClimbersView(context.getTerminal());
-        view.selectClimber(results).ifPresent(climber -> view.listClimbers(List.of(climber)));
+        new ClimbersView(context.getTerminal())
+                .selectClimber(results)
+                .ifPresent(climber -> new ClimberManagerController(context, climber).showSubMenu());
     }
 
     private void searchSchools() {
@@ -56,8 +53,9 @@ public class SearchController {
 
         var results = context.schoolDao.search(query.get());
 
-        new SchoolsView(context.getTerminal()).selectSchool(results)
-                .ifPresent(school -> new SectorsController(context, school).showSubMenu());
+        new SchoolsView(context.getTerminal())
+                .selectSchool(results)
+                .ifPresent(school -> new SchoolManagerController(context, school).showSubMenu());
     }
 
     private void searchSectors() {
@@ -67,8 +65,9 @@ public class SearchController {
 
         var results = context.sectorDao.search(query.get());
 
-        new SectorsView(context.getTerminal()).selectSector(results)
-                .ifPresent(sector -> new RoutesController(context, sector).showSubMenu());
+        new SectorsView(context.getTerminal())
+                .selectSector(results)
+                .ifPresent(sector -> new SectorManagerController(context, sector).showSubMenu());
     }
 
     private void searchRoutes() {
@@ -78,9 +77,9 @@ public class SearchController {
 
         var results = context.routeDao.search(query.get());
 
-        // todo: solo mostrar resultados porque aun no hay menú específico para una vía
-        var view = new RoutesView(context.getTerminal());
-        view.selectRoute(results).ifPresent(route -> view.listRoutes(List.of(route)));
+        new RoutesView(context.getTerminal())
+                .selectRoute(results)
+                .ifPresent(route -> new RouteManagerController(context, route).showSubMenu());
     }
 
     // Caso extra 2
