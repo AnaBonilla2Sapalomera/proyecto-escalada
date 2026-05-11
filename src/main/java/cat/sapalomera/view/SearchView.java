@@ -26,8 +26,8 @@ public class SearchView extends AbstractView {
                 new MenuItem("search_routes_by_difficulty", "Buscar vías por rango de dificultad"),
                 new MenuItem("search_routes_by_status", "Buscar vías por estado"),
                 new MenuItem("search_schools_with_restrictions", "Buscar escuelas con restricciones activas"),
-                new MenuItem("back", "Volver")
-        ));
+                new MenuItem("search_sectors_by_min_routes", "Buscar sectores por mínimo de vías disponibles"),
+                new MenuItem("back", "Volver")));
     }
 
     public Optional<String> getSearchQuery(String message) {
@@ -71,7 +71,7 @@ public class SearchView extends AbstractView {
         }
 
         var table = new ConsoleTable(terminal);
-        var headers = new String[]{"Vía", "Dificultad", "Sector", "Escuela"};
+        var headers = new String[] { "Vía", "Dificultad", "Sector", "Escuela" };
 
         table.printTable(
                 headers,
@@ -79,7 +79,10 @@ public class SearchView extends AbstractView {
                 RouteDifficultyRangeResult::routeName,
                 RouteDifficultyRangeResult::difficulty,
                 RouteDifficultyRangeResult::sectorName,
-                RouteDifficultyRangeResult::schoolName
-        );
+                RouteDifficultyRangeResult::schoolName);
+    }
+
+    public int askMinRoutes() {
+        return formUtils.askInteger("Número mínimo de vías: ", 0);
     }
 }

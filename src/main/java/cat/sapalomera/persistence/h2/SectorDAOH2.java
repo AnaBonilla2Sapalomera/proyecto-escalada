@@ -129,4 +129,21 @@ public class SectorDAOH2 implements SectorDAO {
             .list()
         );
     }
+
+    @Override
+    public List<Sector> findWithMinAvailableRoutes(int minRoutes) {
+        return jdbi.withHandle(handle ->
+            handle.createQuery("""
+                select s.*
+                from SECTORS s
+                join ROUTES r ON r.SECTOR_ID = s.ID
+                where r.STATUS = 'suitable'
+                group by s.ID
+                having COUNT(r.ID) > :minRoutes
+            """)
+            .bind("minRoutes", minRoutes)
+            .mapToBean(Sector.class)
+            .list()
+        );
+    }
 }
