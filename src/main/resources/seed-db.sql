@@ -1,12 +1,12 @@
 -- 1. Escaladores
-INSERT INTO climbers (full_name, nickname, birth_date, preferred_style, max_route_id)
-VALUES ('Alex Honnold', 'Free Soloist', '1985-08-17', 'trad', 3),
-       ('Adam Ondra', 'Silence Master', '1993-02-05', 'sport', 1),
-       ('Janja Garnbret', 'The GOAT', '1999-03-12', 'sport', NULL),
-       ('Conrad Anker', 'Alpine Legend', '1962-11-27', 'ice', 3),
-       ('Lynn Hill', 'The Trailblazer', '1961-01-03', 'trad', NULL),
-       ('Wolfgang Güllich', 'Action Directe', '1960-10-24', 'sport', 1),
-       ('Sasha DiGiulian', 'The Boulder', '1992-10-23', 'sport', 5);
+INSERT INTO climbers (full_name, nickname, birth_date, preferred_style)
+VALUES ('Alex Honnold', 'Free Soloist', '1985-08-17', 'trad'),
+       ('Adam Ondra', 'Silence Master', '1993-02-05', 'sport'),
+       ('Janja Garnbret', 'The GOAT', '1999-03-12', 'sport'),
+       ('Conrad Anker', 'Alpine Legend', '1962-11-27', 'ice'),
+       ('Lynn Hill', 'The Trailblazer', '1961-01-03', 'trad'),
+       ('Wolfgang Güllich', 'Action Directe', '1960-10-24', 'sport'),
+       ('Sasha DiGiulian', 'The Boulder', '1992-10-23', 'sport');
 
 -- 2. Escuelas
 INSERT INTO schools (name, location, access_instructions, popularity)
@@ -55,3 +55,9 @@ VALUES ('Restricción por nidificación de aves rapaces.', '2024-03-01', '2024-0
 INSERT INTO restrictions (description, start_date, end_date, route_id)
 VALUES ('Equipamiento antiguo, re-equipando primera chapa.', '2024-05-01', '2024-05-20', 4),
        ('Limpieza de bloques sueltos.', '2026-06-01', '2026-06-05', 5);
+
+    UPDATE climbers SET max_route_id = 3 WHERE id = 1;
+    UPDATE climbers SET max_route_id = 1 WHERE id = 2;
+    UPDATE climbers SET max_route_id = 3 WHERE id = 4;
+    UPDATE climbers SET max_route_id = 1 WHERE id = 6;
+    UPDATE climbers SET max_route_id = 5 WHERE id = 7;
