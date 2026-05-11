@@ -2,7 +2,6 @@ package cat.sapalomera.controller;
 
 import cat.sapalomera.config.AppContext;
 import cat.sapalomera.model.entity.Route;
-import cat.sapalomera.model.entity.Sector;
 import cat.sapalomera.view.RoutesView;
 import org.jline.reader.UserInterruptException;
 
@@ -10,13 +9,11 @@ public class RouteManagerController {
     private final AppContext context;
     private final RoutesView view;
     private final Route route;
-    private final Sector sector;
 
-    public RouteManagerController(AppContext context, Route route, Sector sector) {
+    public RouteManagerController(AppContext context, Route route) {
         this.context = context;
         this.view = new RoutesView(context.getTerminal());
         this.route = route;
-        this.sector = sector;
     }
 
     public void showSubMenu() {
@@ -49,7 +46,8 @@ public class RouteManagerController {
                 }
                 case "modify" -> {
                     try {
-                        var routeModified = view.showModifyRouteForm(sector, route);
+                        var sector = context.sectorDao.findById(route.getSectorId()).orElseThrow();
+                        var routeModified = view.showModifyRouteForm(route, sector);
                         context.routeDao.update(routeModified);
                     } catch (UserInterruptException e) {
                         view.showFormCancelledMessage();

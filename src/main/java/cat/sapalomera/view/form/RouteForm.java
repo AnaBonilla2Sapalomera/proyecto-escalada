@@ -58,7 +58,7 @@ public class RouteForm {
     }
 
     // permite editar el nombre, dificultad, estado y fecha de reapertura
-    public Route modify(Sector sector, Route route) {
+    public Route modify(Route route, Sector sector) {
         var name = formUtils.askStringOrDefault("Nombre de la vía: ", route.getName());
 
         var difficultyValidator = new RouteDifficultyInputValidator(route.getRouteType() == RouteType.ICE);

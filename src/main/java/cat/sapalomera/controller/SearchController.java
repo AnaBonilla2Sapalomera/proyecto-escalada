@@ -79,10 +79,7 @@ public class SearchController {
 
         new RoutesView(context.getTerminal())
                 .selectRoute(results)
-                .ifPresent(route -> {
-                    var sector = context.sectorDao.findById(route.getSectorId()).orElseThrow();
-                    new RouteManagerController(context, route, sector).showSubMenu();
-                });
+                .ifPresent(route -> new RouteManagerController(context, route).showSubMenu());
     }
 
     // Caso extra 2

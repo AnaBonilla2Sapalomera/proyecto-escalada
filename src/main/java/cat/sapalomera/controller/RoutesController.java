@@ -46,7 +46,7 @@ public class RoutesController {
                 case "select" -> {
                     var routes = context.routeDao.findAllBySector(sector.getId());
                     view.selectRoute(routes)
-                            .ifPresent(route -> new RouteManagerController(context, route, sector).showSubMenu());
+                            .ifPresent(route -> new RouteManagerController(context, route).showSubMenu());
 
                 }
                 case "list" -> {
