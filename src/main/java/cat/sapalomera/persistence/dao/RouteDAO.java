@@ -16,8 +16,6 @@ public interface RouteDAO extends DAO<Route, Long> {
 
     List<Route> findAllByCreator(Long climberId);
 
-    List<Route> findAllFutureRoutes();
-
     List<RouteDifficultyRangeResult> findByDifficultyRange(int minDifficulty, int maxDifficulty);
 
     List<Route> findRecentlySuitable(LocalDate since);
