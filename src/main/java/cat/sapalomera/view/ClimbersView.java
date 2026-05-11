@@ -20,16 +20,14 @@ public class ClimbersView extends AbstractView {
                 new MenuItem("create", "Añadir nuevo escalador"),
                 new MenuItem("select", "Gestionar un escalador"),
                 new MenuItem("list", "Listar escaladores registrados"),
-                new MenuItem("back", "Volver")
-        ));
+                new MenuItem("back", "Volver")));
     }
 
     public String showClimberSubMenu(Climber climber) {
         return showMenu("Opciones para " + climber.getNickname() + ":", List.of(
                 new MenuItem("modify", "Modificar datos del escalador"),
                 new MenuItem("delete", "Eliminar este escalador"),
-                new MenuItem("back", "Volver")
-        ));
+                new MenuItem("back", "Volver")));
     }
 
     public Climber showCreateClimberForm() {
@@ -45,7 +43,7 @@ public class ClimbersView extends AbstractView {
 
         var table = new ConsoleTable(terminal);
 
-        var headers = new String[]{
+        var headers = new String[] {
                 "ID",
                 "Nombre completo",
                 "Nombre de usuario",
@@ -60,8 +58,7 @@ public class ClimbersView extends AbstractView {
                 Climber::getFullName,
                 Climber::getNickname,
                 Climber::getBirthDate,
-                Climber::getPreferredStyle
-        );
+                Climber::getPreferredStyle);
     }
 
     public Optional<Climber> selectClimber(List<Climber> climbers) {
@@ -70,8 +67,7 @@ public class ClimbersView extends AbstractView {
                 "Selecciona un escalador:",
                 "No hay escaladores para seleccionar.",
                 Climber::getNickname,
-                Climber::getId
-        );
+                Climber::getId);
     }
 
     public void showRoutesWarning(List<Route> routes) {

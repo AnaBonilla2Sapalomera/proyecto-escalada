@@ -24,14 +24,14 @@ public class Route {
     }
 
     public Route(long id,
-                 String name,
-                 RouteType routeType,
-                 String difficulty,
-                 RouteStatus status,
-                 @Nullable LocalDate reopeningDate,
-                 long sectorId,
-                 long creatorId,
-                 List<RoutePitch> routePitches) {
+            String name,
+            RouteType routeType,
+            String difficulty,
+            RouteStatus status,
+            @Nullable LocalDate reopeningDate,
+            long sectorId,
+            long creatorId,
+            List<RoutePitch> routePitches) {
         this.id = id;
         this.name = name;
         this.routeType = routeType;
@@ -46,7 +46,6 @@ public class Route {
     public long getId() {
         return id;
     }
-
 
     public void setId(long id) {
         this.id = id;

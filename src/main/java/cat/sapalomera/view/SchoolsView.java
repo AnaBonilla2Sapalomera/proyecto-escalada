@@ -19,8 +19,7 @@ public class SchoolsView extends AbstractView {
                 new MenuItem("create", "Añadir nueva escuela"),
                 new MenuItem("select", "Gestionar una escuela"),
                 new MenuItem("list", "Listar escuelas registradas"),
-                new MenuItem("back", "Volver")
-        ));
+                new MenuItem("back", "Volver")));
     }
 
     public String showSchoolSubMenu(School school) {
@@ -29,8 +28,7 @@ public class SchoolsView extends AbstractView {
                 new MenuItem("show_future_routes", "Ver próximas aperturas de vías"),
                 new MenuItem("modify", "Modificar datos de la escuela"),
                 new MenuItem("delete", "Eliminar esta escuela"),
-                new MenuItem("back", "Volver")
-        ));
+                new MenuItem("back", "Volver")));
     }
 
     public School showCreateSchoolForm() {
@@ -43,8 +41,7 @@ public class SchoolsView extends AbstractView {
                 "Selecciona una escuela:",
                 "Ninguna escuela para seleccionar.",
                 School::getName,
-                School::getId
-        );
+                School::getId);
     }
 
     public void listSchools(List<School> schools) {
@@ -56,7 +53,7 @@ public class SchoolsView extends AbstractView {
 
         var table = new ConsoleTable(terminal);
 
-        var headers = new String[]{
+        var headers = new String[] {
                 "ID",
                 "Nombre",
                 "Localización",
@@ -71,8 +68,7 @@ public class SchoolsView extends AbstractView {
                 School::getName,
                 School::getLocation,
                 School::getAccessInstructions,
-                School::getPopularity
-        );
+                School::getPopularity);
     }
 
     public boolean askDeleteConfirmation() {

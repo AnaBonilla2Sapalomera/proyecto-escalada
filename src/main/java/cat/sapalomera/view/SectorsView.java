@@ -22,8 +22,7 @@ public class SectorsView extends AbstractView {
                 new MenuItem("create", "Añadir nuevo sector"),
                 new MenuItem("select", "Gestionar un sector"),
                 new MenuItem("list", "Listar sectores registrados"),
-                new MenuItem("back", "Volver")
-        ));
+                new MenuItem("back", "Volver")));
     }
 
     public String showSectorSubMenu(Sector sector) {
@@ -34,18 +33,17 @@ public class SectorsView extends AbstractView {
                 new MenuItem("delete_restriction", "Eliminar restricción"),
                 new MenuItem("modify", "Modificar datos del sector"),
                 new MenuItem("delete", "Eliminar este sector"),
-                new MenuItem("back", "Volver")
-        ));
+                new MenuItem("back", "Volver")));
     }
 
-    public Optional<cat.sapalomera.model.entity.Restriction> selectRestriction(List<cat.sapalomera.model.entity.Restriction> restrictions) {
+    public Optional<cat.sapalomera.model.entity.Restriction> selectRestriction(
+            List<cat.sapalomera.model.entity.Restriction> restrictions) {
         return selectEntityFromList(
                 restrictions,
                 "Selecciona una restricción:",
                 "No hay restricciones para seleccionar.",
                 cat.sapalomera.model.entity.Restriction::getDescription,
-                cat.sapalomera.model.entity.Restriction::getId
-        );
+                cat.sapalomera.model.entity.Restriction::getId);
     }
 
     public void listRestrictions(List<Restriction> restrictions) {
@@ -57,7 +55,7 @@ public class SectorsView extends AbstractView {
 
         var table = new ConsoleTable(terminal);
 
-        var headers = new String[]{
+        var headers = new String[] {
                 "ID",
                 "Descripción",
                 "Fecha inicio",
@@ -70,8 +68,7 @@ public class SectorsView extends AbstractView {
                 Restriction::getId,
                 Restriction::getDescription,
                 Restriction::getStartDate,
-                Restriction::getEndDate
-        );
+                Restriction::getEndDate);
     }
 
     public Optional<Sector> selectSector(List<Sector> sectors) {
@@ -80,8 +77,7 @@ public class SectorsView extends AbstractView {
                 "Selecciona un sector:",
                 "Ningún sector para seleccionar.",
                 Sector::getName,
-                Sector::getId
-        );
+                Sector::getId);
     }
 
     public Sector showCreateSectorForm(School school) {
@@ -101,7 +97,7 @@ public class SectorsView extends AbstractView {
 
         var table = new ConsoleTable(terminal);
 
-        var headers = new String[]{
+        var headers = new String[] {
                 "ID",
                 "Nombre",
                 "Latitud",
@@ -120,8 +116,7 @@ public class SectorsView extends AbstractView {
                 Sector::getLongitude,
                 Sector::getAccessInstructions,
                 Sector::getPopularity,
-                Sector::getTerrainType
-        );
+                Sector::getTerrainType);
     }
 
     public boolean askDeleteConfirmation() {

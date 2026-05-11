@@ -24,8 +24,7 @@ public class RoutesView extends AbstractView {
                 new MenuItem("create", "Añadir nueva vía"),
                 new MenuItem("select", "Gestionar una vía"),
                 new MenuItem("list", "Listar vías registradas"),
-                new MenuItem("back", "Volver")
-        ));
+                new MenuItem("back", "Volver")));
     }
 
     public String showRouteSubMenu(Route route) {
@@ -35,8 +34,7 @@ public class RoutesView extends AbstractView {
                 new MenuItem("delete_restriction", "Eliminar restricción"),
                 new MenuItem("modify", "Modificar datos de la vía"),
                 new MenuItem("delete", "Eliminar esta vía"),
-                new MenuItem("back", "Volver")
-        ));
+                new MenuItem("back", "Volver")));
     }
 
     public Optional<Restriction> selectRestriction(List<Restriction> restrictions) {
@@ -45,12 +43,11 @@ public class RoutesView extends AbstractView {
                 "Selecciona una restricción:",
                 "No hay restricciones para seleccionar.",
                 Restriction::getDescription,
-                Restriction::getId
-        );
+                Restriction::getId);
     }
 
     public void listRestrictions(List<Restriction> routeRestrictions,
-                                 List<Restriction> sectorRestrictions) {
+            List<Restriction> sectorRestrictions) {
         if (routeRestrictions.isEmpty() && sectorRestrictions.isEmpty()) {
             terminal.writer().println("No hay restricciones registradas para esta vía ni para su sector.");
             terminal.flush();
@@ -58,7 +55,7 @@ public class RoutesView extends AbstractView {
         }
 
         var table = new ConsoleTable(terminal);
-        var headers = new String[]{
+        var headers = new String[] {
                 "Dónde",
                 "ID",
                 "Descripción",
@@ -82,8 +79,7 @@ public class RoutesView extends AbstractView {
                 r -> r.restriction().getId(),
                 r -> r.restriction().getDescription(),
                 r -> r.restriction().getStartDate(),
-                r -> r.restriction().getEndDate()
-        );
+                r -> r.restriction().getEndDate());
     }
 
     public Optional<Route> selectRoute(List<Route> routes) {
@@ -92,8 +88,7 @@ public class RoutesView extends AbstractView {
                 "Selecciona una vía:",
                 "Ninguna vía para seleccionar.",
                 Route::getName,
-                Route::getId
-        );
+                Route::getId);
     }
 
     public void noClimbersRegisteredToSetCreator() {
@@ -118,7 +113,7 @@ public class RoutesView extends AbstractView {
 
         var table = new ConsoleTable(terminal);
 
-        var headers = new String[]{
+        var headers = new String[] {
                 "ID",
                 "Nombre",
                 "Tipo de ruta",
@@ -137,8 +132,7 @@ public class RoutesView extends AbstractView {
                 Route::getDifficulty,
                 Route::getStatus,
                 Route::getReopeningDate,
-                Route::getCreatorId
-        );
+                Route::getCreatorId);
     }
 
     public boolean askDeleteConfirmation() {

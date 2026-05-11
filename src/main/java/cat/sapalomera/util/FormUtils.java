@@ -63,8 +63,7 @@ public class FormUtils {
                 return LocalDate.parse(result);
             } catch (DateTimeException e) {
                 reader.printAbove(
-                        CROSS_MARK + " Fecha inválida. Inténtalo de nuevo (formato: YYYY-MM-DD)."
-                );
+                        CROSS_MARK + " Fecha inválida. Inténtalo de nuevo (formato: YYYY-MM-DD).");
             }
         }
     }
@@ -77,16 +76,14 @@ public class FormUtils {
 
                 if (minInclusive != null && value < minInclusive) {
                     reader.printAbove(
-                            CROSS_MARK + " El número debe ser mayor o igual a " + minInclusive
-                    );
+                            CROSS_MARK + " El número debe ser mayor o igual a " + minInclusive);
                     continue;
                 }
 
                 return value;
             } catch (NumberFormatException e) {
                 reader.printAbove(
-                        CROSS_MARK + " Número inválido. Inténtalo de nuevo."
-                );
+                        CROSS_MARK + " Número inválido. Inténtalo de nuevo.");
             }
         }
     }
@@ -97,8 +94,7 @@ public class FormUtils {
             @Nullable Double maxInclusive) {
         if (minInclusive != null && maxInclusive != null && minInclusive > maxInclusive) {
             throw new IllegalArgumentException(
-                    "minInclusive no puede ser mayor que maxInclusive"
-            );
+                    "minInclusive no puede ser mayor que maxInclusive");
         }
 
         var format = NumberFormat.getInstance(Locale.getDefault());
@@ -110,23 +106,20 @@ public class FormUtils {
 
                 if (minInclusive != null && value < minInclusive) {
                     reader.printAbove(
-                            CROSS_MARK + " El número debe ser mayor o igual a " + minInclusive
-                    );
+                            CROSS_MARK + " El número debe ser mayor o igual a " + minInclusive);
                     continue;
                 }
 
                 if (maxInclusive != null && value > maxInclusive) {
                     reader.printAbove(
-                            CROSS_MARK + " El número debe ser menor o igual a " + maxInclusive
-                    );
+                            CROSS_MARK + " El número debe ser menor o igual a " + maxInclusive);
                     continue;
                 }
 
                 return value;
             } catch (ParseException e) {
                 reader.printAbove(
-                        CROSS_MARK + " Número inválido. Inténtalo de nuevo."
-                );
+                        CROSS_MARK + " Número inválido. Inténtalo de nuevo.");
             }
         }
     }
@@ -143,8 +136,7 @@ public class FormUtils {
             }
 
             reader.printAbove(
-                    CROSS_MARK + " " + validator.getNotValidMessage()
-            );
+                    CROSS_MARK + " " + validator.getNotValidMessage());
         }
     }
 
