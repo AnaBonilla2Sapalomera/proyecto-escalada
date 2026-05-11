@@ -2,11 +2,9 @@ package cat.sapalomera.controller;
 
 import cat.sapalomera.config.AppContext;
 import cat.sapalomera.model.entity.School;
-import cat.sapalomera.model.enums.RouteStatus;
 import cat.sapalomera.view.RoutesView;
 import cat.sapalomera.view.SchoolsView;
-
-import java.time.LocalDate;
+import org.jline.reader.UserInterruptException;
 
 public class SchoolManagerController {
     private final AppContext context;
@@ -30,7 +28,14 @@ public class SchoolManagerController {
                     var routes = context.routeDao.findAllFutureRoutes();
                     new RoutesView(context.getTerminal()).listRoutes(routes);
                 }
-                case "modify" -> System.out.println("No implementado aaaun!");
+                case "modify" -> {
+                    try {
+                        var schoolModified = view.showModifySchoolForm(school);
+                        context.schoolDao.update(schoolModified);
+                    } catch (UserInterruptException e) {
+                        view.showFormCancelledMessage();
+                    }
+                }
                 case "delete" -> {
                     var confirmation = view.askDeleteConfirmation();
                     if (!confirmation) {

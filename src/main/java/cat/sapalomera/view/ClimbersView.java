@@ -31,7 +31,11 @@ public class ClimbersView extends AbstractView {
     }
 
     public Climber showCreateClimberForm() {
-        return new ClimberForm(formUtils).show();
+        return new ClimberForm(formUtils).create();
+    }
+
+    public Climber showModifyClimberForm(Climber climber) {
+        return new ClimberForm(formUtils).modify(climber);
     }
 
     public void listClimbers(List<Climber> climbers) {

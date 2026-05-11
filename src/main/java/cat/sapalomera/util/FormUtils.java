@@ -45,6 +45,28 @@ public class FormUtils {
         return reader.readLine(QUESTION_MARK + ' ' + msgPrompt);
     }
 
+    public String askStringOrDefault(String message, String defaultValue) {
+        var str = askString(message + " [" + defaultValue + "] ");
+        return str.isBlank() ? defaultValue : str;
+    }
+
+    public String askWithValidatorOrDefault(InputValidator validator, String message, String defaultValue) {
+        while (true) {
+            var result = askString(message + " [" + defaultValue + "] ");
+
+            if (result.isBlank()) {
+                return defaultValue;
+            }
+
+            if (validator.isValid(result)) {
+                return result;
+            }
+
+            reader.printAbove(
+                    CROSS_MARK + " " + validator.getNotValidMessage());
+        }
+    }
+
     public String askStringRequired(String message) {
         while (true) {
             var str = askString(message);

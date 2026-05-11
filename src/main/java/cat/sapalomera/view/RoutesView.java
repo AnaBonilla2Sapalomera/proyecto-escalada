@@ -97,7 +97,11 @@ public class RoutesView extends AbstractView {
     }
 
     public Route showCreateRouteForm(Sector sector, List<Climber> climbers) {
-        return new RouteForm(formUtils).show(sector, climbers);
+        return new RouteForm(formUtils).create(sector, climbers);
+    }
+
+    public Route showModifyRouteForm(Route route, long sectorId) {
+        return new RouteForm(formUtils).modify(route, sectorId);
     }
 
     public Restriction showCreateRestrictionForm(Route route) {

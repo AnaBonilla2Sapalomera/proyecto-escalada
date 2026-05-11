@@ -43,7 +43,14 @@ public class RouteManagerController {
                         context.restrictionDao.delete(restriction.get());
                     }
                 }
-                case "modify" -> System.out.println("No implementado aaaun!");
+                case "modify" -> {
+                    try {
+                        var routeModified = view.showModifyRouteForm(route, route.getSectorId());
+                        context.routeDao.update(routeModified);
+                    } catch (UserInterruptException e) {
+                        view.showFormCancelledMessage();
+                    }
+                }
                 case "delete" -> {
                     var confirmation = view.askDeleteConfirmation();
                     if (!confirmation) {

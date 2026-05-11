@@ -42,7 +42,14 @@ public class SectorManagerController {
                         context.restrictionDao.delete(restriction.get());
                     }
                 }
-                case "modify" -> System.out.println("No implementado aaaun!");
+                case "modify" -> {
+                    try {
+                        var sectorModified = view.showModifySectorForm(sector.getSchoolId(), sector);
+                        context.sectorDao.update(sectorModified);
+                    } catch (UserInterruptException e) {
+                        view.showFormCancelledMessage();
+                    }
+                }
                 case "delete" -> {
                     var confirmation = view.askDeleteConfirmation();
                     if (!confirmation) {

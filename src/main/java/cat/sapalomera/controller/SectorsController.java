@@ -24,7 +24,7 @@ public class SectorsController {
             switch (option) {
                 case "create" -> {
                     try {
-                        var sector = view.showCreateSectorForm(school);
+                        var sector = view.showCreateSectorForm(school.getId());
                         context.sectorDao.save(sector);
                     } catch (UserInterruptException e) {
                         view.showFormCancelledMessage();

@@ -3,6 +3,7 @@ package cat.sapalomera.controller;
 import cat.sapalomera.config.AppContext;
 import cat.sapalomera.model.entity.Climber;
 import cat.sapalomera.view.ClimbersView;
+import org.jline.reader.UserInterruptException;
 
 public class ClimberManagerController {
     private final AppContext context;
@@ -21,7 +22,14 @@ public class ClimberManagerController {
             var option = view.showClimberSubMenu(climber);
 
             switch (option) {
-                case "modify" -> System.out.println("No implementado aaaun!");
+                case "modify" -> {
+                    try {
+                        var climberModified = view.showModifyClimberForm(climber);
+                        context.climberDao.update(climberModified);
+                    } catch (UserInterruptException e) {
+                        view.showFormCancelledMessage();
+                    }
+                }
                 case "delete" -> {
                     var routes = context.routeDao.findAllByCreator(climber.getId());
                     var hasRoutes = !routes.isEmpty();

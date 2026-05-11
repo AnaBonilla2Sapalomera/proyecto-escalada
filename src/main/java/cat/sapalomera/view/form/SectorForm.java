@@ -1,6 +1,5 @@
 package cat.sapalomera.view.form;
 
-import cat.sapalomera.model.entity.School;
 import cat.sapalomera.model.entity.Sector;
 import cat.sapalomera.model.enums.Popularity;
 import cat.sapalomera.model.enums.TerrainType;
@@ -15,7 +14,7 @@ public class SectorForm {
         this.formUtils = formUtils;
     }
 
-    public Sector show(School school) {
+    public Sector create(long schoolId) {
         var name = formUtils.askStringRequired("Nombre del sector: ");
 
         var latitude = formUtils.askDouble("Latitud del sector: ");
@@ -29,6 +28,20 @@ public class SectorForm {
         var terrainTypes = List.of(TerrainType.ROCK, TerrainType.ICE);
         var terrainType = formUtils.askListOptions("Tipo de terreno: ", terrainTypes);
 
-        return new Sector(0, name, latitude, longitude, accessInstructions, popularity, terrainType, school.getId());
+        return new Sector(0, name, latitude, longitude, accessInstructions, popularity, terrainType, schoolId);
+    }
+
+    // permite editar el nombre, instrucciones de acceso y popularidad
+    public Sector modify(long schoolId, Sector sector) {
+        var name = formUtils.askStringOrDefault("Nombre del sector: ", sector.getName());
+
+        var accessInstructions = formUtils.askStringOrDefault("Instrucciones de acceso: ",
+                sector.getAccessInstructions());
+
+        var rankPopularity = List.of(Popularity.HIGH, Popularity.MEDIUM, Popularity.LOW);
+        var popularity = formUtils.askListOptions("Popularidad: " + sector.getPopularity(), rankPopularity);
+
+        return new Sector(sector.getId(), name, sector.getLatitude(), sector.getLongitude(), accessInstructions,
+                popularity, sector.getTerrainType(), schoolId);
     }
 }
