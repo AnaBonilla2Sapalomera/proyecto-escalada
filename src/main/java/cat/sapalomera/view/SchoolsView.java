@@ -78,7 +78,7 @@ public class SchoolsView extends AbstractView {
 
     public void showDeletionImpact(List<Sector> sectors, List<Route> routes) {
         var writer = terminal.writer();
-        writer.println("[!] ATENCIÓN: Se van a eliminar los siguientes elementos asociados:");
+        formUtils.showMessage("[!] ATENCIÓN: Se van a eliminar los siguientes elementos asociados:");
 
         writer.println("\nSectores que se eliminarán:");
         for (var sector : sectors) {
