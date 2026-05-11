@@ -1,6 +1,7 @@
 package cat.sapalomera.view;
 
 import cat.sapalomera.model.entity.Restriction;
+import cat.sapalomera.model.entity.Route;
 import cat.sapalomera.model.entity.School;
 import cat.sapalomera.model.entity.Sector;
 import cat.sapalomera.util.ConsoleTable;
@@ -128,7 +129,21 @@ public class SectorsView extends AbstractView {
         return askDeleteConfirmation("Estás seguro de querer eliminar este sector?");
     }
 
+    public boolean askDeleteConfirmation(boolean hasRoutes) {
+        var msg = "Estás seguro de querer eliminar este sector" + (hasRoutes ? " y sus rutas relacioandas?" : "?");
+        return askDeleteConfirmation(msg);
+    }
+
     public boolean askDeleteRestrictionConfirmation() {
         return askDeleteConfirmation("¿Estás seguro de querer eliminar esta restricción?");
+    }
+
+    public void showRoutesWarning(List<Route> rutas) {
+        var writer = terminal.writer();
+        writer.println("El sector esta asociado a las siguientes rutas, hay que eliminarlas antes de eliminarlo:");
+        for (var ruta : rutas) {
+            writer.printf("- %s%n", ruta.getName());
+        }
+        writer.flush();
     }
 }

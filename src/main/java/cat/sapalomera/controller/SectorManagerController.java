@@ -44,12 +44,20 @@ public class SectorManagerController {
                 }
                 case "modify" -> System.out.println("No implementado aaaun!");
                 case "delete" -> {
-                    var confirmation = view.askDeleteConfirmation();
+                    var routes = context.routeDao.findAllBySector(sector.getId());
+                    var hasRoutes = !routes.isEmpty();
+
+                    if (hasRoutes) {
+                        view.showRoutesWarning(routes);
+                    }
+
+                    var confirmation = view.askDeleteConfirmation(hasRoutes);
                     if (!confirmation) {
                         break;
                     }
-
+                    routes.forEach(context.routeDao::delete);
                     context.sectorDao.delete(sector);
+
                     exit = true;
                 }
                 case "back" -> exit = true;

@@ -87,4 +87,6 @@ public class ClimbersView extends AbstractView {
         var msg = "Estás seguro de querer eliminar este escalador" + (hasRoutes ? " y sus vías creadas?" : "?");
         return askDeleteConfirmation(msg);
     }
+
+
 }
