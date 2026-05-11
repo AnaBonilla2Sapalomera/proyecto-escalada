@@ -5,7 +5,6 @@ import cat.sapalomera.model.entity.RouteDifficultyRangeResult;
 import cat.sapalomera.model.enums.RouteStatus;
 import cat.sapalomera.persistence.dao.RouteDAO;
 import org.jdbi.v3.core.Jdbi;
-import org.jdbi.v3.core.mapper.reflect.ConstructorMapper;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -159,7 +158,6 @@ public class RouteDAOH2 implements RouteDAO {
                 """)
                 .bind("minDifficultyValue", minDifficulty)
                 .bind("maxDifficultyValue", maxDifficulty)
-                .registerRowMapper(ConstructorMapper.factory(RouteDifficultyRangeResult.class))
                 .mapTo(RouteDifficultyRangeResult.class)
                 .list());
     }

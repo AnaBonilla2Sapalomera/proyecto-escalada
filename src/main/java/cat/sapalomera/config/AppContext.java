@@ -2,18 +2,22 @@ package cat.sapalomera.config;
 
 import cat.sapalomera.persistence.dao.*;
 import cat.sapalomera.persistence.h2.*;
+import lombok.Getter;
 import org.jdbi.v3.core.Jdbi;
 import org.jline.terminal.Terminal;
 
 public class AppContext {
+    @Getter
+    private final Jdbi jdbi;
+    @Getter
+    private final Terminal terminal;
+
     public final ClimberDAO climberDao;
     public final RouteDAO routeDao;
     public final RoutePitchDAO routePitchDao;
     public final SchoolDAO schoolDao;
     public final SectorDAO sectorDao;
     public final RestrictionDAO restrictionDao;
-    private final Jdbi jdbi;
-    private final Terminal terminal;
 
     public AppContext(Jdbi jdbi, Terminal terminal) {
         this.jdbi = jdbi;
@@ -24,13 +28,5 @@ public class AppContext {
         this.schoolDao = new SchoolDAOH2(jdbi);
         this.sectorDao = new SectorDAOH2(jdbi);
         this.restrictionDao = new RestrictionDAOH2(jdbi);
-    }
-
-    public Jdbi getJdbi() {
-        return jdbi;
-    }
-
-    public Terminal getTerminal() {
-        return terminal;
     }
 }

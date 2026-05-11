@@ -2,11 +2,14 @@ package cat.sapalomera.config;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
+import lombok.Getter;
 import org.jdbi.v3.core.Jdbi;
 import org.jdbi.v3.core.locator.ClasspathSqlLocator;
 
 public class H2DataSource {
     private static final HikariDataSource dataSource;
+
+    @Getter
     private static final Jdbi jdbi;
 
     static {
@@ -34,10 +37,6 @@ public class H2DataSource {
     public static void seedDb() {
         var seedSql = ClasspathSqlLocator.create().getResource("seed-db.sql");
         jdbi.useHandle(handle -> handle.execute(seedSql));
-    }
-
-    public static Jdbi getJdbi() {
-        return jdbi;
     }
 
     public static void close() {

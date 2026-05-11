@@ -76,10 +76,10 @@ public class SearchView extends AbstractView {
         table.printTable(
                 headers,
                 results,
-                RouteDifficultyRangeResult::routeName,
-                RouteDifficultyRangeResult::difficulty,
-                RouteDifficultyRangeResult::sectorName,
-                RouteDifficultyRangeResult::schoolName);
+                RouteDifficultyRangeResult::getRouteName,
+                RouteDifficultyRangeResult::getDifficulty,
+                RouteDifficultyRangeResult::getSectorName,
+                RouteDifficultyRangeResult::getSchoolName);
     }
 
     public int askMinRoutes() {
