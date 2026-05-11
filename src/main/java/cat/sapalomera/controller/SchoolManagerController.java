@@ -45,24 +45,17 @@ public class SchoolManagerController {
                     var routes = sectors.stream()
                             .flatMap(s -> context.routeDao.findAllBySector(s.getId()).stream())
                             .toList();
-                    var hasRoute = !routes.isEmpty();
-                    var hasSectors = !sectors.isEmpty();
 
-                    if (!sectors.isEmpty() || !routes.isEmpty()) {
-                        if (!sectors.isEmpty() && !routes.isEmpty()) view.showSectorRouteWarning(sectors, routes);
-                        else if (!sectors.isEmpty()) view.showSectorWarning(sectors);
-                        else view.showRouteWarning(routes);
+                    var hasDependencies = !sectors.isEmpty() || !routes.isEmpty();
+                    if (hasDependencies) {
+                        view.showDeletionImpact(sectors, routes);
                     }
 
-                    if (!view.askDeleteConfirmation(!sectors.isEmpty())) {
+                    if (!view.askDeleteConfirmation(hasDependencies)) {
                         break;
                     }
 
-                    if (hasRoute) routes.forEach(context.routeDao::delete);
-                    if (hasSectors) sectors.forEach(context.sectorDao::delete);
-
                     context.schoolDao.delete(school);
-
                     exit = true;
                 }
                 case "back" -> exit = true;

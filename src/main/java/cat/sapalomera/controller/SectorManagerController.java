@@ -48,14 +48,13 @@ public class SectorManagerController {
                     var hasRoutes = !routes.isEmpty();
 
                     if (hasRoutes) {
-                        view.showRoutesWarning(routes);
+                        view.showDeletionImpact(routes);
                     }
 
-                    var confirmation = view.askDeleteConfirmation(hasRoutes);
-                    if (!confirmation) {
+                    if (!view.askDeleteConfirmation(hasRoutes)) {
                         break;
                     }
-                    routes.forEach(context.routeDao::delete);
+
                     context.sectorDao.delete(sector);
 
                     exit = true;

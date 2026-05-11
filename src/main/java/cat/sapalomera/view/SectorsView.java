@@ -125,25 +125,26 @@ public class SectorsView extends AbstractView {
         );
     }
 
-    public boolean askDeleteConfirmation() {
-        return askDeleteConfirmation("Estás seguro de querer eliminar este sector?");
+    public void showDeletionImpact(List<Route> routes) {
+        var writer = terminal.writer();
+        writer.println("[!] ATENCIÓN: Se van a eliminar los siguientes elementos asociados:");
+
+        if (!routes.isEmpty()) {
+            writer.println("\nVías que se eliminarán:");
+            for (var route : routes) {
+                writer.printf("  - %s%n", route.getName());
+            }
+        }
+        writer.println();
+        writer.flush();
     }
 
-    public boolean askDeleteConfirmation(boolean hasRoutes) {
-        var msg = "Estás seguro de querer eliminar este sector" + (hasRoutes ? " y sus rutas relacioandas?" : "?");
+    public boolean askDeleteConfirmation(boolean hasDependencies) {
+        var msg = "¿Estás seguro de querer eliminar este sector" + (hasDependencies ? " y TODAS sus vías?" : "?");
         return askDeleteConfirmation(msg);
     }
 
     public boolean askDeleteRestrictionConfirmation() {
         return askDeleteConfirmation("¿Estás seguro de querer eliminar esta restricción?");
-    }
-
-    public void showRoutesWarning(List<Route> rutas) {
-        var writer = terminal.writer();
-        writer.println("El sector esta asociado a las siguientes rutas, hay que eliminarlas antes de eliminarlo:");
-        for (var ruta : rutas) {
-            writer.printf("- %s%n", ruta.getName());
-        }
-        writer.flush();
     }
 }

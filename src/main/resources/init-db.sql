@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS sectors
     terrain_type        terrain_type NOT NULL,
     school_id           BIGINT       NOT NULL,
 
-    FOREIGN KEY (school_id) REFERENCES schools (id),
+    FOREIGN KEY (school_id) REFERENCES schools (id) ON DELETE CASCADE,
     CONSTRAINT sector_name_unique UNIQUE (name, school_id)
 );
 
@@ -73,7 +73,7 @@ CREATE TABLE IF NOT EXISTS routes
             END
         ),
 
-    FOREIGN KEY (sector_id) REFERENCES sectors (id),
+    FOREIGN KEY (sector_id) REFERENCES sectors (id) ON DELETE CASCADE,
     FOREIGN KEY (creator_id) REFERENCES climbers (id),
     CONSTRAINT route_name_unique UNIQUE (name, sector_id),
     CHECK (difficulty REGEXP '^\d[abc]?\+?$')
