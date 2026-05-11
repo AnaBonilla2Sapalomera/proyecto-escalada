@@ -158,7 +158,7 @@ public class RouteDAOH2 implements RouteDAO {
                 """)
                 .bind("minDifficultyValue", minDifficulty)
                 .bind("maxDifficultyValue", maxDifficulty)
-                .mapTo(RouteDifficultyRangeResult.class)
+                .mapToBean(RouteDifficultyRangeResult.class)
                 .list());
     }
 
