@@ -5,6 +5,7 @@ import cat.sapalomera.model.entity.Route;
 import cat.sapalomera.view.*;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 
 public class SearchController {
     private final AppContext context;
@@ -125,8 +126,18 @@ public class SearchController {
 
     // Caso extra 7
     private void searchRecentlySuitable() {
-        var since = LocalDate.now().minusDays(7);
+        var today = LocalDate.now();
+
+        var since = today.minusDays(7);
         var results = context.routeDao.findRecentlySuitable(since);
-        new RoutesView(context.getTerminal()).listRoutes(results);
+
+        view.selectRoute(results, r -> {
+                    assert r.getReopeningDate() != null;
+                    return "%s (hace %d días)".formatted(
+                            r.getName(),
+                            ChronoUnit.DAYS.between(r.getReopeningDate(), today)
+                    );
+                })
+                .ifPresent(route -> new RouteManagerController(context, route).showSubMenu());
     }
 }

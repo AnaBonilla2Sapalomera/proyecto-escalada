@@ -180,7 +180,7 @@ public class RouteDAOH2 implements RouteDAO {
         return jdbi.withHandle(handle -> handle.createQuery("""
                     select distinct r.*
                     from ROUTES r
-                    where r.STATUS = 'suitable'
+                    where r.STATUS = 'suitable' and r.REOPENING_DATE is not null
                         and r.REOPENING_DATE between :since and CURRENT_DATE
                 """)
                 .bind("since", since)

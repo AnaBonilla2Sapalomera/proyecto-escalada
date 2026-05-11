@@ -29,7 +29,7 @@ public class SearchView extends AbstractView {
                 new MenuItem("search_routes_by_status", "Buscar vías por estado"),
                 new MenuItem("search_schools_with_restrictions", "Ver escuelas con restricciones activas"),
                 new MenuItem("search_sectors_by_min_routes", "Buscar sectores por mínimo de vías disponibles"),
-                new MenuItem("search_recently_suitable", "Ver vías que han pasado a apta recientemente"),
+                new MenuItem("search_recently_suitable", "Buscar vías que han pasado a apta recientemente"),
                 new MenuItem("back", "Volver")));
     }
 
