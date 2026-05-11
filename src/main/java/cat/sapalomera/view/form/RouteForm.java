@@ -13,7 +13,6 @@ import cat.sapalomera.util.RouteDifficultyInputValidator;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -24,7 +23,7 @@ public class RouteForm {
         this.formUtils = formUtils;
     }
 
-    public Route show(Sector sector, List<Climber> climbers) {
+    public Route create(Sector sector, List<Climber> climbers) {
         var name = formUtils.askStringRequired("Nombre de la vía: ");
 
         var routeTypes = List.of(RouteType.SPORT, RouteType.TRAD);
@@ -71,31 +70,23 @@ public class RouteForm {
         var difficulty = formUtils.askWithValidatorOrDefault(difficultyValidator, "Dificultad: ", route.getDifficulty());
 
         var statusTypes = List.of(RouteStatus.values());
-        var status = formUtils.askListOptions("Estado: " + route.getStatus(), statusTypes);
+        var status = formUtils.askListOptions("Estado: [" + route.getStatus() + "] ", statusTypes);
 
         var reopeningDate = Optional.of(status)
                 .filter(s -> s != RouteStatus.SUITABLE)
-                .map(s -> formUtils.askDateOrdefault("Fecha de reapertura: ", route.getReopeningDate()))
+                .map(s -> formUtils.askDateOrDefault("Fecha de reapertura: ", route.getReopeningDate(), true))
                 .orElse(null);
 
         var creatorMap = climbers.stream().collect(Collectors.toMap(
                 Climber::getId,
                 Climber::getNickname
         ));
-        var creatorId = formUtils.askOptions("Creador: " + (creatorMap.entrySet().stream()
-                        .filter(e -> e.getKey() == route.getCreatorId())
-                        .map(Map.Entry::getValue)
-                        .findFirst()
-                        .orElse("Desconocido"))
-                , creatorMap);
+        var creatorId = formUtils.askOptions("Creador: [" +
+                        (creatorMap.getOrDefault(route.getCreatorId(), "Desconocido")) + "] "
+                        , creatorMap);
 
-        var numberOfPitches = routeType == RouteType.SPORT
-                ? 1
-                : formUtils.askPositiveIntOrDefault("Número de largos: ", (route.getRoutePitches() != null ? route.getRoutePitches().size() : 0));
 
-        var routePitches = showRoutePitchesForm(numberOfPitches, routeType);
-
-        return new Route(routeId, name, routeType, difficulty, status, reopeningDate, sector.getId(), creatorId, routePitches);
+        return new Route(routeId, name, routeType, difficulty, status, reopeningDate, sector.getId(), creatorId, route.getRoutePitches());
     }
 
     private List<RoutePitch> showRoutePitchesForm(int quantity, RouteType routeType) {

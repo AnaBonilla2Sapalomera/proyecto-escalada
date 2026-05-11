@@ -21,7 +21,11 @@ public class ClimberManagerController {
             var option = view.showClimberSubMenu(climber);
 
             switch (option) {
-                case "modify" -> System.out.println("No implementado aaaun!");
+                case "modify" -> {
+                    var climberModified = view.showModifyClimberForm(climber);
+                    context.climberDao.update(climberModified);
+
+                }
                 case "delete" -> {
                     var routes = context.routeDao.findAllByCreator(climber);
                     var hasRoutes = !routes.isEmpty();

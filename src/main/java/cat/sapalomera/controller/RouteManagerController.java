@@ -34,15 +34,7 @@ public class RouteManagerController {
                         }
 
                         var routeModified = view.showModifyRouteForm(sector, route, climbers);
-//                        context.routeDao.update(routeModified);
-
-//                        context.getJdbi().useTransaction(handle -> {
-//                            long routeId = context.routeDao.save(route);
-//                            for (var pitch : route.getRoutePitches()) {
-//                                pitch.setRouteId(routeId);
-//                                context.routePitchDao.save(pitch);
-//                            }
-//                        });
+                        context.routeDao.update(routeModified);
 
                     } catch (UserInterruptException e) {
                         view.showFormCancelledMessage();

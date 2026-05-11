@@ -15,4 +15,6 @@ public interface RouteDAO extends DAO<Route, Long> {
     List<Route> findAllBySector(Sector sector);
 
     List<Route> findAllByCreator(Climber climber);
+
+    List<Route> findAllFutureRoutes();
 }

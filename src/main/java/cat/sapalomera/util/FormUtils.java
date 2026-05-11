@@ -76,13 +76,25 @@ public class FormUtils {
         }
     }
 
-    public LocalDate askDateOrdefault(String message, LocalDate defaultValue) {
+    public LocalDate askDateOrDefault(String message, LocalDate defaultValue) {
+        return askDateOrDefault(message, defaultValue, false);
+    }
+
+    public LocalDate askDateOrDefault(String message, LocalDate defaultValue, boolean allowEmpty) {
         while (true) {
             try {
-                var result = askString(message + " [" + defaultValue + "] ");
+
+                String defaultStr = (defaultValue == null) ? "No asignada" : defaultValue.toString();
+                String m = message + " [" + defaultStr + "] ";
+
+                String result = askString(m);
 
                 if (result.isBlank()) {
-                    return defaultValue;
+                    if (allowEmpty) {
+                        return defaultValue;
+                    }
+                    reader.printAbove(CROSS_MARK + " La fecha no puede estar vacía. (formato: YYYY-MM-DD)");
+                    continue;
                 }
 
                 return LocalDate.parse(result);

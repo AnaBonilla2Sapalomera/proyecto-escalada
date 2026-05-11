@@ -2,6 +2,7 @@ package cat.sapalomera.persistence.h2;
 
 import cat.sapalomera.model.entity.School;
 import cat.sapalomera.model.entity.Sector;
+import cat.sapalomera.model.enums.RouteStatus;
 import cat.sapalomera.persistence.dao.SectorDAO;
 import org.jdbi.v3.core.Jdbi;
 
