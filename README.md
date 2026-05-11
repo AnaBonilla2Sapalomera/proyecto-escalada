@@ -57,6 +57,10 @@ El proyecto incluye una configuración en IntelliJ para generar el archivo `.jar
 >
 > Evita usar la consola de "Run" integrada, ya que no gestiona correctamente las funcionalidades de interfaz ni el renderizado de tablas.
 
+> [!NOTE]
+>
+> Si es la primera vez que ejecuta el programa, puede usar el parámetro `--seed` para añadir un conjunto de datos por defecto.
+
 Para ejecutar la aplicación, utiliza el siguiente comando:
 
 ```sh
