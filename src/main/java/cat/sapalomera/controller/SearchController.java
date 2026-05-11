@@ -3,6 +3,8 @@ package cat.sapalomera.controller;
 import cat.sapalomera.config.AppContext;
 import cat.sapalomera.view.*;
 
+import java.time.LocalDate;
+
 public class SearchController {
     private final AppContext context;
     private final SearchView view;
@@ -26,6 +28,7 @@ public class SearchController {
                 case "search_routes_by_status" -> searchRoutesByStatus();
                 case "search_schools_with_restrictions" -> searchSchoolsWithRestrictions();
                 case "search_sectors_by_min_routes" -> searchSectorsByMinRoutes();
+                case "search_recently_suitable" -> searchRecentlySuitable();
                 case "back" -> exit = true;
             }
         }
@@ -67,14 +70,7 @@ public class SearchController {
         new RoutesView(context.getTerminal()).listRoutes(results);
     }
 
-    // Caso extra 3
-    private void searchRoutesByStatus() {
-        var status = view.askRouteStatus();
-
-        var results = context.routeDao.findAllByStatus(status);
-        new RoutesView(context.getTerminal()).listRoutes(results);
-    }
-
+    // Caso extra 2
     private void searchRoutesByDifficulty() {
         var min = view.askMinDifficulty();
         var max = view.askMaxDifficulty();
@@ -89,14 +85,31 @@ public class SearchController {
         view.listRouteSearchResults(results);
     }
 
+    // Caso extra 3
+    private void searchRoutesByStatus() {
+        var status = view.askRouteStatus();
+
+        var results = context.routeDao.findAllByStatus(status);
+        new RoutesView(context.getTerminal()).listRoutes(results);
+    }
+
+    // Caso extra 4
     private void searchSchoolsWithRestrictions() {
         var results = context.schoolDao.findAllWithActiveRestrictions();
         new SchoolsView(context.getTerminal()).listSchools(results);
     }
 
+    // Caso extra 5
     private void searchSectorsByMinRoutes() {
         var minRoutes = view.askMinRoutes();
         var results = context.sectorDao.findWithMinAvailableRoutes(minRoutes);
         new SectorsView(context.getTerminal()).listSectors(results);
+    }
+
+    // Caso extra 7
+    private void searchRecentlySuitable() {
+        var since = LocalDate.now().minusDays(7);
+        var results = context.routeDao.findRecentlySuitable(since);
+        new RoutesView(context.getTerminal()).listRoutes(results);
     }
 }

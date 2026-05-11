@@ -7,6 +7,7 @@ import cat.sapalomera.persistence.dao.RouteDAO;
 import org.jdbi.v3.core.Jdbi;
 import org.jdbi.v3.core.mapper.reflect.ConstructorMapper;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -160,6 +161,19 @@ public class RouteDAOH2 implements RouteDAO {
                 .bind("maxDifficultyValue", maxDifficulty)
                 .registerRowMapper(ConstructorMapper.factory(RouteDifficultyRangeResult.class))
                 .mapTo(RouteDifficultyRangeResult.class)
+                .list());
+    }
+
+    @Override
+    public List<Route> findRecentlySuitable(LocalDate since) {
+        return jdbi.withHandle(handle -> handle.createQuery("""
+                    select distinct r.*
+                    from ROUTES r
+                    where r.STATUS = 'suitable'
+                        and r.REOPENING_DATE between :since and CURRENT_DATE
+                """)
+                .bind("since", since)
+                .mapToBean(Route.class)
                 .list());
     }
 }
