@@ -38,14 +38,13 @@ public class SectorsView extends AbstractView {
                 new MenuItem("back", "Volver")));
     }
 
-    public Optional<cat.sapalomera.model.entity.Restriction> selectRestriction(
-            List<cat.sapalomera.model.entity.Restriction> restrictions) {
+    public Optional<Restriction> selectRestriction(List<Restriction> restrictions) {
         return selectEntityFromList(
                 restrictions,
                 "Selecciona una restricción:",
                 "No hay restricciones para seleccionar.",
-                cat.sapalomera.model.entity.Restriction::getDescription,
-                cat.sapalomera.model.entity.Restriction::getId);
+                Restriction::getDescription,
+                Restriction::getId);
     }
 
     public void listRestrictions(List<Restriction> restrictions) {

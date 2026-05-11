@@ -1,9 +1,6 @@
 package cat.sapalomera.view;
 
-import cat.sapalomera.model.entity.Climber;
-import cat.sapalomera.model.entity.Restriction;
-import cat.sapalomera.model.entity.Route;
-import cat.sapalomera.model.entity.Sector;
+import cat.sapalomera.model.entity.*;
 import cat.sapalomera.util.ConsoleTable;
 import cat.sapalomera.view.form.RestrictionForm;
 import cat.sapalomera.view.form.RouteForm;
@@ -39,7 +36,7 @@ public class RoutesView extends AbstractView {
                 new MenuItem("back", "Volver")));
     }
 
-    public void listPitches(List<cat.sapalomera.model.entity.RoutePitch> pitches) {
+    public void listPitches(List<RoutePitch> pitches) {
         if (pitches.isEmpty()) {
             formUtils.showMessage("No se han encontrado largos para esta vía.");
             return;
@@ -58,11 +55,11 @@ public class RoutesView extends AbstractView {
         table.printTable(
                 headers,
                 pitches,
-                cat.sapalomera.model.entity.RoutePitch::getPitchIndex,
+                RoutePitch::getPitchIndex,
                 p -> String.format("%.2f m", p.getLength()),
-                cat.sapalomera.model.entity.RoutePitch::getOrientation,
-                cat.sapalomera.model.entity.RoutePitch::getAnchor,
-                cat.sapalomera.model.entity.RoutePitch::getRockType);
+                RoutePitch::getOrientation,
+                RoutePitch::getAnchor,
+                RoutePitch::getRockType);
     }
 
     public Optional<Restriction> selectRestriction(List<Restriction> restrictions) {
