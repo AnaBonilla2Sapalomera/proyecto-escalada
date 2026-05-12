@@ -21,7 +21,7 @@ Este proyecto es una herramienta diseñada para gestionar información sobre zon
 
 ## Estructura del Proyecto
 
-- `src/main/java/cat/sapalomera/`: Código fuente principal.
+- `src/main/java/cat/sapalomera/escalada/`: Código fuente principal.
   - `config/`: Configuración de la base de datos y aplicación.
   - `controller/`: Lógica de control y gestión.
   - `model/`: Entidades del dominio y enumeraciones.
