@@ -97,6 +97,7 @@ public class ClimberDAOH2 implements ClimberDAO {
                 .list());
     }
 
+    @Override
     public List<Climber> findClimbersByMaxDifficulty(int difficultyValue) {
         return jdbi.withHandle(handle -> handle.createQuery("""
                     select c.*
