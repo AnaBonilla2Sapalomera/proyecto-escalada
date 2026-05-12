@@ -56,6 +56,7 @@ INSERT INTO restrictions (description, start_date, end_date, route_id)
 VALUES ('Equipamiento antiguo, re-equipando primera chapa.', '2024-05-01', '2024-05-20', 4),
        ('Limpieza de bloques sueltos.', '2026-06-01', '2026-06-05', 5);
 
+-- 8. Vía máxima alcanzada
 UPDATE climbers SET max_route_id = 3 WHERE id = 1;
 UPDATE climbers SET max_route_id = 1 WHERE id = 2;
 UPDATE climbers SET max_route_id = 3 WHERE id = 4;
